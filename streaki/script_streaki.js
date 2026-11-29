@@ -35,7 +35,6 @@ async function fetchSourceCSV(gid, signal) {
     if (!response.ok) throw new Error('HTTP ' + response.status);
     const text = (await response.text()).replace(/^\uFEFF/, '');
     if (/^\s*</.test(text)) throw new Error('The source returned a page instead of CSV data.');
-    if (!text.trim()) throw new Error('The source returned an empty response.');
     return parseCSV(text);
   } finally {
     clearTimeout(timer);
@@ -87,14 +86,16 @@ let enabledTags = {
   P: true
 };
 let searchQuery = '';
-let activeOnly = false;
+let statusFilter = 'all';
 let multipleAttemptsOnly = false;
 let minimumScore = 0;
 let selectedWincons = new Set();
 let availableWincons = new Map();
-let playthroughFirst = false;
+let streakView = 'streaks';
 let sortMode = 'best-desc';
-let historyIdCounter = 0;
+const openHistories = new Set();
+const fullHistories = new Set();
+let linkedResultId = '';
 const drawerAnimations = new WeakMap();
 const cardLayout = new ResizeObserver(entries => {
   const sizes = entries.map(({ target, borderBoxSize }) => {
@@ -193,7 +194,7 @@ function typeClass(type) {
 }
 async function loadSheet(gid, mode, signal, warnings = []) {
   const rows = await fetchSourceCSV(gid, signal);
-  if (rows.length < 2) throw new Error('The source does not contain a data table.');
+  if (!rows.some(row => row.some(cell => cell.trim()))) return [];
   let headerRowIndex = -1;
   for (let i = 0; i < Math.min(rows.length, 15); i++) {
     const names = rows[i].filter(c => c && c.trim().length > 2);
@@ -205,7 +206,6 @@ async function loadSheet(gid, mode, signal, warnings = []) {
   if (headerRowIndex === -1) throw new Error('Could not recognize the source table.');
   const header = rows[headerRowIndex];
   const dataStart = headerRowIndex + 1;
-  const step = mode === 'inne' ? 4 : 3;
   const positions = [];
   for (let col = 0; col < header.length; col++) {
     const name = (header[col] || '').trim();
@@ -222,7 +222,6 @@ async function loadSheet(gid, mode, signal, warnings = []) {
     const streaks = [];
     for (let r = dataStart; r < rows.length; r++) {
       const row = rows[r];
-      while (row.length <= col + step) row.push('');
       let category, valueRaw, checkRaw, tags;
       if (mode === 'inne') {
         tags = parseTags(row[col]);
@@ -267,6 +266,7 @@ async function loadSheet(gid, mode, signal, warnings = []) {
 async function loadPlaythroughSheet(signal, warnings = []) {
   if (!SHEET_PLAY_GID) return [];
   const rows = await fetchSourceCSV(SHEET_PLAY_GID, signal);
+  if (!rows.some(row => row.some(cell => cell.trim()))) return [];
   if (rows.length < 6) throw new Error('Could not recognize the playthrough table.');
   const cell = (r, c) => {
     if (r < 0 || r >= rows.length) return '';
@@ -356,6 +356,60 @@ function buildPlayEntry(name, fields, details, num) {
 function normSafe(s) {
   return (s || '').trim().toLowerCase();
 }
+function canonicalWincon(value) {
+  const key = normSafe(value).replace(/\s+/g, ' ');
+  return Object.hasOwn(STREAK_WINCON_ALIASES, key) ? STREAK_WINCON_ALIASES[key] : key;
+}
+function streakLinkId(key) {
+  let hash = 0xcbf29ce484222325n;
+  for (const char of key) hash = BigInt.asUintN(64, (hash ^ BigInt(char.codePointAt(0))) * 0x100000001b3n);
+  return hash.toString(36);
+}
+function seriesDetails(name, roles, wincon) {
+  const key = [STREAKI_CONFIG.page, normSafe(name), roles, wincon].join('|');
+  const metadata = Object.hasOwn(STREAK_SERIES_METADATA, key) ? STREAK_SERIES_METADATA[key] : {};
+  // Stable across source order and score changes. Use a fixed override for a renamed series.
+  const id = /^[a-z0-9-]{1,40}$/.test(metadata.id || '') ? metadata.id : streakLinkId(key);
+  const defaults = Object.hasOwn(STREAK_WINCON_RULES, wincon) ? STREAK_WINCON_RULES[wincon] : {};
+  return { id, rules: { ...defaults, ...metadata.rules } };
+}
+function readStreakStorage(key, fallback) {
+  try {
+    return JSON.parse(localStorage.getItem(key)) ?? fallback;
+  } catch {
+    return fallback;
+  }
+}
+function writeStreakStorage(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    // Scores remain available in memory when storage is unavailable.
+  }
+}
+const sourcesKey = 'dbd-streaks:sources:v1:' + STREAKI_CONFIG.page + ':' + [SHEET_ID, SHEET_MAIN_GID, SHEET_INNE_GID, SHEET_PLAY_GID].join(':');
+let sourceSnapshots = readStreakStorage(sourcesKey, []);
+if (!Array.isArray(sourceSnapshots)) sourceSnapshots = [];
+
+function charactersFromSnapshots(snapshots) {
+  const [main = [], other = [], play = []] = snapshots.map(snapshot => snapshot?.characters || []);
+  const characters = new Map();
+  for (const entry of [...main, ...other]) {
+    if (play.length && entry.tags?.length === 1 && entry.tags[0] === 'P') continue;
+    const key = normSafe(entry.name);
+    const previous = characters.get(key);
+    if (previous) {
+      previous.streaks.push(...entry.streaks);
+    } else {
+      characters.set(key, {
+        ...entry,
+        image: PORTRAIT_MAP[entry.name] || entry.image,
+        streaks: [...entry.streaks]
+      });
+    }
+  }
+  return [...characters.values(), ...play];
+}
 async function loadCharactersFromSheet(signal) {
   const sources = [{
     name: 'Killer streaks',
@@ -369,85 +423,97 @@ async function loadCharactersFromSheet(signal) {
   }];
   const warnings = sources.map(() => []);
   const results = await Promise.allSettled(sources.map((source, i) => source.load(warnings[i])));
-  const reports = sources.map((source, i) => ({
-    name: source.name,
-    warnings: warnings[i],
-    status: results[i].status === 'rejected' ? 'error' : warnings[i].length ? 'warning' : 'ok',
-    error: results[i].status === 'rejected' ? results[i].reason?.name === 'AbortError' ? 'Request timed out or was cancelled.' : String(results[i].reason?.message || results[i].reason) : ''
-  }));
-  const data = results.map(result => result.status === 'fulfilled' ? result.value : []);
-  const [main, other, play] = data;
-  const filteredOther = play.length ? other.filter(c => !(c.tags && c.tags.length === 1 && c.tags[0] === 'P')) : other;
-  return {
-    characters: [...main, ...filteredOther, ...play],
-    reports
-  };
+  const reports = results.map((result, i) => {
+    const ok = result.status === 'fulfilled';
+    const previous = sourceSnapshots[i];
+    const error = ok ? '' : (result.reason?.name === 'AbortError' ? 'Request timed out.' : String(result.reason?.message || result.reason));
+    const cached = !ok && previous
+      ? ' Showing cached data from ' + new Date(previous.loadedAt).toLocaleString() + '.'
+      : '';
+    return {
+      name: sources[i].name,
+      warnings: warnings[i],
+      status: ok ? (warnings[i].length ? 'warning' : 'ok') : 'error',
+      error: error + cached
+    };
+  });
+  const snapshots = results.map((result, i) => result.status === 'fulfilled'
+    ? { characters: result.value, loadedAt: Date.now() }
+    : sourceSnapshots[i] || null);
+  return { snapshots, reports };
 }
-function groupStreaksByCategory(streaks) {
+function groupStreaksByCategory(streaks, name) {
   const map = new Map();
-  for (const s of streaks) {
-    const key = (s.category || '').trim().toLowerCase();
-    if (!key) continue;
+  for (const attempt of streaks) {
+    const wincon = canonicalWincon(attempt.category);
+    if (!wincon) continue;
+    const tags = attempt.tags?.length ? attempt.tags : ['K'];
+    const roles = [...new Set(tags)].sort().join('');
+    const key = roles + '|' + wincon;
     if (!map.has(key)) {
       map.set(key, {
-        category: s.category,
+        ...seriesDetails(name, roles, wincon),
+        category: attempt.category,
+        wincon,
         attempts: [],
-        tags: [...(s.tags || [])]
+        tags
       });
     }
-    const g = map.get(key);
-    g.attempts.push(Object.assign({}, s));
-    (s.tags || []).forEach(t => {
-      if (!g.tags.includes(t)) g.tags.push(t);
-    });
+    map.get(key).attempts.push(attempt);
   }
-  const groups = [];
-  for (const g of map.values()) {
-    g.attempts.sort((a, b) => b.value - a.value || Number(b.active) - Number(a.active));
-    g.best = g.attempts[0].value;
-    g.isBestActive = g.attempts[0].active;
-    g.activeAttempt = g.isBestActive ? null : g.attempts.find(attempt => attempt.active) || null;
-    g.hasHistory = g.attempts.length > 1;
-    g.attemptCount = g.attempts.length;
-    groups.push(g);
-  }
-  groups.sort((a, b) => b.best - a.best);
-  return groups;
+  return [...map.values()].map(group => {
+    const ranked = group.attempts.toSorted((a, b) => b.value - a.value || Number(b.active) - Number(a.active));
+    const active = ranked.filter(attempt => attempt.active);
+    const finished = ranked.find(attempt => !attempt.active);
+    const dated = ranked.every(attempt => Number.isFinite(Date.parse(attempt.date)));
+    return {
+      ...group,
+      attempts: dated ? ranked.toSorted((a, b) => Date.parse(b.date) - Date.parse(a.date)) : ranked,
+      dated,
+      record: ranked[0],
+      best: ranked[0].value,
+      current: active[0] || null,
+      finishedScore: finished?.value,
+      isBestActive: ranked[0].active,
+      activeAttempt: ranked[0].active ? null : active[0] || null,
+      hasHistory: ranked.length > 1,
+      attemptCount: ranked.length
+    };
+  }).sort((a, b) => b.best - a.best);
 }
 function filterCharacters(characters) {
-  const q = searchQuery.trim().toLowerCase();
+  const terms = normSafe(searchQuery).split(/\s+/).filter(Boolean);
   const visible = characters.map(c => {
-    const nameMatch = !q || c.name.toLowerCase().includes(q);
     const isPlaythrough = c.type === 'playthrough' || c.play;
-    const roleAttempts = c.streaks.filter(attempt => {
-      const tags = attempt.tags?.length ? attempt.tags : ['K'];
-      return tags.some(tag => enabledTags[tag]);
-    });
-    const groups = groupStreaksByCategory(roleAttempts).filter(group => {
-      const category = group.category.trim().toLowerCase();
-      if (!nameMatch && !category.includes(q) && !(isPlaythrough && 'playthrough'.includes(q))) return false;
-      if (selectedWincons.size && !selectedWincons.has(isPlaythrough ? 'playthrough' : category)) return false;
+    const groups = (c.groups || groupStreaksByCategory(c.streaks, c.name)).filter(group => {
+      if (!group.tags.some(tag => enabledTags[tag])) return false;
+      const category = isPlaythrough ? 'playthrough' : group.wincon;
+      const searchable = normSafe([c.name, group.category, category].join(' '));
+      if (terms.some(term => !searchable.includes(term))) return false;
+      if (selectedWincons.size && !selectedWincons.has(category)) return false;
       if (multipleAttemptsOnly && !group.hasHistory) return false;
-      if (!activeOnly) return group.best >= minimumScore;
-      const activeScore = group.isBestActive ? group.best : group.activeAttempt?.value;
-      return activeScore !== undefined && activeScore >= minimumScore;
+      const score = statusFilter === 'active' ? group.current?.value :
+        statusFilter === 'finished' ? group.finishedScore : group.best;
+      return score !== undefined && score >= minimumScore;
     });
     if (!groups.length) return null;
-    return Object.assign({}, c, {
-      groups,
-      tags: mergeTagsOrdered(groups),
-      best: groups[0].best
-    });
+    const current = Math.max(...groups.map(group => group.current?.value ?? -1));
+    if (sortMode === 'current') {
+      groups.sort((a, b) => (b.current?.value ?? -1) - (a.current?.value ?? -1) || b.best - a.best);
+    }
+    return { ...c, groups, tags: mergeTagsOrdered(groups), best: Math.max(...groups.map(group => group.best)), current };
   }).filter(Boolean);
   const compare = (a, b) => {
-    if (sortMode === 'best-asc') return a.best - b.best || a.name.localeCompare(b.name, 'en');
-    if (sortMode === 'name') return a.name.localeCompare(b.name, 'en') || b.best - a.best;
+    const byName = a.name.localeCompare(b.name, 'en');
+    if (sortMode === 'best-asc') return a.best - b.best || byName;
+    if (sortMode === 'name') return byName || b.best - a.best;
+    if (sortMode === 'current') return b.current - a.current || b.best - a.best || byName;
     if (sortMode === 'attempts') {
-      const attemptsA = (a.groups || []).reduce((sum, group) => sum + (group.attemptCount || 1), 0);
-      const attemptsB = (b.groups || []).reduce((sum, group) => sum + (group.attemptCount || 1), 0);
-      return attemptsB - attemptsA || b.best - a.best || a.name.localeCompare(b.name, 'en');
+      const attemptsA = a.groups.reduce((sum, group) => sum + group.attemptCount, 0);
+      const attemptsB = b.groups.reduce((sum, group) => sum + group.attemptCount, 0);
+      return attemptsB - attemptsA || b.best - a.best || byName;
     }
-    return b.best - a.best || a.name.localeCompare(b.name, 'en');
+    return b.best - a.best || byName;
   };
   return visible.sort(compare);
 }
@@ -467,9 +533,9 @@ function updateFilterSummary(characters) {
   const filters = [];
   const roleLabels = [['K', 'Killer'], ['S', 'Survivor'], ['O', 'Both']].filter(([tag]) => enabledTags[tag]).map(([, label]) => label);
   if (roleLabels.length < 3) filters.push(`Roles: ${roleLabels.join(', ') || 'none'}`);
-  if (activeOnly) filters.push('Active only');
+  if (statusFilter !== 'all') filters.push(statusFilter === 'active' ? 'Active only' : 'Finished only');
   if (multipleAttemptsOnly) filters.push('Multiple attempts');
-  if (minimumScore) filters.push(`Min. ${activeOnly ? 'active ' : ''}score: ${minimumScore}`);
+  if (minimumScore) filters.push(`Min. ${statusFilter === 'all' ? '' : statusFilter + ' '}score: ${minimumScore}`);
   selectedWincons.forEach(key => filters.push(`Wincon: ${availableWincons.get(key) || key}`));
   if (searchQuery.trim()) filters.push(`Search: ${searchQuery.trim()}`);
   active.innerHTML = filters.map(label => `<span class="filter-summary-chip">${escapeHtml(label)}</span>`).join('');
@@ -482,7 +548,7 @@ function updateWinconOptions(characters) {
   const winconCounts = new Map();
   (characters || []).filter(character => character.type !== 'playthrough' && !character.play).forEach(character => (character.streaks || []).forEach(streak => {
     const label = String(streak.category || '').trim();
-    const key = label.toLowerCase();
+    const key = canonicalWincon(label);
     if (!label || key === 'playthrough') return;
     if (!availableWincons.has(key)) availableWincons.set(key, label);
     winconCounts.set(key, (winconCounts.get(key) || 0) + 1);
@@ -504,7 +570,7 @@ function renderSelectedWincons() {
 function addWinconFilter() {
   const input = document.getElementById('wincon-filter-input');
   const feedback = document.getElementById('wincon-filter-feedback');
-  const key = input.value.trim().toLowerCase();
+  const key = canonicalWincon(input.value);
   if (!availableWincons.has(key) || selectedWincons.has(key)) {
     feedback.hidden = false;
     feedback.textContent = selectedWincons.has(key) ? 'This win condition is already selected.' : 'Choose a win condition from the list.';
@@ -541,11 +607,12 @@ let steamExportSelected = new Set();
 function buildSteamExportRows(characters) {
   const rows = [];
   (characters || []).filter(c => !c.play && c.type !== 'playthrough').forEach(c => {
-    const groups = groupStreaksByCategory(c.streaks || []);
+    const groups = c.groups || groupStreaksByCategory(c.streaks || [], c.name);
     groups.forEach(g => {
       const tags = g.tags && g.tags.length ? g.tags : c.tags || ['K'];
       rows.push({
         id: `best-${rows.length}`,
+        seriesId: g.id,
         order: rows.length,
         name: c.name,
         category: g.category,
@@ -556,6 +623,7 @@ function buildSteamExportRows(characters) {
       if (g.activeAttempt) {
         rows.push({
           id: `current-${rows.length}`,
+          seriesId: g.id,
           order: rows.length,
           name: c.name,
           category: g.category,
@@ -602,7 +670,7 @@ function steamExportOrderedRows(rows, matchingIds) {
 function steamExportText(matchingIds = steamExportMatchingIds()) {
   const selected = steamExportOrderedRows(steamExportRows.filter(row => steamExportSelected.has(row.id)), matchingIds);
   const format = document.getElementById('steam-export-format').value;
-  const profilePage = new URL(STREAKI_CONFIG.page, 'https://qlemi.github.io/website/streaki/');
+  const profilePage = new URL(STREAKI_CONFIG.page, STREAKS_PUBLIC_URL);
   const header = `[h2]You can check my streaks [url=${profilePage.href}] HERE [/url][/h2]`;
   if (format === 'compact') {
     return selected.map(row => `${row.name} - ${row.category}: ${row.value}${row.active ? ' [ONGOING]' : ''}`).join('\n');
@@ -666,10 +734,26 @@ function updateSteamExportPreview(matchingIds) {
   document.getElementById('steam-export-count').textContent = `${steamExportSelected.size} selected`;
   document.getElementById('steam-export-feedback').textContent = '';
 }
-function openSteamExport() {
+function openSteamExport(filtered = false) {
   if (!cachedCharacters) return;
   steamExportRows = buildSteamExportRows(cachedCharacters);
-  steamExportSelected = new Set(steamExportRows.map(row => row.id));
+  const visibleCharacters = filtered ? filterCharacters(cachedCharacters)
+    .filter(character => !character.play && character.type !== 'playthrough') : [];
+  const visibleGroups = new Set(visibleCharacters.flatMap(character => character.groups.map(group => group.id)));
+  if (filtered && statusFilter === 'finished') {
+    const represented = new Set(steamExportRows.filter(row => !row.active).map(row => row.seriesId));
+    for (const character of visibleCharacters) {
+      for (const group of character.groups) {
+        if (represented.has(group.id) || group.finishedScore === undefined) continue;
+        steamExportRows.push({ id: 'finished-' + group.id, seriesId: group.id, order: steamExportRows.length,
+          name: character.name, category: group.category, value: group.finishedScore, active: false, tags: group.tags });
+      }
+    }
+  }
+  steamExportSelected = new Set(steamExportRows.filter(row => !filtered || (
+    visibleGroups.has(row.seriesId) && (statusFilter === 'all' || row.active === (statusFilter === 'active')) &&
+    (statusFilter === 'all' || row.value >= minimumScore)
+  )).map(row => row.id));
   document.querySelectorAll('.steam-export-role-filter input').forEach(input => {
     input.checked = true;
   });
@@ -689,55 +773,197 @@ function openSteamExport() {
   updateSteamExport();
   document.getElementById('steam-export-dialog').showModal();
 }
-function renderWinconBlock(g, idx, type) {
-  const isActive = g.isBestActive;
-  const hasCurrent = !!g.activeAttempt;
-  const hasHistory = g.hasHistory;
-  const role = typeClass(type).trim() || 'killer';
-  const historyId = hasHistory ? `streak-history-${++historyIdCounter}` : '';
-  const mainBadge = isActive ? '<span class="wc-badge active">ACTIVE</span>' : '';
-  const expandBtn = hasHistory ? `<button type="button" class="wc-history-toggle" aria-expanded="false" aria-label="Show previous attempts" aria-controls="${historyId}" title="Show previous attempts">
-       <span class="wc-edge-arrow left" aria-hidden="true"></span>
-       <span class="wc-history-summary">Previous runs</span>
-       <span class="wc-edge-arrow right" aria-hidden="true"></span>
-     </button>` : '';
-  const currentLine = hasCurrent ? `
-    <div class="wc-current">
-      <span class="wc-badge active subtle">ACTIVE</span>
-      <span class="wc-current-val">${g.activeAttempt.value}</span>
-    </div>` : '';
-  const mainToggleAttrs = hasHistory ? `role="button" tabindex="0" aria-expanded="false" aria-controls="${historyId}" aria-label="${escapeHtml(g.category)}, best score ${g.best}, attempts"` : '';
-  let historyPanel = '';
-  if (hasHistory) {
-    historyPanel = `
-      <div class="wc-history" id="${historyId}" hidden>
-        ${g.attempts.map((a, i) => `
-          <div class="wc-hist-row ${a.active ? 'is-active' : ''} ${i === 0 ? 'is-top' : ''}">
-            <span class="wc-hist-rank">${i === 0 ? 'BEST' : `ATTEMPT #${i}`}</span>
-            <span class="wc-hist-val">${a.value}</span>
-            <span class="wc-hist-state ${a.active ? 'is-active' : i === 0 ? 'is-best' : 'is-done'}">${a.active ? 'ACTIVE' : i === 0 ? 'RECORD' : 'COMPLETED'}</span>
-          </div>
-        `).join('')}
-        <button type="button" class="wc-history-collapse" aria-label="Collapse previous attempts">
-          <span class="wc-edge-arrow" aria-hidden="true"></span>
-          <span class="wc-edge-arrow" aria-hidden="true"></span>
-        </button>
-      </div>`;
-  }
+function renderWinconBlock(group, character, showRoles = false) {
+  const { id, category, record, current, attemptCount, hasHistory, dated, attempts } = group;
+  const open = openHistories.has(id);
+  const showAll = fullHistories.has(id);
+  const shownAttempts = showAll ? attempts : attempts.slice(0, 5);
+  const role = typeFromTags(group.tags);
+  const title = escapeHtml(category);
+  const context = escapeHtml(character + ' Â· ' + category);
+  const roles = group.tags.map(tag => TAG_LABELS[tag]).filter(Boolean).join(' / ');
+  const score = (label, value, className) =>
+    `<span class="streak-score ${className}"><span class="streak-score-label">${label}</span> <strong>${value}</strong></span>`;
   return `
-    <div class="wc-block role-${role} ${isActive ? 'is-active' : ''} ${hasCurrent ? 'has-current' : ''}">
-      <div class="wc-main ${hasHistory ? 'wc-main-expandable' : ''}" ${mainToggleAttrs}>
-        <div class="wc-left">
-          ${mainBadge}
-          <span class="wc-name" title="${escapeHtml(g.category)}">${escapeHtml(g.category)}</span>
+    <section class="streak-series streak-series--${role}" id="series-${id}" tabindex="-1"${linkedResultId === 'series-' + id ? ' data-highlighted' : ''}>
+      <div class="streak-series-head">
+        <div class="streak-series-name">
+          <h5 title="${title}">${title}</h5>
+          ${showRoles ? `<span class="streak-series-role" title="${escapeHtml(roles)}">${escapeHtml(roles)}</span>` : ''}
         </div>
-        <div class="wc-result">
-          <span class="wc-val ${idx === 0 || isActive ? 'top' : ''}">${g.best}</span>
+        <div class="streak-scores">
+          ${current ? score('Active', current.value, 'is-current') : ''}
+          ${score('<abbr title="Personal best">PB</abbr>', record.value, 'is-record')}
+        </div>
+        <div class="streak-series-actions">
+          <button type="button" class="streak-action streak-series-icon" data-series-action="rules" popovertarget="streak-rules-popover" aria-expanded="false" aria-controls="streak-rules-popover" aria-label="Rules for ${context}" title="Win condition rules"><span aria-hidden="true">?</span></button>
         </div>
       </div>
-      ${currentLine}
-      ${hasHistory ? `<div class="wc-drawer">${expandBtn}${historyPanel}</div>` : ''}
-    </div>`;
+      ${hasHistory ? `
+        <button type="button" class="streak-action streak-attempt-toggle" data-series-action="attempts" aria-expanded="${open}" aria-controls="attempts-${id}">
+          <span class="streak-attempt-label">${open ? 'Hide attempts' : 'Attempts'}</span>
+          <span class="streak-attempt-number">${attemptCount}</span>
+          <span class="streak-attempt-chevron" aria-hidden="true"></span>
+        </button>` : ''}
+      ${hasHistory ? `
+        <div class="streak-attempts" id="attempts-${id}"${open ? '' : ' hidden'}>
+          <p>${dated ? 'Newest first' : 'Highest score first'}</p>
+          <ol>${shownAttempts.map(attempt => `
+            <li>
+              <strong>${attempt.value}</strong>
+              <div class="streak-attempt-state">
+                <span class="${attempt.active ? 'is-current' : ''}">${attempt.active ? 'Active' : 'Finished'}</span>
+                ${attempt.value === record.value ? '<span class="is-record">PB</span>' : ''}
+              </div>
+              ${attempt.date ? `<time datetime="${escapeHtml(attempt.date)}">${escapeHtml(attempt.date)}</time>` : ''}
+            </li>`).join('')}</ol>
+          ${attempts.length > 5 ? `<button type="button" class="streak-action" data-series-action="more">${showAll ? 'Show fewer attempts' : 'Show all ' + attemptCount + ' attempts'}</button>` : ''}
+        </div>` : ''}
+    </section>`;
+}
+let rulesTrigger = null;
+function positionWinconRules() {
+  const panel = document.getElementById('streak-rules-popover');
+  if (!panel.matches(':popover-open') || !rulesTrigger) return;
+  if (!rulesTrigger.isConnected) {
+    panel.hidePopover();
+    return;
+  }
+  const edge = 12;
+  const gap = 7;
+  const viewportWidth = document.documentElement.clientWidth;
+  const viewportHeight = document.documentElement.clientHeight;
+  const anchor = rulesTrigger.getBoundingClientRect();
+  if (anchor.bottom <= 0 || anchor.top >= viewportHeight) {
+    panel.hidePopover();
+    return;
+  }
+  const below = Math.max(0, viewportHeight - anchor.bottom - gap - edge);
+  const above = Math.max(0, anchor.top - gap - edge);
+  const openAbove = below < panel.scrollHeight && above > below;
+  panel.style.maxHeight = Math.max(0, openAbove ? above : below) + 'px';
+  const { width, height } = panel.getBoundingClientRect();
+  panel.style.left = Math.max(edge, Math.min(anchor.right - width, viewportWidth - width - edge)) + 'px';
+  panel.style.top = (openAbove ? anchor.top - gap - height : anchor.bottom + gap) + 'px';
+}
+function appendWinconRule(definition, value) {
+  const marker = /^\s*[-*+\u2022]\s+/;
+  const lines = Array.isArray(value) ? value : value.split(/\r?\n/);
+  if (!Array.isArray(value) && !lines.some(line => marker.test(line))) {
+    definition.textContent = value;
+    return;
+  }
+  let list = null;
+  for (const line of lines) {
+    const text = line.replace(marker, '').trim();
+    if (!text) continue;
+    if (Array.isArray(value) || marker.test(line)) {
+      if (!list) {
+        list = document.createElement('ul');
+        definition.append(list);
+      }
+      const item = document.createElement('li');
+      item.textContent = text;
+      list.append(item);
+    } else {
+      list = null;
+      const paragraph = document.createElement('p');
+      paragraph.textContent = text;
+      definition.append(paragraph);
+    }
+  }
+}
+function showWinconRules(group, button) {
+  const panel = document.getElementById('streak-rules-popover');
+  if (rulesTrigger === button && panel.matches(':popover-open')) {
+    panel.hidePopover();
+    return;
+  }
+  rulesTrigger?.setAttribute('aria-expanded', 'false');
+  rulesTrigger = button;
+  button.setAttribute('aria-expanded', 'true');
+  document.getElementById('streak-rules-title').textContent = group.category;
+  const contents = document.getElementById('streak-rules-content');
+  contents.replaceChildren();
+  const { description, exceptions } = group.rules;
+  for (const [label, value] of [
+    ['Win condition', description || 'Rules for this win condition have not been added yet.'],
+    ['Exceptions and restrictions', exceptions]
+  ]) {
+    if (!value || (Array.isArray(value) && !value.some(line => line.trim()))) continue;
+    const term = document.createElement('dt');
+    const definition = document.createElement('dd');
+    term.textContent = label;
+    appendWinconRule(definition, value);
+    contents.append(term, definition);
+  }
+  if (!panel.matches(':popover-open')) panel.showPopover({ source: button });
+  positionWinconRules();
+  if (panel.matches(':popover-open')) panel.focus({ preventScroll: true });
+}
+let copyToastTimer;
+function copyWithSelection(text) {
+  const previousFocus = document.activeElement;
+  const input = document.createElement('textarea');
+  input.className = 'streak-copy-buffer';
+  input.value = text;
+  input.readOnly = true;
+  input.tabIndex = -1;
+  document.body.append(input);
+  try {
+    input.focus({ preventScroll: true });
+    input.select();
+    return document.execCommand('copy');
+  } catch {
+    return false;
+  } finally {
+    input.remove();
+    previousFocus?.focus({ preventScroll: true });
+  }
+}
+async function copyStreakAddress(url) {
+  let copied = true;
+  try {
+    await navigator.clipboard.writeText(url.href);
+  } catch {
+    copied = copyWithSelection(url.href);
+  }
+  const toast = document.getElementById('streak-action-status');
+  window.clearTimeout(copyToastTimer);
+  toast.replaceChildren(copied ? 'Copied' : 'Could not copy link');
+  copyToastTimer = window.setTimeout(() => toast.replaceChildren(), 1600);
+}
+function characterLink(id) {
+  const url = new URL(STREAKI_CONFIG.page, STREAKS_PUBLIC_URL);
+  url.hash = 'c=' + id;
+  return url;
+}
+function handleSeriesAction(event, character, groups, showRoles) {
+  const button = event.target.closest('[data-series-action]');
+  if (!button) return;
+  const block = button.closest('.streak-series');
+  const id = block.id.slice('series-'.length);
+  const group = groups.find(item => item.id === id);
+  if (!group) return;
+  switch (button.dataset.seriesAction) {
+    case 'rules':
+      event.preventDefault();
+      showWinconRules(group, button);
+      break;
+    case 'attempts': {
+      const open = !openHistories.has(id);
+      if (open) openHistories.add(id);else openHistories.delete(id);
+      button.setAttribute('aria-expanded', String(open));
+      button.querySelector('.streak-attempt-label').textContent = open ? 'Hide attempts' : 'Attempts';
+      document.getElementById(button.getAttribute('aria-controls')).hidden = !open;
+      break;
+    }
+    case 'more':
+      if (fullHistories.has(id)) fullHistories.delete(id);else fullHistories.add(id);
+      block.outerHTML = renderWinconBlock(group, character, showRoles);
+      document.querySelector('#series-' + id + ' [data-series-action="more"]').focus();
+      break;
+  }
 }
 function setDrawerOpen(panel, open) {
   const previous = drawerAnimations.get(panel);
@@ -771,55 +997,6 @@ function setDrawerOpen(panel, open) {
     if (!open) panel.setAttribute('hidden', '');
     drawerAnimations.delete(panel);
   };
-}
-function bindExpanders(root) {
-  root.querySelectorAll('.wc-history-toggle').forEach(btn => {
-    if (btn.dataset.bound) return;
-    btn.dataset.bound = '1';
-    btn.addEventListener('click', e => {
-      e.preventDefault();
-      e.stopPropagation();
-      const block = btn.closest('.wc-block');
-      if (!block) return;
-      const panel = block.querySelector('.wc-history');
-      if (!panel) return;
-      const open = btn.getAttribute('aria-expanded') !== 'true';
-      if (open) {
-        btn.classList.remove('is-closing');
-      } else {
-        btn.classList.add('is-closing');
-        window.setTimeout(() => btn.classList.remove('is-closing'), 170);
-      }
-      setDrawerOpen(panel, open);
-      block.classList.toggle('is-expanded', open);
-      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      const mainToggle = block.querySelector('.wc-main-expandable');
-      if (mainToggle) {
-        mainToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      }
-      btn.classList.toggle('open', open);
-      btn.setAttribute('aria-label', open ? 'Hide previous attempts' : 'Show previous attempts');
-    });
-    const block = btn.closest('.wc-block');
-    const mainToggle = block && block.querySelector('.wc-main-expandable');
-    if (!mainToggle || mainToggle.dataset.bound) return;
-    mainToggle.dataset.bound = '1';
-    mainToggle.addEventListener('click', () => btn.click());
-    mainToggle.addEventListener('keydown', event => {
-      if (event.key !== 'Enter' && event.key !== ' ') return;
-      event.preventDefault();
-      btn.click();
-    });
-  });
-  root.querySelectorAll('.wc-history-collapse').forEach(btn => {
-    if (btn.dataset.bound) return;
-    btn.dataset.bound = '1';
-    btn.addEventListener('click', () => {
-      const block = btn.closest('.wc-block');
-      const toggle = block && block.querySelector('.wc-history-toggle');
-      if (toggle) toggle.click();
-    });
-  });
 }
 function parsePlayDate(raw) {
   if (!raw) return null;
@@ -962,23 +1139,114 @@ function bindPlayExpanders(root) {
     });
   });
 }
+function selectView(view) {
+  streakView = view === 'playthroughs' ? view : 'streaks';
+  document.querySelectorAll('[data-streak-view]').forEach(button => {
+    if (button.dataset.streakView === streakView) button.setAttribute('aria-current', 'page');
+    else button.removeAttribute('aria-current');
+  });
+  const controls = document.querySelector('.streak-controls');
+  const profilesOnly = streakView === 'playthroughs' || !hasConfiguredSources;
+  controls.classList.toggle('streak-controls-profile-only', profilesOnly);
+  controls.hidden = profilesOnly && STREAKI_PROFILES.length < 2;
+  document.querySelector('.results-heading .section-title').textContent = streakView === 'streaks' ? 'Streaks by character' : 'Playthroughs';
+  document.getElementById('streak-layout-switch').hidden = !hasConfiguredSources;
+  document.getElementById('filter-summary').hidden = streakView !== 'streaks';
+  document.getElementById('streak-play-type').closest('label').hidden = streakView !== 'playthroughs';
+}
+function loadCatalogAddress() {
+  const url = new URL(location.href);
+  const hash = new URLSearchParams(url.hash.slice(1));
+  const character = hash.get('c') || '';
+  const series = hash.get('s') || '';
+  linkedResultId = '';
+  if (/^[a-z0-9-]{1,40}$/.test(character)) linkedResultId = 'character-' + character;
+  else if (/^[a-z0-9-]{1,40}$/.test(series)) linkedResultId = 'series-' + series;
+  const filters = linkedResultId ? new URLSearchParams() : url.searchParams;
+  const roles = filters.get('r');
+  ['K', 'S', 'O'].forEach(tag => { enabledTags[tag] = roles === null || roles.includes(tag); });
+  searchQuery = filters.get('q') || '';
+  minimumScore = validCount(filters.get('min')) ?? 0;
+  multipleAttemptsOnly = filters.get('h') === '1';
+  const status = filters.get('status');
+  statusFilter = ['active', 'finished'].includes(status) ? status : 'all';
+  const sort = filters.get('sort');
+  sortMode = ['best-asc', 'name', 'attempts', 'current'].includes(sort) ? sort : 'best-desc';
+  selectedWincons = new Set(filters.getAll('w').map(canonicalWincon));
+  const type = filters.get('type');
+  const playType = document.getElementById('streak-play-type');
+  playType.value = ['challenge', 'session', 'survivor'].includes(type) ? type : 'all';
+  document.getElementById('streak-search').value = searchQuery;
+  document.getElementById('streak-min-score').value = minimumScore || '';
+  document.getElementById('streak-status').value = statusFilter;
+  document.getElementById('streak-sort').value = sortMode;
+  renderSelectedWincons();
+  selectView(linkedResultId ? 'streaks' : filters.get('view'));
+}
+function catalogAddress() {
+  const url = new URL(STREAKI_CONFIG.page, STREAKS_PUBLIC_URL);
+  const params = url.searchParams;
+  if (streakView !== 'streaks') params.set('view', streakView);
+  if (streakView === 'playthroughs') {
+    const type = document.getElementById('streak-play-type').value;
+    if (type !== 'all') params.set('type', type);
+  }
+  if (streakView === 'streaks') {
+    const roles = ['K', 'S', 'O'].filter(tag => enabledTags[tag]).join('');
+    if (roles !== 'KSO') params.set('r', roles);
+    if (searchQuery.trim()) params.set('q', searchQuery.trim());
+    if (minimumScore) params.set('min', minimumScore);
+    if (multipleAttemptsOnly) params.set('h', '1');
+    if (statusFilter !== 'all') params.set('status', statusFilter);
+    if (sortMode !== 'best-desc') params.set('sort', sortMode);
+    [...selectedWincons].sort().forEach(wincon => params.append('w', wincon));
+  }
+  return url;
+}
+function revealLinkedResult(announceMissing = false) {
+  const notice = document.getElementById('streak-link-notice');
+  notice.hidden = true;
+  if (!linkedResultId) return;
+  const target = document.getElementById(linkedResultId);
+  if (target) {
+    if (target.hasAttribute('data-revealed')) return;
+    target.dataset.revealed = '';
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({ block: 'center' });
+  } else if (announceMissing) {
+    notice.textContent = 'This streak link could not be found in the available results. You can browse the profile below.';
+    notice.hidden = false;
+  }
+}
 function renderDefault(characters) {
   const results = document.getElementById('streak-grid');
   cardLayout.disconnect();
+  const rules = document.getElementById('streak-rules-popover');
+  if (rules.matches(':popover-open')) rules.hidePopover();
   results.replaceChildren();
-  const play = characters.filter(c => c.type === 'playthrough' && c.play);
-  const rest = characters.filter(c => !(c.type === 'playthrough' && c.play));
+  const play = streakView === 'playthroughs';
   if (!characters.length) {
     const hasData = cachedCharacters.length > 0;
+    const canClear = hasData && !play;
     results.innerHTML = `
       <div class="streak-empty-state">
-        <h3>${hasData ? 'No matching results' : 'No streaks or playthroughs available'}</h3>
-        <p>${hasData ? 'Try a different search or clear your filters.' : 'Refresh the page data to check for updates.'}</p>
-        <button class="streak-empty-clear" type="button">${hasData ? 'Clear filters' : 'Refresh data'}</button>
+        <h3>${hasData ? 'No matching results' : play ? 'No playthroughs available' : 'No streaks available'}</h3>
+        <p>${hasData ? (play ? 'Choose another playthrough type.' : 'Try a different search or clear your filters.') : 'Refresh the page data to check for updates.'}</p>
+        <button class="streak-empty-clear" type="button">${canClear || hasData ? 'Clear filters' : 'Refresh data'}</button>
       </div>`;
-    results.querySelector('.streak-empty-clear').addEventListener('click', hasData ? clearFilters : () => {
-      document.querySelector('header .refresh-btn').focus();
-      refreshData();
+    results.querySelector('.streak-empty-clear').addEventListener('click', () => {
+      if (canClear) {
+        clearFilters();
+      } else if (hasData && play) {
+        const type = document.getElementById('streak-play-type');
+        type.value = 'all';
+        type.focus();
+        renderCharacters();
+      } else {
+        if (streakView !== 'streaks') selectView('streaks');
+        document.querySelector('header .refresh-btn').focus();
+        refreshData();
+      }
     });
     return;
   }
@@ -986,10 +1254,18 @@ function renderDefault(characters) {
     const card = document.createElement('article');
     const groups = c.groups || [];
     const type = typeFromTags(c.tags);
+    const characterId = streakLinkId(normSafe(c.name));
+    card.id = 'character-' + characterId;
+    card.tabIndex = -1;
+    if (linkedResultId === card.id) card.setAttribute('data-highlighted', '');
     card.className = 'card' + typeClass(type);
     card.classList.toggle('streak-density-many', groups.length >= 4);
-    const body = groups.map((g, idx) => renderWinconBlock(g, idx, type)).join('');
+    const showRoles = c.tags.length > 1;
+    const body = groups.map(group => renderWinconBlock(group, c.name, showRoles)).join('');
     card.innerHTML = `
+      <button type="button" class="streak-action streak-series-icon streak-card-copy" data-character-link aria-label="Copy link to ${escapeHtml(c.name)}" title="Copy character link">
+        <span class="streak-link-icon" aria-hidden="true"></span>
+      </button>
       <div class="card-top">
         <div class="portrait">
           <img src="${escapeHtml(c.image || PLACEHOLDER_IMG)}" alt="" loading="lazy" decoding="async">
@@ -1005,7 +1281,8 @@ function renderDefault(characters) {
       </div>
       <div class="streaks-list">${body}</div>
     `;
-    bindExpanders(card);
+    card.querySelector('[data-character-link]').addEventListener('click', () => void copyStreakAddress(characterLink(characterId)));
+    card.addEventListener('click', event => handleSeriesAction(event, c.name, groups, showRoles));
     return card;
   };
   const appendSection = (title, cards, renderCard) => {
@@ -1014,16 +1291,14 @@ function renderDefault(characters) {
     section.className = 'streak-results-section';
     const heading = document.createElement('h3');
     heading.textContent = title;
-    heading.className = 'streak-results-title';
+    heading.className = 'sr-only';
     const grid = document.createElement('div');
     grid.className = 'grid view-default';
     grid.append(...cards.map(renderCard));
     section.append(heading, grid);
     results.append(section);
   };
-  if (playthroughFirst) appendSection('Playthroughs', play, renderPlayCard);
-  appendSection('Streaks by character', rest, renderStreakCard);
-  if (!playthroughFirst) appendSection('Playthroughs', play, renderPlayCard);
+  appendSection(play ? 'Playthrough results' : 'Character results', characters, play ? renderPlayCard : renderStreakCard);
   bindPlayExpanders(results);
   observeCompactCards(results);
 }
@@ -1033,16 +1308,33 @@ function observeCompactCards(results) {
 }
 function renderCharacters(characters) {
   if (characters) {
-    cachedCharacters = characters;
+    cachedCharacters = characters.map(character => {
+      const groups = groupStreaksByCategory(character.streaks, character.name);
+      return { ...character, groups, best: groups[0]?.best ?? 0 };
+    });
+    updateStats(cachedCharacters);
     updateWinconOptions(cachedCharacters);
     document.getElementById('steam-copy-open').disabled = !cachedCharacters.some(c => c.type !== 'playthrough' && !c.play);
   }
   updateFilterButtons();
   if (!cachedCharacters) return;
-  const visible = filterCharacters(cachedCharacters);
-  updateStats(visible);
+  const isPlay = character => character.type === 'playthrough' && character.play;
+  const catalog = cachedCharacters.filter(character => !isPlay(character));
+  const playType = document.getElementById('streak-play-type').value;
+  const visible = streakView === 'playthroughs'
+    ? cachedCharacters.filter(character => isPlay(character) && (playType === 'all' || character.play.playType === playType))
+    : filterCharacters(catalog);
+  const focused = document.activeElement;
+  const focusedSeries = focused.closest('.streak-series');
+  const action = focused.dataset.seriesAction;
+  const revealed = document.querySelector('#streak-grid [data-revealed]')?.id;
   updateFilterSummary(visible);
+  document.getElementById('steam-copy-filtered').disabled = !visible.length;
   renderDefault(visible);
+  if (revealed) document.getElementById(revealed)?.setAttribute('data-revealed', '');
+  if (focusedSeries && action) {
+    document.getElementById(focusedSeries.id)?.querySelector('[data-series-action="' + action + '"]')?.focus({ preventScroll: true });
+  }
 }
 function toggleTag(tag) {
   enabledTags[tag] = !enabledTags[tag];
@@ -1053,29 +1345,11 @@ function updateFilterButtons() {
     btn.classList.toggle('active', !!enabledTags[btn.dataset.tag]);
     btn.setAttribute('aria-pressed', String(!!enabledTags[btn.dataset.tag]));
   });
-  const activeFilter = document.getElementById('active-only-filter');
-  if (activeFilter) {
-    activeFilter.classList.toggle('active', activeOnly);
-    activeFilter.setAttribute('aria-pressed', String(activeOnly));
-  }
   const historyFilter = document.getElementById('history-only-filter');
   if (historyFilter) {
     historyFilter.classList.toggle('active', multipleAttemptsOnly);
     historyFilter.setAttribute('aria-pressed', String(multipleAttemptsOnly));
   }
-  const playthroughFilter = document.getElementById('playthrough-position-filter');
-  if (playthroughFilter) {
-    playthroughFilter.classList.toggle('active', playthroughFirst);
-    playthroughFilter.setAttribute('aria-pressed', String(playthroughFirst));
-  }
-}
-function togglePlaythroughPosition() {
-  playthroughFirst = !playthroughFirst;
-  renderCharacters();
-}
-function toggleActiveOnly() {
-  activeOnly = !activeOnly;
-  renderCharacters();
 }
 function toggleHistoryOnly() {
   multipleAttemptsOnly = !multipleAttemptsOnly;
@@ -1089,7 +1363,8 @@ function clearFilters() {
   enabledTags.K = true;
   enabledTags.S = true;
   enabledTags.O = true;
-  activeOnly = false;
+  statusFilter = 'all';
+  document.getElementById('streak-status').value = statusFilter;
   multipleAttemptsOnly = false;
   minimumScore = 0;
   selectedWincons.clear();
@@ -1106,7 +1381,6 @@ function clearFilters() {
 }
 async function refreshData() {
   if (!hasConfiguredSources) return;
-  document.querySelector('.streak-filter-details').open = false;
   const requestId = ++latestRefresh;
   refreshController?.abort();
   const controller = new AbortController();
@@ -1124,13 +1398,17 @@ async function refreshData() {
     const result = await loadCharactersFromSheet(controller.signal);
     if (requestId !== latestRefresh) return;
     renderSourceReports(result.reports);
-    if (result.reports.every(report => report.status === 'error')) throw new Error('No data source could be reached.');
-    renderCharacters(result.characters);
-    status.textContent = 'Refresh finished.';
+    if (!result.snapshots.some(Boolean)) throw new Error('No data source could be reached.');
+    sourceSnapshots = result.snapshots;
+    writeStreakStorage(sourcesKey, sourceSnapshots);
+    renderCharacters(charactersFromSnapshots(sourceSnapshots));
+    revealLinkedResult(true);
+    status.textContent = result.reports.some(report => report.status === 'error') ? 'Some sources could not be refreshed.' : 'Refresh finished.';
   } catch {
     if (requestId !== latestRefresh) return;
     const message = cachedCharacters ? 'Refresh failed. Showing the results already loaded on this page.' : 'Unable to load streaks. Use Refresh data to try again.';
     status.textContent = message;
+    revealLinkedResult(true);
     if (!cachedCharacters) {
       grid.innerHTML = '<p class="error-msg" role="alert">' + message + '</p>';
     } else {
@@ -1151,13 +1429,32 @@ async function refreshData() {
   }
 }
 document.addEventListener('DOMContentLoaded', async () => {
+  const rules = document.getElementById('streak-rules-popover');
+  rules.addEventListener('toggle', () => {
+    if (rules.matches(':popover-open')) return;
+    rulesTrigger?.setAttribute('aria-expanded', 'false');
+    rulesTrigger = null;
+  });
+  rules.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    event.preventDefault();
+    const button = rulesTrigger;
+    rules.hidePopover();
+    button?.focus();
+  });
+  window.addEventListener('resize', positionWinconRules);
+  document.addEventListener('scroll', positionWinconRules, { capture: true, passive: true });
   const layoutSwitch = document.getElementById('streak-layout-switch');
   const results = document.getElementById(layoutSwitch.getAttribute('aria-controls'));
+  loadCatalogAddress();
+  window.addEventListener('hashchange', () => {
+    loadCatalogAddress();
+    renderCharacters();
+    revealLinkedResult(!!cachedCharacters || !hasConfiguredSources);
+  });
   if (!hasConfiguredSources) {
-    const controls = document.querySelector('.streak-controls');
-    controls.classList.add('streak-controls-unconfigured');
-    controls.hidden = controls.querySelector('.streak-profiles').hidden;
-    controls.querySelector('.streak-filter-details > summary').textContent = 'More options';
+    document.querySelector('.streak-view-nav').hidden = true;
+    revealLinkedResult(true);
     layoutSwitch.hidden = true;
     results.setAttribute('aria-busy', 'false');
     results.innerHTML = `
@@ -1167,21 +1464,42 @@ document.addEventListener('DOMContentLoaded', async () => {
       </div>`;
     return;
   }
+  const copyLinks = document.getElementById('streak-show-copy-links');
+  const copyLinksKey = 'dbd-streaks:show-copy-links';
+  copyLinks.checked = readStreakStorage(copyLinksKey, false) === true;
+  results.classList.toggle('show-copy-links', copyLinks.checked);
+  copyLinks.addEventListener('change', () => {
+    results.classList.toggle('show-copy-links', copyLinks.checked);
+    writeStreakStorage(copyLinksKey, copyLinks.checked);
+  });
+  const useGrid = readStreakStorage('dbd-streaks:uniform-grid', false) === true;
+  results.classList.toggle('streak-grid-uniform', useGrid);
+  layoutSwitch.setAttribute('aria-checked', String(useGrid));
   layoutSwitch.addEventListener('click', () => {
     const uniformGrid = results.classList.toggle('streak-grid-uniform');
     layoutSwitch.setAttribute('aria-checked', String(uniformGrid));
+    writeStreakStorage('dbd-streaks:uniform-grid', uniformGrid);
     cardLayout.disconnect();
     observeCompactCards(results);
   });
   document.querySelectorAll('.tag-filter[data-tag]').forEach(btn => {
     btn.addEventListener('click', () => toggleTag(btn.dataset.tag));
   });
-  const activeFilter = document.getElementById('active-only-filter');
-  if (activeFilter) activeFilter.addEventListener('click', toggleActiveOnly);
+  document.getElementById('streak-status').addEventListener('change', event => {
+    statusFilter = event.target.value;
+    renderCharacters();
+  });
+  document.querySelectorAll('[data-streak-view]').forEach(button => button.addEventListener('click', () => {
+    linkedResultId = '';
+    selectView(button.dataset.streakView);
+    const address = catalogAddress();
+    history.replaceState(null, '', address.search || location.pathname);
+    document.getElementById('streak-link-notice').hidden = true;
+    renderCharacters();
+  }));
+  document.getElementById('streak-play-type').addEventListener('change', () => renderCharacters());
   const historyFilter = document.getElementById('history-only-filter');
   if (historyFilter) historyFilter.addEventListener('click', toggleHistoryOnly);
-  const playthroughFilter = document.getElementById('playthrough-position-filter');
-  if (playthroughFilter) playthroughFilter.addEventListener('click', togglePlaythroughPosition);
   const streakSort = document.getElementById('streak-sort');
   if (streakSort) streakSort.addEventListener('change', () => {
     sortMode = streakSort.value;
@@ -1233,7 +1551,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   const search = document.getElementById('streak-search');
   if (search) search.addEventListener('input', () => setSearch(search.value));
   const exportDialog = document.getElementById('steam-export-dialog');
-  document.getElementById('steam-copy-open').addEventListener('click', openSteamExport);
+  document.getElementById('steam-copy-open').addEventListener('click', () => openSteamExport());
+  document.getElementById('steam-copy-filtered').addEventListener('click', () => openSteamExport(true));
   document.querySelector('.steam-export-close').addEventListener('click', () => exportDialog.close());
   ['steam-export-min', 'steam-export-max', 'steam-export-search'].forEach(id => {
     const control = document.getElementById(id);
@@ -1283,6 +1602,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     notice.className = 'source-notice source-notice-warning';
     notice.textContent = 'The portrait catalog is unavailable. Scores still load.';
     document.querySelector('main').prepend(notice);
+  }
+  if (sourceSnapshots.some(Boolean)) {
+    renderCharacters(charactersFromSnapshots(sourceSnapshots));
+    revealLinkedResult();
   }
   refreshButton.disabled = false;
   refreshButton.addEventListener('click', refreshData);

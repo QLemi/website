@@ -882,6 +882,28 @@
       "gender": "female",
       "license": "original",
       "gameId": "killer:the-judgment"
+    },
+    {
+      "id": "terrifier",
+      "name": "The Terrifier",
+      "aliases": [
+        "The Terrifier"
+      ],
+      "role": "killer",
+      "image": {
+        "url": "https://deadbydaylight.wiki.gg/images/K45_TheTerrifier_Portrait.png",
+        "alternatives": [],
+        "local": null
+      },
+      "releaseDate": "2026-11-24",
+      "releaseOrder": 44,
+      "catalogOrder": 44,
+      "chapterId": null,
+      "chapterName": null,
+      "introducedIn": null,
+      "gender": "male",
+      "license": "licensed",
+      "gameId": "killer:the-terrifier"
     }
   ]
 }

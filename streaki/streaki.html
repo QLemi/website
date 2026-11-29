@@ -7,12 +7,12 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style_streaki.css?v=cleanup-1">
+    <link rel="stylesheet" href="style_streaki.css?v=streaks-19">
     <script src="../SharedFiles/catalog.js?v=shared-1"></script>
-    <script src="config_streaki.js?v=profiles-1"></script>
-    <script src="script_streaki.js?v=cleanup-1" defer></script>
+    <script src="config_streaki.js?v=streaks-22"></script>
+    <script src="script_streaki.js?v=streaks-18" defer></script>
     <link href="https://fonts.googleapis.com/css2?family=Germania+One&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-    <script defer src="streak-layout.js?v=cleanup-1"></script>
+    <script defer src="streak-layout.js?v=streaks-6"></script>
     <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"13025904a55346ff8201f3e4a9a4eb5e"}'></script>
   </head>
   <body class="view-default">
@@ -51,6 +51,10 @@
           </div>
         </div>
       </div>
+      <nav class="streak-view-nav" aria-label="Streak views">
+        <button type="button" data-streak-view="streaks" aria-current="page">Streaks</button>
+        <button type="button" data-streak-view="playthroughs">Playthroughs</button>
+      </nav>
       <section class="streak-controls streak-top-panel" aria-label="Find streaks">
         <div class="controls">
           <input type="search" id="streak-search" class="streak-search" placeholder="Search characters or win conditions" autocomplete="off" aria-label="Search characters or win conditions">
@@ -59,34 +63,34 @@
             <span class="steam-chip-txt"></span>
           </a>
           <button class="refresh-btn" type="button" disabled>Refresh data</button>
-          <button class="steam-copy-btn" id="steam-copy-open" type="button" disabled>Copy for Steam</button>
         </div>
         <div class="tag-filters" role="group" aria-label="Role and status filters">
           <button class="tag-filter active" type="button" aria-pressed="true" data-tag="K">Killer</button>
           <button class="tag-filter active" type="button" aria-pressed="true" data-tag="S">Survivor</button>
           <button class="tag-filter active" type="button" aria-pressed="true" data-tag="O">Both</button>
-          <button class="tag-filter active-filter" id="active-only-filter" type="button" aria-pressed="false">Active only</button>
+          <label class="streak-status">Status <select id="streak-status"><option value="all">All</option><option value="active">Active</option><option value="finished">Finished</option></select></label>
           <button class="tag-filter active-filter" id="history-only-filter" type="button" aria-pressed="false">Multiple attempts</button>
-          <button class="tag-filter tag-filter-p" id="playthrough-position-filter" type="button" aria-pressed="false">Playthrough first</button>
+
         </div>
         <details class="streak-filter-details">
           <summary>More filters and sorting</summary>
           <div class="streak-advanced">
-            <details class="streak-profiles" hidden>
-              <summary><span>Profiles</span><strong class="streak-profile-current"></strong></summary>
-              <nav class="streak-profile-list" aria-label="Streak profiles"></nav>
-            </details>
             <label class="streak-sort-select" for="streak-sort"><span>Sort by</span>
               <select id="streak-sort" aria-label="Sort streaks">
                 <option value="best-desc">Best score (high to low)</option>
                 <option value="best-asc">Best score (low to high)</option>
                 <option value="name">Character name (A-Z)</option>
                 <option value="attempts">Most attempts</option>
+                <option value="current">Current result (high to low)</option>
               </select>
             </label>
-            <label class="streak-filter-select" for="streak-min-score"><span>Min. score</span>
+            <label class="streak-filter-select" for="streak-min-score"><span>Minimum score</span>
               <input id="streak-min-score" type="number" min="0" step="1" inputmode="numeric" placeholder="Any" aria-label="Minimum streak score">
             </label>
+            <details class="streak-profiles" hidden>
+              <summary><span>Profile</span><strong class="streak-profile-current"></strong></summary>
+              <nav class="streak-profile-list" aria-label="Streak profiles"></nav>
+            </details>
             <div class="wincon-filter">
               <label for="wincon-filter-input">Win condition</label>
               <div class="wincon-filter-entry">
@@ -97,6 +101,14 @@
               <div id="wincon-filter-selected" class="wincon-filter-selected" aria-live="polite"></div>
               <p id="wincon-filter-feedback" class="wincon-filter-feedback" role="status" hidden></p>
             </div>
+            <label class="streak-copy-setting">
+              <input id="streak-show-copy-links" type="checkbox">
+              <span>Show copy link buttons</span>
+            </label>
+            <div class="streak-steam-actions">
+              <button class="steam-copy-btn" id="steam-copy-open" type="button" disabled>Copy for Steam</button>
+              <button class="steam-copy-btn" id="steam-copy-filtered" type="button" disabled>Copy filtered results</button>
+            </div>
           </div>
         </details>
         <span class="sr-only" id="refresh-status" role="status"></span>
@@ -105,8 +117,10 @@
 
     <main id="dbd-main" tabindex="-1">
       <section class="source-reports" id="source-reports" aria-label="Data issues" aria-live="polite" hidden></section>
+      <p id="streak-link-notice" class="source-notice" role="status" hidden></p>
       <div class="results-heading">
-        <h2 class="section-title">Results</h2>
+        <h2 class="section-title">Streaks by character</h2>
+        <label class="streak-status" hidden>Type <select id="streak-play-type"><option value="all">All</option><option value="challenge">Challenges</option><option value="session">Killer sessions</option><option value="survivor">Survivor sessions</option></select></label>
         <button class="streak-layout-switch" id="streak-layout-switch" type="button" role="switch" aria-checked="false" aria-label="Grid layout" aria-controls="streak-grid">
           <span class="streak-layout-compact" aria-hidden="true">Compact</span>
           <span class="streak-layout-track" aria-hidden="true"></span>
@@ -124,6 +138,12 @@
     <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top" title="Back to top" aria-hidden="true">
       <span aria-hidden="true">↑</span>
     </button>
+
+    <p class="streak-copy-toast" id="streak-action-status" role="status" aria-atomic="true"></p>
+    <div class="streak-rules-popover" id="streak-rules-popover" popover="auto" role="region" aria-labelledby="streak-rules-title" tabindex="-1">
+      <h2 id="streak-rules-title"></h2>
+      <dl class="streak-rule-list" id="streak-rules-content"></dl>
+    </div>
 
     <dialog class="steam-export-dialog" id="steam-export-dialog" aria-labelledby="steam-export-title">
       <div class="steam-export-panel">

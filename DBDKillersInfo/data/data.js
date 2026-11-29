@@ -1,14 +1,7 @@
-
-
-
-
-
-
 const INITIAL_DATA = {
   "killers": [
     {
       "id": "trapper",
-      "name": "The Trapper",
       "difficulty": "Beginner",
       "skillFloor": 1,
       "skillCeiling": 4,
@@ -27,10 +20,6 @@ const INITIAL_DATA = {
         "Iridescent Stone"
       ],
       "patch": "10.1.2",
-      "releaseDate": "2016-06-14",
-      "releaseOrder": 1,
-      "chapter": "Base Game",
-      "update": "1.0.0",
       "recommendedCombos": [
         {
           "name": "1st Best Combo",
@@ -57,7 +46,6 @@ const INITIAL_DATA = {
     },
     {
       "id": "wraith",
-      "name": "The Wraith",
       "difficulty": "Beginner",
       "skillFloor": 1,
       "skillCeiling": 5,
@@ -75,15 +63,10 @@ const INITIAL_DATA = {
       "addonNotes": "placeholder",
       "recommendedAddons": [],
       "patch": "10.1.2",
-      "releaseDate": "2016-06-14",
-      "releaseOrder": 2,
-      "chapter": "Base Game",
-      "update": "1.0.0",
       "recommendedCombos": []
     },
     {
       "id": "hillbilly",
-      "name": "The Hillbilly",
       "difficulty": "Extremely Hard",
       "skillFloor": 7.5,
       "skillCeiling": 10,
@@ -108,10 +91,6 @@ const INITIAL_DATA = {
         "Spiked Boots"
       ],
       "patch": "10.1.2",
-      "releaseDate": "2016-06-14",
-      "releaseOrder": 3,
-      "chapter": "Base Game",
-      "update": "1.0.0",
       "recommendedCombos": [
         {
           "name": "Best Combo",
@@ -124,7 +103,6 @@ const INITIAL_DATA = {
     },
     {
       "id": "nurse",
-      "name": "The Nurse",
       "difficulty": "Very Hard",
       "skillFloor": 6.5,
       "skillCeiling": 8.5,
@@ -143,15 +121,10 @@ const INITIAL_DATA = {
       "addonNotes": "placeholder",
       "recommendedAddons": [],
       "patch": "10.1.2",
-      "releaseDate": "2016-08-18",
-      "releaseOrder": 4,
-      "chapter": "Chapter 1: The Last Breath",
-      "update": "1.1.0",
       "recommendedCombos": []
     },
     {
       "id": "shape",
-      "name": "The Shape",
       "difficulty": "Medium",
       "skillFloor": 2,
       "skillCeiling": 5,
@@ -173,15 +146,10 @@ const INITIAL_DATA = {
       "addonNotes": "placeholder",
       "recommendedAddons": [],
       "patch": "10.1.2",
-      "releaseDate": "2016-10-25",
-      "releaseOrder": 5,
-      "chapter": "Chapter 2: The HALLOWEEN® Chapter",
-      "update": "1.2.0",
       "recommendedCombos": []
     },
     {
       "id": "hag",
-      "name": "The Hag",
       "difficulty": "Medium",
       "skillFloor": 4,
       "skillCeiling": 6,
@@ -199,15 +167,10 @@ const INITIAL_DATA = {
       "addonNotes": "placeholder",
       "recommendedAddons": [],
       "patch": "10.1.2",
-      "releaseDate": "2016-12-08",
-      "releaseOrder": 6,
-      "chapter": "Chapter 3: Of Flesh and Mud",
-      "update": "1.3.0",
       "recommendedCombos": []
     },
     {
       "id": "doctor",
-      "name": "The Doctor",
       "difficulty": "Easy",
       "skillFloor": 2,
       "skillCeiling": 5,
@@ -224,15 +187,10 @@ const INITIAL_DATA = {
       "addonNotes": "placeholder",
       "recommendedAddons": [],
       "patch": "10.1.2",
-      "releaseDate": "2017-05-11",
-      "releaseOrder": 7,
-      "chapter": "Chapter 4: Spark of Madness",
-      "update": "1.5.0",
       "recommendedCombos": []
     },
     {
       "id": "huntress",
-      "name": "The Huntress",
       "difficulty": "Easy",
       "skillFloor": 2,
       "skillCeiling": 6,
@@ -250,15 +208,10 @@ const INITIAL_DATA = {
       "addonNotes": "placeholder",
       "recommendedAddons": [],
       "patch": "10.1.2",
-      "releaseDate": "2017-07-27",
-      "releaseOrder": 8,
-      "chapter": "Chapter 5: A Lullaby for the Dark",
-      "update": "1.6.0",
       "recommendedCombos": []
     },
     {
       "id": "cannibal",
-      "name": "The Cannibal",
       "difficulty": "Medium",
       "skillFloor": 3,
       "skillCeiling": 6,
@@ -274,15 +227,10 @@ const INITIAL_DATA = {
       "addonNotes": "placeholder",
       "recommendedAddons": [],
       "patch": "10.1.2",
-      "releaseDate": "2017-09-14",
-      "releaseOrder": 9,
-      "chapter": "Chapter 5.5: LEATHERFACE™",
-      "update": "1.7.0",
       "recommendedCombos": []
     },
     {
       "id": "nightmare",
-      "name": "The Nightmare",
       "difficulty": "Easy",
       "skillFloor": 2,
       "skillCeiling": 6.2,
@@ -301,15 +249,10 @@ const INITIAL_DATA = {
       "addonNotes": "placeholder",
       "recommendedAddons": [],
       "patch": "10.1.2",
-      "releaseDate": "2017-10-26",
-      "releaseOrder": 10,
-      "chapter": "Chapter 6: A Nightmare on Elm Street™",
-      "update": "1.8.0",
       "recommendedCombos": []
     },
     {
       "id": "pig",
-      "name": "The Pig",
       "difficulty": "Medium",
       "skillFloor": 0,
       "skillCeiling": 0,
@@ -327,15 +270,10 @@ const INITIAL_DATA = {
       "addonNotes": "placeholder",
       "recommendedAddons": [],
       "patch": "",
-      "releaseDate": "2018-01-23",
-      "releaseOrder": 11,
-      "chapter": "Chapter 7: The SAW™ Chapter",
-      "update": "1.9.0",
       "recommendedCombos": []
     },
     {
       "id": "clown",
-      "name": "The Clown",
       "difficulty": "Medium",
       "skillFloor": 0,
       "skillCeiling": 0,
@@ -353,15 +291,10 @@ const INITIAL_DATA = {
       "addonNotes": "placeholder",
       "recommendedAddons": [],
       "patch": "",
-      "releaseDate": "2018-06-12",
-      "releaseOrder": 12,
-      "chapter": "Chapter 8: Curtain Call",
-      "update": "2.0.0",
       "recommendedCombos": []
     },
     {
       "id": "spirit",
-      "name": "The Spirit",
       "difficulty": "Hard",
       "skillFloor": 6.2,
       "skillCeiling": 9.5,
@@ -383,10 +316,6 @@ const INITIAL_DATA = {
         "Muddy Sports Day Cap"
       ],
       "patch": "10.1.2",
-      "releaseDate": "2018-09-18",
-      "releaseOrder": 13,
-      "chapter": "Chapter 9: Shattered Bloodline",
-      "update": "2.2.0",
       "recommendedCombos": [
         {
           "name": "Best Combo",
@@ -399,7 +328,6 @@ const INITIAL_DATA = {
     },
     {
       "id": "legion",
-      "name": "The Legion",
       "difficulty": "Medium",
       "skillFloor": 0,
       "skillCeiling": 0,
@@ -415,15 +343,10 @@ const INITIAL_DATA = {
       "addonNotes": "placeholder",
       "recommendedAddons": [],
       "patch": "",
-      "releaseDate": "2018-12-11",
-      "releaseOrder": 14,
-      "chapter": "Chapter 10: Darkness Among Us",
-      "update": "2.5.0",
       "recommendedCombos": []
     },
     {
       "id": "plague",
-      "name": "The Plague",
       "difficulty": "Hard",
       "skillFloor": 0,
       "skillCeiling": 0,
@@ -443,15 +366,10 @@ const INITIAL_DATA = {
       "addonNotes": "placeholder",
       "recommendedAddons": [],
       "patch": "",
-      "releaseDate": "2019-03-19",
-      "releaseOrder": 15,
-      "chapter": "Chapter 11: Demise of the Faithful",
-      "update": "2.6.0",
       "recommendedCombos": []
     },
     {
       "id": "ghostface",
-      "name": "The Ghost Face",
       "difficulty": "Medium",
       "skillFloor": 0,
       "skillCeiling": 0,
@@ -470,15 +388,10 @@ const INITIAL_DATA = {
       "addonNotes": "placeholder",
       "recommendedAddons": [],
       "patch": "",
-      "releaseDate": "2019-06-18",
-      "releaseOrder": 16,
-      "chapter": "Chapter 12: Ghost Face®",
-      "update": "3.0.0",
       "recommendedCombos": []
     },
     {
       "id": "demogorgon",
-      "name": "The Demogorgon",
       "difficulty": "Hard",
       "skillFloor": 0,
       "skillCeiling": 0,
@@ -496,15 +409,10 @@ const INITIAL_DATA = {
       "addonNotes": "placeholder",
       "recommendedAddons": [],
       "patch": "",
-      "releaseDate": "2019-09-17",
-      "releaseOrder": 17,
-      "chapter": "Chapter 13: Stranger Things",
-      "update": "3.2.0",
       "recommendedCombos": []
     },
     {
       "id": "oni",
-      "name": "The Oni",
       "difficulty": "Hard",
       "skillFloor": 0,
       "skillCeiling": 0,
@@ -522,15 +430,10 @@ const INITIAL_DATA = {
       "addonNotes": "placeholder",
       "recommendedAddons": [],
       "patch": "",
-      "releaseDate": "2019-12-03",
-      "releaseOrder": 18,
-      "chapter": "Chapter 14: Cursed Legacy",
-      "update": "3.4.0",
       "recommendedCombos": []
     },
     {
       "id": "deathslinger",
-      "name": "The Deathslinger",
       "difficulty": "Medium",
       "skillFloor": 0,
       "skillCeiling": 0,
@@ -548,15 +451,10 @@ const INITIAL_DATA = {
       "addonNotes": "placeholder",
       "recommendedAddons": [],
       "patch": "",
-      "releaseDate": "2020-03-10",
-      "releaseOrder": 19,
-      "chapter": "Chapter 15: Chains of Hate",
-      "update": "3.6.0",
       "recommendedCombos": []
     },
     {
       "id": "executioner",
-      "name": "The Executioner",
       "difficulty": "Hard",
       "skillFloor": 0,
       "skillCeiling": 0,
@@ -574,15 +472,10 @@ const INITIAL_DATA = {
       "addonNotes": "placeholder",
       "recommendedAddons": [],
       "patch": "",
-      "releaseDate": "2020-06-16",
-      "releaseOrder": 20,
-      "chapter": "Chapter 16: Silent Hill",
-      "update": "4.0.0",
       "recommendedCombos": []
     },
     {
       "id": "blight",
-      "name": "The Blight",
       "difficulty": "Very Hard",
       "skillFloor": 5.7,
       "skillCeiling": 10,
@@ -604,15 +497,10 @@ const INITIAL_DATA = {
       "addonNotes": "placeholder",
       "recommendedAddons": [],
       "patch": "10.1.2",
-      "releaseDate": "2020-09-08",
-      "releaseOrder": 21,
-      "chapter": "Chapter 17: Descend Beyond",
-      "update": "4.2.0",
       "recommendedCombos": []
     },
     {
       "id": "twins",
-      "name": "The Twins",
       "difficulty": "Hard",
       "skillFloor": 0,
       "skillCeiling": 0,
@@ -633,15 +521,10 @@ const INITIAL_DATA = {
       "addonNotes": "placeholder",
       "recommendedAddons": [],
       "patch": "",
-      "releaseDate": "2020-12-01",
-      "releaseOrder": 22,
-      "chapter": "Chapter 18: A Binding of Kin",
-      "update": "4.4.0",
       "recommendedCombos": []
     },
     {
       "id": "trickster",
-      "name": "The Trickster",
       "difficulty": "Medium",
       "skillFloor": 0,
       "skillCeiling": 0,
@@ -660,15 +543,10 @@ const INITIAL_DATA = {
       "addonNotes": "placeholder",
       "recommendedAddons": [],
       "patch": "",
-      "releaseDate": "2021-03-30",
-      "releaseOrder": 23,
-      "chapter": "Chapter 19: All-Kill",
-      "update": "4.6.0",
       "recommendedCombos": []
     },
     {
       "id": "nemesis",
-      "name": "The Nemesis",
       "difficulty": "Medium",
       "skillFloor": 0,
       "skillCeiling": 0,
@@ -683,15 +561,10 @@ const INITIAL_DATA = {
       "addonNotes": "placeholder",
       "recommendedAddons": [],
       "patch": "",
-      "releaseDate": "2021-06-15",
-      "releaseOrder": 24,
-      "chapter": "Chapter 20: Resident Evil",
-      "update": "5.0.0",
       "recommendedCombos": []
     },
     {
       "id": "cenobite",
-      "name": "The Cenobite",
       "difficulty": "Hard",
       "skillFloor": 0,
       "skillCeiling": 0,
@@ -709,15 +582,10 @@ const INITIAL_DATA = {
       "addonNotes": "placeholder",
       "recommendedAddons": [],
       "patch": "",
-      "releaseDate": "2021-09-07",
-      "releaseOrder": 25,
-      "chapter": "Chapter 21: Hellraiser™",
-      "update": "5.2.0",
       "recommendedCombos": []
     },
     {
       "id": "artist",
-      "name": "The Artist",
       "difficulty": "Hard",
       "skillFloor": 0,
       "skillCeiling": 0,
@@ -733,15 +601,10 @@ const INITIAL_DATA = {
       "addonNotes": "placeholder",
       "recommendedAddons": [],
       "patch": "",
-      "releaseDate": "2021-11-30",
-      "releaseOrder": 26,
-      "chapter": "Chapter 22: Portrait of a Murder",
-      "update": "5.4.0",
       "recommendedCombos": []
     },
     {
       "id": "onryo",
-      "name": "The Onryo",
       "difficulty": "Hard",
       "skillFloor": 0,
       "skillCeiling": 0,
@@ -761,15 +624,10 @@ const INITIAL_DATA = {
       "addonNotes": "placeholder",
       "recommendedAddons": [],
       "patch": "",
-      "releaseDate": "2022-03-08",
-      "releaseOrder": 27,
-      "chapter": "Chapter 23: Sadako Rising",
-      "update": "5.6.0",
       "recommendedCombos": []
     },
     {
       "id": "dredge",
-      "name": "The Dredge",
       "difficulty": "Hard",
       "skillFloor": 0,
       "skillCeiling": 0,
@@ -788,15 +646,10 @@ const INITIAL_DATA = {
       "addonNotes": "placeholder",
       "recommendedAddons": [],
       "patch": "",
-      "releaseDate": "2022-06-07",
-      "releaseOrder": 28,
-      "chapter": "Chapter 24: Roots of Dread",
-      "update": "6.0.0",
       "recommendedCombos": []
     },
     {
       "id": "mastermind",
-      "name": "The Mastermind",
       "difficulty": "Medium",
       "skillFloor": 0,
       "skillCeiling": 0,
@@ -815,15 +668,10 @@ const INITIAL_DATA = {
       "addonNotes": "placeholder",
       "recommendedAddons": [],
       "patch": "",
-      "releaseDate": "2022-08-30",
-      "releaseOrder": 29,
-      "chapter": "Chapter 25: Resident Evil™: PROJECT W",
-      "update": "6.2.0",
       "recommendedCombos": []
     },
     {
       "id": "knight",
-      "name": "The Knight",
       "difficulty": "Hard",
       "skillFloor": 0,
       "skillCeiling": 0,
@@ -840,15 +688,10 @@ const INITIAL_DATA = {
       "addonNotes": "placeholder",
       "recommendedAddons": [],
       "patch": "",
-      "releaseDate": "2022-11-22",
-      "releaseOrder": 30,
-      "chapter": "Chapter 26: Forged in Fog",
-      "update": "6.4.0",
       "recommendedCombos": []
     },
     {
       "id": "skullmerchant",
-      "name": "The Skull Merchant",
       "difficulty": "Beginner",
       "skillFloor": 1,
       "skillCeiling": 5.5,
@@ -866,15 +709,10 @@ const INITIAL_DATA = {
       "addonNotes": "placeholder",
       "recommendedAddons": [],
       "patch": "",
-      "releaseDate": "2023-03-07",
-      "releaseOrder": 31,
-      "chapter": "Chapter 27: Tools of Torment",
-      "update": "6.6.0",
       "recommendedCombos": []
     },
     {
       "id": "singularity",
-      "name": "The Singularity",
       "difficulty": "Very Hard",
       "skillFloor": 7.2,
       "skillCeiling": 8.5,
@@ -895,15 +733,10 @@ const INITIAL_DATA = {
       "addonNotes": "placeholder",
       "recommendedAddons": [],
       "patch": "10.1.2",
-      "releaseDate": "2023-06-13",
-      "releaseOrder": 32,
-      "chapter": "Chapter 28: End Transmission",
-      "update": "7.0.0",
       "recommendedCombos": []
     },
     {
       "id": "xenomorph",
-      "name": "The Xenomorph",
       "difficulty": "Hard",
       "skillFloor": 0,
       "skillCeiling": 0,
@@ -921,15 +754,10 @@ const INITIAL_DATA = {
       "addonNotes": "placeholder",
       "recommendedAddons": [],
       "patch": "",
-      "releaseDate": "2023-08-29",
-      "releaseOrder": 33,
-      "chapter": "Chapter 29: Alien",
-      "update": "7.2.0",
       "recommendedCombos": []
     },
     {
       "id": "goodguy",
-      "name": "The Good Guy",
       "difficulty": "Medium",
       "skillFloor": 0,
       "skillCeiling": 0,
@@ -947,15 +775,10 @@ const INITIAL_DATA = {
       "addonNotes": "placeholder",
       "recommendedAddons": [],
       "patch": "",
-      "releaseDate": "2023-11-28",
-      "releaseOrder": 34,
-      "chapter": "Chapter 30: Chucky",
-      "update": "7.4.0",
       "recommendedCombos": []
     },
     {
       "id": "unknown",
-      "name": "The Unknown",
       "difficulty": "Hard",
       "skillFloor": 0,
       "skillCeiling": 0,
@@ -975,15 +798,10 @@ const INITIAL_DATA = {
       "addonNotes": "placeholder",
       "recommendedAddons": [],
       "patch": "",
-      "releaseDate": "2024-03-12",
-      "releaseOrder": 35,
-      "chapter": "Chapter 31: All Things Wicked",
-      "update": "7.6.0",
       "recommendedCombos": []
     },
     {
       "id": "lich",
-      "name": "The Lich",
       "difficulty": "Hard",
       "skillFloor": 0,
       "skillCeiling": 0,
@@ -999,15 +817,10 @@ const INITIAL_DATA = {
       "addonNotes": "placeholder",
       "recommendedAddons": [],
       "patch": "",
-      "releaseDate": "2024-06-03",
-      "releaseOrder": 36,
-      "chapter": "Chapter 32: Dungeons & Dragons",
-      "update": "8.0.0",
       "recommendedCombos": []
     },
     {
       "id": "darklord",
-      "name": "The Dark Lord",
       "difficulty": "Hard",
       "skillFloor": 5.2,
       "skillCeiling": 8.4,
@@ -1029,10 +842,6 @@ const INITIAL_DATA = {
         "Lapis Lazuli"
       ],
       "patch": "10.1.2",
-      "releaseDate": "2024-08-27",
-      "releaseOrder": 37,
-      "chapter": "Chapter 33: Castlevania",
-      "update": "8.2.0",
       "recommendedCombos": [
         {
           "name": "",
@@ -1045,7 +854,6 @@ const INITIAL_DATA = {
     },
     {
       "id": "houndmaster",
-      "name": "The Houndmaster",
       "difficulty": "Hard",
       "skillFloor": 0,
       "skillCeiling": 0,
@@ -1063,15 +871,10 @@ const INITIAL_DATA = {
       "addonNotes": "placeholder",
       "recommendedAddons": [],
       "patch": "",
-      "releaseDate": "2024-11-28",
-      "releaseOrder": 38,
-      "chapter": "Chapter 34: Doomed Course",
-      "update": "8.4.0",
       "recommendedCombos": []
     },
     {
       "id": "ghoul",
-      "name": "The Ghoul",
       "difficulty": "Easy",
       "skillFloor": 3,
       "skillCeiling": 9.2,
@@ -1089,15 +892,10 @@ const INITIAL_DATA = {
       "addonNotes": "placeholder",
       "recommendedAddons": [],
       "patch": "10.1.2",
-      "releaseDate": "2025-04-02",
-      "releaseOrder": 39,
-      "chapter": "Chapter 35: Tokyo Ghoul",
-      "update": "8.6.0",
       "recommendedCombos": []
     },
     {
       "id": "animatronic",
-      "name": "The Animatronic",
       "difficulty": "Hard",
       "skillFloor": 0,
       "skillCeiling": 0,
@@ -1117,15 +915,10 @@ const INITIAL_DATA = {
       "addonNotes": "placeholder",
       "recommendedAddons": [],
       "patch": "",
-      "releaseDate": "2025-06-17",
-      "releaseOrder": 40,
-      "chapter": "Chapter 36: Five Nights at Freddy's",
-      "update": "9.0.0",
       "recommendedCombos": []
     },
     {
       "id": "krasue",
-      "name": "The Krasue",
       "difficulty": "Hard",
       "skillFloor": 0,
       "skillCeiling": 0,
@@ -1144,15 +937,10 @@ const INITIAL_DATA = {
       "addonNotes": "placeholder",
       "recommendedAddons": [],
       "patch": "",
-      "releaseDate": "2025-09-23",
-      "releaseOrder": 41,
-      "chapter": "Chapter 37: Sinister Grace",
-      "update": "9.2.0",
       "recommendedCombos": []
     },
     {
       "id": "first",
-      "name": "The First",
       "difficulty": "Hard",
       "skillFloor": 0,
       "skillCeiling": 0,
@@ -1171,15 +959,10 @@ const INITIAL_DATA = {
       "addonNotes": "placeholder",
       "recommendedAddons": [],
       "patch": "",
-      "releaseDate": "2026-01-27",
-      "releaseOrder": 42,
-      "chapter": "Chapter 38: Stranger Things Chapter 2",
-      "update": "9.5.0",
       "recommendedCombos": []
     },
     {
       "id": "slasher",
-      "name": "The Slasher",
       "difficulty": "Medium",
       "skillFloor": 0,
       "skillCeiling": 0,
@@ -1200,15 +983,10 @@ const INITIAL_DATA = {
       "addonNotes": "placeholder",
       "recommendedAddons": [],
       "patch": "",
-      "releaseDate": "2026-06-16",
-      "releaseOrder": 43,
-      "chapter": "Chapter: Jason",
-      "update": "10.0.0",
       "recommendedCombos": []
     },
     {
       "id": "judgment",
-      "name": "The Judgment",
       "difficulty": "Extremely Hard",
       "skillFloor": 7.8,
       "skillCeiling": 10,
@@ -1232,44 +1010,5012 @@ const INITIAL_DATA = {
     }
   ],
   "builds": [
+
+
+      {
+        "id": "hens_artist_7",
+        "name": "Unique Artist - Stagger Shot Artist",
+        "killerIds": [
+          "artist"
+        ],
+        "tags": [
+          "Hens",
+          "AuraReading",
+          "GenRegression",
+          "Info"
+        ],
+        "addons": [
+          "Severed Hands",
+          "Thick Tar"
+        ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.1.2",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "Discordance",
+          "K22P02",
+          "Surveillance",
+          "killer:barbecue-chilli"
+        ]
+      },
+      {
+        "id": "hens_cenobite_19",
+        "name": "Unique Cenobite - Infinite Chainhunt Pinhead",
+        "killerIds": [
+          "cenobite"
+        ],
+        "tags": [
+          "Hens",
+          "AuraReading",
+          "AntiHeal",
+          "GenRegression",
+          "Hex",
+          "Info"
+        ],
+        "addons": [
+          "Frank's Heart",
+          "Larry's Blood"
+        ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.1.2",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "Hex_Ruin",
+          "killer:barbecue-chilli",
+          "K24P01",
+          "Sloppy_Butcher"
+        ]
+      },
+      {
+        "id": "hens_executioner_47",
+        "name": "Unique Executioner - Jumpscare One Shot Pyramid Head",
+        "killerIds": [
+          "executioner"
+        ],
+        "tags": [
+          "Hens",
+          "AuraReading",
+          "Stealth",
+          "Exposed",
+          "Chase",
+          "Info"
+        ],
+        "addons": [
+          "Obsidian Goblet",
+          "Crimson Ceremony Book"
+        ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.1.2",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "Mindbreaker",
+          "killer:dragon-s-grip",
+          "TrailofTorment",
+          "NurseCalling"
+        ]
+      },
+
+      {
+        "id": "otzdarva_trapper_4",
+        "name": "Beginner Perks Only",
+        "killerIds": [
+          "trapper"
+        ],
+        "tags": [
+        "Otzdarva",
+        "BeginnerFriendly",
+        "GenBlocking",
+        "Info",
+        "Exposed",
+        "Endgame",
+        "Haste",
+        "Hex"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K25P01",
+          "Whispers",
+          "Agitation",
+          "No_One_Escapes_Death"
+        ]
+      },
+      {
+        "id": "otzdarva_wraith_4",
+        "name": "Beginner Perks Only",
+        "killerIds": [
+          "wraith"
+        ],
+        "tags": [
+        "Otzdarva",
+        "BeginnerFriendly",
+        "GenBlocking",
+        "AntiHeal",
+        "Info",
+        "Exposed",
+        "Endgame",
+        "Haste",
+        "Hex"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K25P01",
+          "Sloppy_Butcher",
+          "Whispers",
+          "No_One_Escapes_Death"
+        ]
+      },
+      {
+        "id": "otzdarva_hillbilly_4",
+        "name": "Beginner Perks Only",
+        "killerIds": [
+          "hillbilly"
+        ],
+        "tags": [
+        "Otzdarva",
+        "BeginnerFriendly",
+        "GenBlocking",
+        "Info",
+        "Stealth",
+        "Chase"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K25P01",
+          "Tinkerer",
+          "Enduring",
+          "Whispers"
+        ]
+      },
+      {
+        "id": "otzdarva_nurse_4",
+        "name": "Beginner Perks Only",
+        "killerIds": [
+          "nurse"
+        ],
+        "tags": [
+        "Otzdarva",
+        "BeginnerFriendly",
+        "GenBlocking",
+        "AntiHeal",
+        "AuraReading",
+        "Info"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K25P01",
+          "NurseCalling",
+          "Spies_From_The_Shadows",
+          "K25P03"
+        ]
+      },
+      {
+        "id": "otzdarva_shape_4",
+        "name": "Beginner Perks Only",
+        "killerIds": [
+          "shape"
+        ],
+        "tags": [
+        "Otzdarva",
+        "BeginnerFriendly",
+        "GenBlocking",
+        "AntiHeal",
+        "Info",
+        "Stealth",
+        "Hex"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K25P01",
+          "K25P03",
+          "Whispers",
+          "K25P02"
+        ]
+      },
+      {
+        "id": "otzdarva_hag_1",
+        "name": "Generic",
+        "killerIds": [
+          "hag"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenBlocking",
+        "Exposed",
+        "Endgame",
+        "Chase",
+        "Haste",
+        "Hex"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "CorruptIntervention",
+          "K25P01",
+          "Unrelenting",
+          "No_One_Escapes_Death"
+        ]
+      },
+      {
+        "id": "otzdarva_hag_4",
+        "name": "Beginner Perks Only",
+        "killerIds": [
+          "hag"
+        ],
+        "tags": [
+        "Otzdarva",
+        "BeginnerFriendly",
+        "GenBlocking",
+        "GenRegression",
+        "AntiHeal",
+        "Exposed",
+        "Endgame",
+        "Haste",
+        "Hex"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K25P01",
+          "Hex_Ruin",
+          "Sloppy_Butcher",
+          "No_One_Escapes_Death"
+        ]
+      },
+      {
+        "id": "otzdarva_doctor_4",
+        "name": "Beginner Perks Only",
+        "killerIds": [
+          "doctor"
+        ],
+        "tags": [
+        "Otzdarva",
+        "BeginnerFriendly",
+        "GenBlocking",
+        "AntiHeal",
+        "Exposed",
+        "Endgame",
+        "Chase",
+        "Haste",
+        "Hex"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K25P01",
+          "Sloppy_Butcher",
+          "Unrelenting",
+          "No_One_Escapes_Death"
+        ]
+      },
+      {
+        "id": "otzdarva_huntress_4",
+        "name": "Beginner Perks Only",
+        "killerIds": [
+          "huntress"
+        ],
+        "tags": [
+        "Otzdarva",
+        "BeginnerFriendly",
+        "GenBlocking",
+        "AuraReading",
+        "Info",
+        "Hex"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K25P01",
+          "Hex_HuntressLullaby",
+          "Bitter_Murmur",
+          "Spies_From_The_Shadows"
+        ]
+      },
+      {
+        "id": "otzdarva_cannibal_4",
+        "name": "Beginner Perks Only",
+        "killerIds": [
+          "cannibal"
+        ],
+        "tags": [
+        "Otzdarva",
+        "BeginnerFriendly",
+        "GenBlocking",
+        "AuraReading",
+        "Info",
+        "Stealth",
+        "Hex"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K25P01",
+          "K25P02",
+          "killer:barbecue-chilli",
+          "Spies_From_The_Shadows"
+        ]
+      },
+      {
+        "id": "otzdarva_nightmare_4",
+        "name": "Beginner Perks Only",
+        "killerIds": [
+          "nightmare"
+        ],
+        "tags": [
+        "Otzdarva",
+        "BeginnerFriendly",
+        "GenBlocking",
+        "AntiHeal",
+        "Exposed",
+        "Endgame",
+        "Haste",
+        "Obsession",
+        "Hex"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K25P01",
+          "Sloppy_Butcher",
+          "RememberMe",
+          "No_One_Escapes_Death"
+        ]
+      },
+      {
+        "id": "otzdarva_pig_4",
+        "name": "Beginner Perks Only",
+        "killerIds": [
+          "pig"
+        ],
+        "tags": [
+        "Otzdarva",
+        "BeginnerFriendly",
+        "GenBlocking",
+        "AntiHeal",
+        "Info",
+        "Stealth",
+        "Hex"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K25P01",
+          "Sloppy_Butcher",
+          "K25P02",
+          "Spies_From_The_Shadows"
+        ]
+      },
+      {
+        "id": "otzdarva_clown_3",
+        "name": "Scourge Slowdown",
+        "killerIds": [
+          "clown"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenRegression",
+        "AntiHeal",
+        "AuraReading",
+        "Info"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K25P03",
+          "K38P02",
+          "K26P02",
+          "Surge"
+        ]
+      },
+      {
+        "id": "otzdarva_clown_4",
+        "name": "Beginner Perks Only",
+        "killerIds": [
+          "clown"
+        ],
+        "tags": [
+        "Otzdarva",
+        "BeginnerFriendly",
+        "GenBlocking",
+        "GenRegression",
+        "AntiHeal",
+        "Exposed",
+        "Endgame",
+        "Haste",
+        "Hex"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "pop_goes_the_weasel",
+          "K25P01",
+          "Sloppy_Butcher",
+          "No_One_Escapes_Death"
+        ]
+      },
+      {
+        "id": "otzdarva_spirit_4",
+        "name": "Beginner Perks Only",
+        "killerIds": [
+          "spirit"
+        ],
+        "tags": [
+        "Otzdarva",
+        "BeginnerFriendly",
+        "GenBlocking",
+        "AntiHeal",
+        "Info",
+        "Exposed",
+        "Endgame",
+        "Haste",
+        "Hex"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K25P01",
+          "Spies_From_The_Shadows",
+          "Sloppy_Butcher",
+          "No_One_Escapes_Death"
+        ]
+      },
+      {
+        "id": "otzdarva_legion_4",
+        "name": "Beginner Perks Only",
+        "killerIds": [
+          "legion"
+        ],
+        "tags": [
+        "Otzdarva",
+        "BeginnerFriendly",
+        "GenBlocking",
+        "AntiHeal",
+        "Info"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K25P01",
+          "Discordance",
+          "K25P03",
+          "Monstrous_Shrine"
+        ]
+      },
+      {
+        "id": "otzdarva_plague_3",
+        "name": "Beginner Perks Only",
+        "killerIds": [
+          "plague"
+        ],
+        "tags": [
+        "Otzdarva",
+        "BeginnerFriendly",
+        "GenBlocking",
+        "Info",
+        "Chase",
+        "Haste",
+        "Obsession"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "CorruptIntervention",
+          "K25P01",
+          "Spies_From_The_Shadows",
+          "Play_With_Your_Food"
+        ]
+      },
+      {
+        "id": "otzdarva_ghostface_4",
+        "name": "Beginner Perks Only",
+        "killerIds": [
+          "ghostface"
+        ],
+        "tags": [
+        "Otzdarva",
+        "BeginnerFriendly",
+        "GenBlocking",
+        "AntiHeal",
+        "Info",
+        "Exposed",
+        "Endgame",
+        "Haste",
+        "Hex"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K25P01",
+          "Sloppy_Butcher",
+          "ThrillingTremors",
+          "No_One_Escapes_Death"
+        ]
+      },
+      {
+        "id": "otzdarva_demogorgon_4",
+        "name": "Beginner Perks Only",
+        "killerIds": [
+          "demogorgon"
+        ],
+        "tags": [
+        "Otzdarva",
+        "BeginnerFriendly",
+        "GenBlocking",
+        "GenRegression",
+        "Info",
+        "Stealth",
+        "Hex"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K25P01",
+          "Surge",
+          "K25P02",
+          "Whispers"
+        ]
+      },
+      {
+        "id": "otzdarva_oni_4",
+        "name": "Beginner Perks Only",
+        "killerIds": [
+          "oni"
+        ],
+        "tags": [
+        "Otzdarva",
+        "BeginnerFriendly",
+        "GenBlocking",
+        "AntiHeal",
+        "Stealth",
+        "Hex"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K25P01",
+          "ZanshinTactics",
+          "K25P02",
+          "K25P03"
+        ]
+      },
+      {
+        "id": "otzdarva_deathslinger_4",
+        "name": "Beginner Perks Only",
+        "killerIds": [
+          "deathslinger"
+        ],
+        "tags": [
+        "Otzdarva",
+        "BeginnerFriendly",
+        "GenBlocking",
+        "AuraReading",
+        "Info",
+        "Exposed",
+        "Endgame",
+        "Haste",
+        "Hex"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K25P01",
+          "killer:dead-man-s-switch",
+          "Gearhead",
+          "No_One_Escapes_Death"
+        ]
+      },
+      {
+        "id": "otzdarva_executioner_4",
+        "name": "Beginner Perks Only",
+        "killerIds": [
+          "executioner"
+        ],
+        "tags": [
+        "Otzdarva",
+        "BeginnerFriendly",
+        "GenBlocking",
+        "Info",
+        "Stealth",
+        "Exposed",
+        "Endgame",
+        "Haste",
+        "Hex"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K25P01",
+          "TrailofTorment",
+          "Spies_From_The_Shadows",
+          "No_One_Escapes_Death"
+        ]
+      },
+      {
+        "id": "otzdarva_blight_4",
+        "name": "Beginner Perks Only",
+        "killerIds": [
+          "blight"
+        ],
+        "tags": [
+        "Otzdarva",
+        "BeginnerFriendly",
+        "GenBlocking",
+        "AuraReading",
+        "Info",
+        "Stealth",
+        "Exposed",
+        "Hex"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K25P01",
+          "killer:dragon-s-grip",
+          "HexUndying",
+          "K25P02"
+        ]
+      },
+      {
+        "id": "otzdarva_twins_4",
+        "name": "Beginner Perks Only",
+        "killerIds": [
+          "twins"
+        ],
+        "tags": [
+        "Otzdarva",
+        "BeginnerFriendly",
+        "GenBlocking",
+        "AntiHeal",
+        "Stealth",
+        "Chase",
+        "Hex"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K25P01",
+          "Sloppy_Butcher",
+          "K22P03",
+          "K25P02"
+        ]
+      },
+      {
+        "id": "otzdarva_trickster_3",
+        "name": "Stealth Gen",
+        "killerIds": [
+          "trickster"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenBlocking",
+        "GenRegression",
+        "Info",
+        "Stealth"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "ThrillingTremors",
+          "K42P01",
+          "K42P02",
+          "K25P01"
+        ]
+      },
+      {
+        "id": "otzdarva_trickster_4",
+        "name": "Beginner Perks Only",
+        "killerIds": [
+          "trickster"
+        ],
+        "tags": [
+        "Otzdarva",
+        "BeginnerFriendly",
+        "GenBlocking",
+        "Info",
+        "Exposed",
+        "Endgame",
+        "Haste",
+        "Hex"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K25P01",
+          "Spies_From_The_Shadows",
+          "No_One_Escapes_Death",
+          "K23P03"
+        ]
+      },
+      {
+        "id": "otzdarva_nemesis_4",
+        "name": "Beginner Perks Only",
+        "killerIds": [
+          "nemesis"
+        ],
+        "tags": [
+        "Otzdarva",
+        "BeginnerFriendly",
+        "GenBlocking",
+        "GenRegression",
+        "AuraReading",
+        "Info",
+        "Exposed",
+        "Endgame",
+        "Haste",
+        "Hex"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K25P01",
+          "K24P03",
+          "K24P01",
+          "No_One_Escapes_Death"
+        ]
+      },
+      {
+        "id": "otzdarva_cenobite_4",
+        "name": "Beginner Perks Only",
+        "killerIds": [
+          "cenobite"
+        ],
+        "tags": [
+        "Otzdarva",
+        "BeginnerFriendly",
+        "GenBlocking",
+        "AntiHeal",
+        "Stealth",
+        "Exposed",
+        "Endgame",
+        "Haste",
+        "Hex"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K25P01",
+          "K25P02",
+          "Sloppy_Butcher",
+          "No_One_Escapes_Death"
+        ]
+      },
+      {
+        "id": "otzdarva_onryo_3",
+        "name": "Endgame",
+        "killerIds": [
+          "onryo"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenBlocking",
+        "Exposed",
+        "Endgame",
+        "Chase",
+        "Haste",
+        "Hex"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "CorruptIntervention",
+          "K25P01",
+          "No_One_Escapes_Death",
+          "K22P03"
+        ]
+      },
+      {
+        "id": "otzdarva_onryo_4",
+        "name": "Beginner Perks Only",
+        "killerIds": [
+          "onryo"
+        ],
+        "tags": [
+        "Otzdarva",
+        "BeginnerFriendly",
+        "GenBlocking",
+        "AntiHeal",
+        "AuraReading",
+        "Info"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K25P01",
+          "Sloppy_Butcher",
+          "K27P01",
+          "K27P03"
+        ]
+      },
+      {
+        "id": "otzdarva_dredge_4",
+        "name": "Beginner Perks Only",
+        "killerIds": [
+          "dredge"
+        ],
+        "tags": [
+        "Otzdarva",
+        "BeginnerFriendly",
+        "GenBlocking",
+        "AntiHeal",
+        "AuraReading",
+        "Info",
+        "Exposed",
+        "Endgame",
+        "Haste",
+        "Hex"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K25P01",
+          "Sloppy_Butcher",
+          "K28P02",
+          "No_One_Escapes_Death"
+        ]
+      },
+      {
+        "id": "otzdarva_mastermind_4",
+        "name": "Beginner Perks Only",
+        "killerIds": [
+          "mastermind"
+        ],
+        "tags": [
+        "Otzdarva",
+        "BeginnerFriendly",
+        "GenBlocking",
+        "AntiHeal",
+        "Stealth",
+        "Exposed",
+        "Endgame",
+        "Haste",
+        "Hex"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K25P01",
+          "K25P03",
+          "K25P02",
+          "No_One_Escapes_Death"
+        ]
+      },
+      {
+        "id": "otzdarva_knight_2",
+        "name": "Aggressive Info",
+        "killerIds": [
+          "knight"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenBlocking",
+        "Info",
+        "Stealth",
+        "Chase"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "Discordance",
+          "Tinkerer",
+          "K22P03",
+          "K25P01"
+        ]
+      },
+      {
+        "id": "otzdarva_knight_4",
+        "name": "Beginner Perks Only",
+        "killerIds": [
+          "knight"
+        ],
+        "tags": [
+        "Otzdarva",
+        "BeginnerFriendly",
+        "GenBlocking",
+        "AntiHeal",
+        "AuraReading",
+        "Info",
+        "Exposed",
+        "Endgame",
+        "Haste",
+        "Hex"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K25P01",
+          "K30P01",
+          "Sloppy_Butcher",
+          "No_One_Escapes_Death"
+        ]
+      },
+      {
+        "id": "otzdarva_skullmerchant_4",
+        "name": "Beginner Perks Only",
+        "killerIds": [
+          "skullmerchant"
+        ],
+        "tags": [
+        "Otzdarva",
+        "BeginnerFriendly",
+        "GenBlocking",
+        "AntiHeal",
+        "Stealth",
+        "Hex"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K25P01",
+          "K31P03",
+          "K25P03",
+          "K25P02"
+        ]
+      },
+      {
+        "id": "otzdarva_singularity_4",
+        "name": "Beginner Perks Only",
+        "killerIds": [
+          "singularity"
+        ],
+        "tags": [
+        "Otzdarva",
+        "BeginnerFriendly",
+        "GenBlocking",
+        "AntiHeal",
+        "Info",
+        "Chase"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K25P01",
+          "Spies_From_The_Shadows",
+          "Sloppy_Butcher",
+          "Unrelenting"
+        ]
+      },
+      {
+        "id": "otzdarva_xenomorph_4",
+        "name": "Beginner Perks Only",
+        "killerIds": [
+          "xenomorph"
+        ],
+        "tags": [
+        "Otzdarva",
+        "BeginnerFriendly",
+        "GenBlocking",
+        "Info",
+        "Exposed",
+        "Endgame",
+        "Chase",
+        "Haste",
+        "Hex"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K25P01",
+          "Spies_From_The_Shadows",
+          "Unrelenting",
+          "No_One_Escapes_Death"
+        ]
+      },
+      {
+        "id": "otzdarva_goodguy_4",
+        "name": "Beginner Perks Only",
+        "killerIds": [
+          "goodguy"
+        ],
+        "tags": [
+        "Otzdarva",
+        "BeginnerFriendly",
+        "GenBlocking",
+        "AntiHeal",
+        "AuraReading",
+        "Info",
+        "Exposed",
+        "Endgame",
+        "Haste",
+        "Obsession",
+        "Hex"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K25P01",
+          "killer:friends-til-the-end",
+          "K25P03",
+          "No_One_Escapes_Death"
+        ]
+      },
+      {
+        "id": "otzdarva_lich_4",
+        "name": "Beginner Perks Only",
+        "killerIds": [
+          "lich"
+        ],
+        "tags": [
+        "Otzdarva",
+        "BeginnerFriendly",
+        "GenBlocking",
+        "AntiHeal",
+        "Exposed",
+        "Endgame",
+        "Chase",
+        "Haste",
+        "Hex"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K25P01",
+          "Sloppy_Butcher",
+          "Unrelenting",
+          "No_One_Escapes_Death"
+        ]
+      },
+      {
+        "id": "otzdarva_darklord_3",
+        "name": "Simple Flow",
+        "killerIds": [
+          "darklord"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenBlocking",
+        "Info",
+        "Slugging"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "InTheDark",
+          "K26P01",
+          "K25P01",
+          "Spies_From_The_Shadows"
+        ]
+      },
+      {
+        "id": "otzdarva_darklord_4",
+        "name": "Beginner Perks Only",
+        "killerIds": [
+          "darklord"
+        ],
+        "tags": [
+        "Otzdarva",
+        "BeginnerFriendly",
+        "GenBlocking",
+        "Info",
+        "Exposed",
+        "Endgame",
+        "Haste",
+        "Hex"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K25P01",
+          "K37P01",
+          "K37P03",
+          "No_One_Escapes_Death"
+        ]
+      },
+      {
+        "id": "otzdarva_houndmaster_4",
+        "name": "Beginner Perks Only",
+        "killerIds": [
+          "houndmaster"
+        ],
+        "tags": [
+        "Otzdarva",
+        "BeginnerFriendly",
+        "GenBlocking",
+        "AntiHeal",
+        "AuraReading",
+        "Info",
+        "Exposed",
+        "Endgame",
+        "Haste",
+        "Hex"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K25P01",
+          "K38P02",
+          "Sloppy_Butcher",
+          "No_One_Escapes_Death"
+        ]
+      },
+      {
+        "id": "otzdarva_ghoul_1",
+        "name": "Generic",
+        "killerIds": [
+          "ghoul"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenRegression",
+        "AntiHeal",
+        "AuraReading",
+        "Info"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K26P02",
+          "K38P02",
+          "Monstrous_Shrine",
+          "K25P03"
+        ]
+      },
+      {
+        "id": "otzdarva_ghoul_4",
+        "name": "Beginner Perks Only",
+        "killerIds": [
+          "ghoul"
+        ],
+        "tags": [
+        "Otzdarva",
+        "BeginnerFriendly",
+        "GenBlocking",
+        "AntiHeal",
+        "Stealth",
+        "Hex"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K25P01",
+          "Sloppy_Butcher",
+          "K39P02",
+          "K25P02"
+        ]
+      },
+      {
+        "id": "otzdarva_animatronic_1",
+        "name": "Generic",
+        "killerIds": [
+          "animatronic"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenBlocking",
+        "GenRegression",
+        "Info"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "Discordance",
+          "K42P01",
+          "ThrillingTremors",
+          "K25P01"
+        ]
+      },
+      {
+        "id": "otzdarva_animatronic_4",
+        "name": "Beginner Perks Only",
+        "killerIds": [
+          "animatronic"
+        ],
+        "tags": [
+        "Otzdarva",
+        "BeginnerFriendly",
+        "GenBlocking",
+        "AntiHeal",
+        "AuraReading",
+        "Info"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K25P01",
+          "Sloppy_Butcher",
+          "K40P01",
+          "Bitter_Murmur"
+        ]
+      },
+      {
+        "id": "otzdarva_krasue_4",
+        "name": "Beginner Perks Only",
+        "killerIds": [
+          "krasue"
+        ],
+        "tags": [
+        "Otzdarva",
+        "BeginnerFriendly",
+        "GenBlocking",
+        "AntiHeal",
+        "Info",
+        "Stealth",
+        "Hex"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K25P01",
+          "K25P03",
+          "K25P02",
+          "Spies_From_The_Shadows"
+        ]
+      },
+      {
+        "id": "otzdarva_first_3",
+        "name": "Chest Radar",
+        "killerIds": [
+          "first"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenBlocking",
+        "AuraReading",
+        "Info"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K37P02",
+          "K22P01",
+          "CorruptIntervention",
+          "K25P01"
+        ]
+      },
+      {
+        "id": "otzdarva_first_4",
+        "name": "Beginner Perks Only",
+        "killerIds": [
+          "first"
+        ],
+        "tags": [
+        "Otzdarva",
+        "BeginnerFriendly",
+        "GenBlocking",
+        "GenRegression",
+        "Stealth",
+        "Hex"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K25P01",
+          "K42P02",
+          "K42P03",
+          "K42P01"
+        ]
+      },
+      {
+        "id": "otzdarva_slasher_1",
+        "name": "Generic",
+        "killerIds": [
+          "slasher"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenRegression",
+        "AntiHeal",
+        "AuraReading",
+        "Info"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K26P02",
+          "K38P02",
+          "pop_goes_the_weasel",
+          "K25P03"
+        ]
+      },
+      {
+        "id": "otzdarva_slasher_4",
+        "name": "Beginner Perks Only",
+        "killerIds": [
+          "slasher"
+        ],
+        "tags": [
+        "Otzdarva",
+        "BeginnerFriendly",
+        "GenBlocking",
+        "AntiHeal",
+        "Stealth",
+        "Hex"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K25P01",
+          "K43P02",
+          "K25P03",
+          "K25P02"
+        ]
+      },
+      {
+        "id": "otzdarva_judgment_4",
+        "name": "Beginner Perks Only",
+        "killerIds": [
+          "judgment"
+        ],
+        "tags": [
+        "Otzdarva",
+        "BeginnerFriendly",
+        "GenBlocking",
+        "AuraReading",
+        "Info",
+        "Exposed",
+        "Endgame",
+        "Haste",
+        "Slugging",
+        "Hex"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K25P01",
+          "Deerstalker",
+          "Bitter_Murmur",
+          "No_One_Escapes_Death"
+        ]
+      },
+      {
+        "id": "otzdarva_trapper_1",
+        "name": "Generic",
+        "killerIds": [
+          "trapper"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenBlocking",
+        "GenRegression"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "CorruptIntervention",
+          "K26P02",
+          "killer:dead-man-s-switch",
+          "Agitation"
+        ]
+      },
+      {
+        "id": "otzdarva_trapper_2",
+        "name": "Compromised",
+        "killerIds": [
+          "trapper"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenBlocking",
+        "Stealth",
+        "Exposed",
+        "Endgame",
+        "Haste",
+        "Hex"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "CorruptIntervention",
+          "K40P01",
+          "K32P03",
+          "No_One_Escapes_Death"
+        ]
+      },
+      {
+        "id": "otzdarva_trapper_3",
+        "name": "Stealth Gen Block",
+        "killerIds": [
+          "trapper"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenBlocking",
+        "GenRegression",
+        "Info",
+        "Stealth"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "CorruptIntervention",
+          "K42P02",
+          "ThrillingTremors",
+          "K42P01"
+        ]
+      },
+      {
+        "id": "otzdarva_wraith_1",
+        "name": "Generic",
+        "killerIds": [
+          "wraith"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenRegression",
+        "AntiHeal",
+        "AuraReading",
+        "Info"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "killer:barbecue-chilli",
+          "K26P02",
+          "K42P01",
+          "Sloppy_Butcher"
+        ]
+      },
+      {
+        "id": "otzdarva_wraith_2",
+        "name": "Gen-Kick",
+        "killerIds": [
+          "wraith"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenRegression",
+        "Info",
+        "Stealth",
+        "Exposed",
+        "Haste"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K40P01",
+          "K32P03",
+          "killer:dragon-s-grip",
+          "K44P03"
+        ]
+      },
+      {
+        "id": "otzdarva_wraith_3",
+        "name": "Hex-Oriented",
+        "killerIds": [
+          "wraith"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenRegression",
+        "AuraReading",
+        "Info",
+        "Chase",
+        "Hex"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "Hex_Ruin",
+          "killer:hex-blood-favour",
+          "killer:barbecue-chilli",
+          "HexUndying"
+        ]
+      },
+      {
+        "id": "otzdarva_hillbilly_1",
+        "name": "Generic",
+        "killerIds": [
+          "hillbilly"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenBlocking",
+        "GenRegression",
+        "Info",
+        "Stealth",
+        "Chase"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "CorruptIntervention",
+          "K42P01",
+          "Tinkerer",
+          "Bamboozle"
+        ]
+      },
+      {
+        "id": "otzdarva_hillbilly_2",
+        "name": "Info & Slowdown",
+        "killerIds": [
+          "hillbilly"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenRegression",
+        "AuraReading",
+        "Info",
+        "Chase",
+        "Hex"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K24P01",
+          "killer:barbecue-chilli",
+          "pop_goes_the_weasel",
+          "K34P01"
+        ]
+      },
+      {
+        "id": "otzdarva_hillbilly_3",
+        "name": "All-Hex Control",
+        "killerIds": [
+          "hillbilly"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenRegression",
+        "AuraReading",
+        "Info",
+        "Chase",
+        "Hex"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "Hex_Ruin",
+          "K42P03",
+          "HexUndying",
+          "K23P02"
+        ]
+      },
+      {
+        "id": "otzdarva_nurse_1",
+        "name": "Generic",
+        "killerIds": [
+          "nurse"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenRegression",
+        "AuraReading",
+        "Info"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K24P01",
+          "killer:barbecue-chilli",
+          "pop_goes_the_weasel",
+          "K44P03"
+        ]
+      },
+      {
+        "id": "otzdarva_nurse_2",
+        "name": "Scourge",
+        "killerIds": [
+          "nurse"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenBlocking",
+        "GenRegression",
+        "AuraReading",
+        "Info"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K26P02",
+          "K27P01",
+          "K38P02",
+          "K26P01"
+        ]
+      },
+      {
+        "id": "otzdarva_nurse_3",
+        "name": "Hex Control",
+        "killerIds": [
+          "nurse"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenRegression",
+        "AuraReading",
+        "Info",
+        "Hex"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K24P01",
+          "K42P03",
+          "Hex_Ruin",
+          "HexUndying"
+        ]
+      },
+      {
+        "id": "otzdarva_shape_1",
+        "name": "Generic",
+        "killerIds": [
+          "shape"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenRegression",
+        "AuraReading",
+        "Info",
+        "Hex"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K24P01",
+          "K42P03",
+          "Hex_Ruin",
+          "HexUndying"
+        ]
+      },
+      {
+        "id": "otzdarva_shape_2",
+        "name": "Gen Surveillance",
+        "killerIds": [
+          "shape"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenRegression",
+        "Info",
+        "Chase"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K26P02",
+          "K42P01",
+          "Surveillance",
+          "Bamboozle"
+        ]
+      },
+      {
+        "id": "otzdarva_shape_3",
+        "name": "Obsession Roulette",
+        "killerIds": [
+          "shape"
+        ],
+        "tags": [
+        "Otzdarva",
+        "AuraReading",
+        "Info",
+        "Stealth",
+        "Exposed",
+        "Chase",
+        "Haste",
+        "Obsession"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "killer:friends-til-the-end",
+          "FurtiveChase",
+          "Nemesis",
+          "SpiritFury"
+        ]
+      },
+      {
+        "id": "otzdarva_hag_2",
+        "name": "Hex-Oriented",
+        "killerIds": [
+          "hag"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenRegression",
+        "AntiHeal",
+        "AuraReading",
+        "Info",
+        "Chase",
+        "Hex"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "Hex_Ruin",
+          "killer:hex-blood-favour",
+          "HexUndying",
+          "Sloppy_Butcher"
+        ]
+      },
+      {
+        "id": "otzdarva_hag_3",
+        "name": "Instadown Starstruck",
+        "killerIds": [
+          "hag"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenBlocking",
+        "GenRegression",
+        "Exposed"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "Agitation",
+          "K26P02",
+          "K23P01",
+          "K26P01"
+        ]
+      },
+
+      {
+        "id": "otzdarva_doctor_2",
+        "name": "Gen Damage",
+        "killerIds": [
+          "doctor"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenBlocking",
+        "GenRegression",
+        "Info"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "Surge",
+          "ThrillingTremors",
+          "K42P01",
+          "Discordance"
+        ]
+      },
+      {
+        "id": "otzdarva_doctor_3",
+        "name": "Hex Skillcheck",
+        "killerIds": [
+          "doctor"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenBlocking",
+        "GenRegression",
+        "Info",
+        "Hex"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "Hex_Ruin",
+          "K42P03",
+          "Hex_HuntressLullaby",
+          "K27P03"
+        ]
+      },
+      {
+        "id": "otzdarva_huntress_1",
+        "name": "Generic",
+        "killerIds": [
+          "huntress"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenBlocking",
+        "GenRegression",
+        "AuraReading",
+        "Info"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "CorruptIntervention",
+          "K28P02",
+          "K30P01",
+          "K44P03"
+        ]
+      },
+      {
+        "id": "otzdarva_huntress_2",
+        "name": "Reliable Scourge",
+        "killerIds": [
+          "huntress"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenRegression",
+        "AuraReading",
+        "Info"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K38P02",
+          "K26P02",
+          "K27P01",
+          "K42P01"
+        ]
+      },
+      {
+        "id": "otzdarva_huntress_3",
+        "name": "Aura",
+        "killerIds": [
+          "huntress"
+        ],
+        "tags": [
+        "Otzdarva",
+        "AuraReading",
+        "Info",
+        "Endgame"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K24P01",
+          "killer:barbecue-chilli",
+          "Gearhead",
+          "K23P03"
+        ]
+      },
+      {
+        "id": "otzdarva_cannibal_1",
+        "name": "Generic",
+        "killerIds": [
+          "cannibal"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenBlocking",
+        "GenRegression",
+        "AuraReading",
+        "Info",
+        "Chase"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "CorruptIntervention",
+          "K42P01",
+          "killer:barbecue-chilli",
+          "Bamboozle"
+        ]
+      },
+      {
+        "id": "otzdarva_cannibal_2",
+        "name": "Gen-Kick Stealth",
+        "killerIds": [
+          "cannibal"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenRegression",
+        "AuraReading",
+        "Info",
+        "Stealth",
+        "Chase"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K35P02",
+          "K30P01",
+          "K44P03",
+          "Bamboozle"
+        ]
+      },
+      {
+        "id": "otzdarva_cannibal_3",
+        "name": "Hex Based",
+        "killerIds": [
+          "cannibal"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenRegression",
+        "AuraReading",
+        "Info",
+        "Chase",
+        "Hex"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "Hex_Ruin",
+          "K23P02",
+          "HexUndying",
+          "K37P03"
+        ]
+      },
+      {
+        "id": "otzdarva_nightmare_1",
+        "name": "Generic",
+        "killerIds": [
+          "nightmare"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenBlocking",
+        "GenRegression",
+        "Info",
+        "Chase"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "ThrillingTremors",
+          "K42P01",
+          "Surge",
+          "K22P03"
+        ]
+      },
+      {
+        "id": "otzdarva_nightmare_2",
+        "name": "Pallet Removal",
+        "killerIds": [
+          "nightmare"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenBlocking",
+        "Exposed",
+        "Endgame",
+        "Chase",
+        "Haste",
+        "Hex"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "CorruptIntervention",
+          "Brutal_Strength",
+          "FireUp",
+          "No_One_Escapes_Death"
+        ]
+      },
+      {
+        "id": "otzdarva_nightmare_3",
+        "name": "Aggressive Scourge",
+        "killerIds": [
+          "nightmare"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenRegression",
+        "AuraReading",
+        "Info",
+        "Chase",
+        "Haste"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K26P02",
+          "Monstrous_Shrine",
+          "K38P02",
+          "K33P02"
+        ]
+      },
+      {
+        "id": "otzdarva_pig_1",
+        "name": "Generic",
+        "killerIds": [
+          "pig"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenBlocking",
+        "GenRegression",
+        "Info",
+        "Stealth"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "CorruptIntervention",
+          "pop_goes_the_weasel",
+          "K40P01",
+          "Tinkerer"
+        ]
+      },
+      {
+        "id": "otzdarva_pig_2",
+        "name": "Chase & Slowdown Mix",
+        "killerIds": [
+          "pig"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenBlocking",
+        "GenRegression",
+        "Chase"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "CorruptIntervention",
+          "K26P02",
+          "K22P03",
+          "Enduring"
+        ]
+      },
+      {
+        "id": "otzdarva_pig_3",
+        "name": "Strong Hex",
+        "killerIds": [
+          "pig"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenRegression",
+        "Info",
+        "Hex"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K42P03",
+          "K30P02",
+          "Hex_Ruin",
+          "K37P03"
+        ]
+      },
+      {
+        "id": "otzdarva_clown_1",
+        "name": "Generic",
+        "killerIds": [
+          "clown"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenBlocking",
+        "GenRegression",
+        "Chase",
+        "Haste"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "CorruptIntervention",
+          "K26P02",
+          "K22P03",
+          "K33P02"
+        ]
+      },
+      {
+        "id": "otzdarva_clown_2",
+        "name": "Compromised Gen",
+        "killerIds": [
+          "clown"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenBlocking",
+        "Stealth",
+        "Exposed",
+        "Endgame",
+        "Haste",
+        "Hex"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K40P01",
+          "K32P03",
+          "CorruptIntervention",
+          "No_One_Escapes_Death"
+        ]
+      },
+      {
+        "id": "otzdarva_spirit_1",
+        "name": "Generic",
+        "killerIds": [
+          "spirit"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenBlocking",
+        "GenRegression",
+        "AuraReading",
+        "Info"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "CorruptIntervention",
+          "pop_goes_the_weasel",
+          "K44P03",
+          "killer:barbecue-chilli"
+        ]
+      },
+      {
+        "id": "otzdarva_spirit_2",
+        "name": "Aggressive Instadown",
+        "killerIds": [
+          "spirit"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenRegression",
+        "Exposed"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K23P01",
+          "K26P02",
+          "Agitation",
+          "Surge"
+        ]
+      },
+      {
+        "id": "otzdarva_spirit_3",
+        "name": "Full-Hex",
+        "killerIds": [
+          "spirit"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenRegression",
+        "AuraReading",
+        "Info",
+        "Exposed",
+        "Hex"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "Hex_HauntedGround",
+          "Hex_Ruin",
+          "HexUndying",
+          "K42P03"
+        ]
+      },
+      {
+        "id": "otzdarva_legion_1",
+        "name": "Generic",
+        "killerIds": [
+          "legion"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenRegression",
+        "Info",
+        "Hex"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "Surge",
+          "Hex_Ruin",
+          "K26P02",
+          "Surveillance"
+        ]
+      },
+      {
+        "id": "otzdarva_legion_2",
+        "name": "Gen-Focused",
+        "killerIds": [
+          "legion"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenRegression",
+        "Info",
+        "Chase"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K22P03",
+          "K40P01",
+          "K44P03",
+          "Discordance"
+        ]
+      },
+      {
+        "id": "otzdarva_legion_3",
+        "name": "Accessible Simple",
+        "killerIds": [
+          "legion"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenBlocking",
+        "GenRegression",
+        "AuraReading",
+        "Info",
+        "Chase"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "ThrillingTremors",
+          "pop_goes_the_weasel",
+          "Bamboozle",
+          "ImAllEars"
+        ]
+      },
+      {
+        "id": "otzdarva_plague_1",
+        "name": "Generic",
+        "killerIds": [
+          "plague"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenRegression",
+        "AuraReading",
+        "Info"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K24P01",
+          "K42P01",
+          "K26P02",
+          "killer:barbecue-chilli"
+        ]
+      },
+      {
+        "id": "otzdarva_plague_2",
+        "name": "Hex",
+        "killerIds": [
+          "plague"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenRegression",
+        "AuraReading",
+        "Info",
+        "Hex"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "Hex_Ruin",
+          "K42P03",
+          "HexUndying",
+          "HexRetribution"
+        ]
+      },
+      {
+        "id": "otzdarva_plague_4",
+        "name": "leth",
+        "killerIds": [
+          "plague"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenRegression",
+        "AuraReading",
+        "Info"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K24P01",
+          "K27P01",
+          "K26P02",
+          "K38P02"
+        ]
+      },
+      {
+        "id": "otzdarva_ghostface_1",
+        "name": "Generic",
+        "killerIds": [
+          "ghostface"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenBlocking",
+        "GenRegression",
+        "AuraReading",
+        "Info"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K24P01",
+          "K42P01",
+          "ThrillingTremors",
+          "Surge"
+        ]
+      },
+      {
+        "id": "otzdarva_ghostface_2",
+        "name": "Super Simple Chase",
+        "killerIds": [
+          "ghostface"
+        ],
+        "tags": [
+        "Otzdarva",
+        "AuraReading",
+        "Info",
+        "Endgame",
+        "Chase"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "Enduring",
+          "SpiritFury",
+          "killer:barbecue-chilli",
+          "K23P03"
+        ]
+      },
+      {
+        "id": "otzdarva_ghostface_3",
+        "name": "Gen-Info",
+        "killerIds": [
+          "ghostface"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenRegression",
+        "Info",
+        "Hex"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "Hex_Ruin",
+          "K26P02",
+          "Surge",
+          "Surveillance"
+        ]
+      },
+      {
+        "id": "otzdarva_demogorgon_1",
+        "name": "Generic",
+        "killerIds": [
+          "demogorgon"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenBlocking",
+        "GenRegression",
+        "Stealth",
+        "Chase",
+        "Haste"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "CorruptIntervention",
+          "K44P03",
+          "K32P03",
+          "K22P03"
+        ]
+      },
+      {
+        "id": "otzdarva_demogorgon_2",
+        "name": "Simple Well-Rounded",
+        "killerIds": [
+          "demogorgon"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenBlocking",
+        "GenRegression",
+        "AuraReading",
+        "Info",
+        "Chase"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "CorruptIntervention",
+          "killer:barbecue-chilli",
+          "Enduring",
+          "K42P01"
+        ]
+      },
+      {
+        "id": "otzdarva_demogorgon_3",
+        "name": "Hybrid Hex",
+        "killerIds": [
+          "demogorgon"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenRegression",
+        "AuraReading",
+        "Info",
+        "Exposed",
+        "Haste",
+        "Hex"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K42P03",
+          "K42P01",
+          "Hex_Devour_Hope",
+          "HexUndying"
+        ]
+      },
+      {
+        "id": "otzdarva_oni_1",
+        "name": "Generic",
+        "killerIds": [
+          "oni"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenBlocking",
+        "GenRegression",
+        "Info",
+        "Stealth"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "CorruptIntervention",
+          "Tinkerer",
+          "pop_goes_the_weasel",
+          "K35P02"
+        ]
+      },
+      {
+        "id": "otzdarva_oni_2",
+        "name": "Constant Stealth",
+        "killerIds": [
+          "oni"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenBlocking",
+        "GenRegression",
+        "Info",
+        "Stealth"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K42P02",
+          "CorruptIntervention",
+          "ThrillingTremors",
+          "K35P03"
+        ]
+      },
+      {
+        "id": "otzdarva_oni_3",
+        "name": "Scourge Hook",
+        "killerIds": [
+          "oni"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenBlocking",
+        "GenRegression",
+        "AuraReading",
+        "Info"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K24P01",
+          "K26P02",
+          "killer:barbecue-chilli",
+          "K26P01"
+        ]
+      },
+      {
+        "id": "otzdarva_deathslinger_1",
+        "name": "Generic",
+        "killerIds": [
+          "deathslinger"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenBlocking",
+        "GenRegression",
+        "Endgame"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "CorruptIntervention",
+          "K44P03",
+          "K40P01",
+          "K23P03"
+        ]
+      },
+      {
+        "id": "otzdarva_deathslinger_2",
+        "name": "Disruption",
+        "killerIds": [
+          "deathslinger"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenBlocking",
+        "AuraReading",
+        "Info",
+        "Stealth",
+        "Exposed",
+        "Obsession"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "killer:friends-til-the-end",
+          "K26P01",
+          "killer:dead-man-s-switch",
+          "K42P02"
+        ]
+      },
+      {
+        "id": "otzdarva_deathslinger_3",
+        "name": "Instadown",
+        "killerIds": [
+          "deathslinger"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenBlocking",
+        "GenRegression",
+        "Info",
+        "Exposed"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "Agitation",
+          "K23P01",
+          "ThrillingTremors",
+          "K26P02"
+        ]
+      },
+      {
+        "id": "otzdarva_executioner_1",
+        "name": "Generic",
+        "killerIds": [
+          "executioner"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenBlocking",
+        "GenRegression",
+        "AuraReading",
+        "Info",
+        "Endgame"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "CorruptIntervention",
+          "K44P03",
+          "K30P01",
+          "K23P03"
+        ]
+      },
+      {
+        "id": "otzdarva_executioner_2",
+        "name": "Hex & Aura",
+        "killerIds": [
+          "executioner"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenRegression",
+        "AuraReading",
+        "Info",
+        "Hex"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "Hex_Ruin",
+          "HexUndying",
+          "HexRetribution",
+          "K24P01"
+        ]
+      },
+      {
+        "id": "otzdarva_executioner_3",
+        "name": "Aggressive Aura",
+        "killerIds": [
+          "executioner"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenRegression",
+        "AuraReading",
+        "Info"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K24P01",
+          "ZanshinTactics",
+          "K26P02",
+          "K27P01"
+        ]
+      },
+      {
+        "id": "otzdarva_blight_1",
+        "name": "Generic",
+        "killerIds": [
+          "blight"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenRegression",
+        "AuraReading",
+        "Info"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K26P02",
+          "K24P01",
+          "K42P01",
+          "killer:barbecue-chilli"
+        ]
+      },
+      {
+        "id": "otzdarva_blight_2",
+        "name": "Aggressive Aura",
+        "killerIds": [
+          "blight"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenRegression",
+        "AuraReading",
+        "Info"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K24P01",
+          "killer:barbecue-chilli",
+          "K44P03",
+          "K30P01"
+        ]
+      },
+      {
+        "id": "otzdarva_blight_3",
+        "name": "Heavy Slowdown",
+        "killerIds": [
+          "blight"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenBlocking",
+        "GenRegression"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "CorruptIntervention",
+          "K26P02",
+          "K44P03",
+          "pop_goes_the_weasel"
+        ]
+      },
+      {
+        "id": "otzdarva_twins_1",
+        "name": "Generic",
+        "killerIds": [
+          "twins"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenBlocking",
+        "GenRegression",
+        "AntiHeal",
+        "AuraReading",
+        "Info"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "CorruptIntervention",
+          "K42P01",
+          "K31P03",
+          "killer:barbecue-chilli"
+        ]
+      },
+      {
+        "id": "otzdarva_twins_2",
+        "name": "Full Scourge",
+        "killerIds": [
+          "twins"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenRegression",
+        "AuraReading",
+        "Info"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K26P02",
+          "K38P02",
+          "Monstrous_Shrine",
+          "HangmansTrick"
+        ]
+      },
+      {
+        "id": "otzdarva_twins_3",
+        "name": "Hex",
+        "killerIds": [
+          "twins"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenRegression",
+        "AuraReading",
+        "Info",
+        "Chase",
+        "Hex"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K22P03",
+          "Hex_Ruin",
+          "K37P01",
+          "HexUndying"
+        ]
+      },
+      {
+        "id": "otzdarva_trickster_1",
+        "name": "Generic",
+        "killerIds": [
+          "trickster"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenRegression",
+        "AuraReading",
+        "Info",
+        "Hex"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K24P01",
+          "Hex_Ruin",
+          "HexUndying",
+          "K42P03"
+        ]
+      },
+      {
+        "id": "otzdarva_trickster_2",
+        "name": "Scourge",
+        "killerIds": [
+          "trickster"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenRegression",
+        "AuraReading",
+        "Info"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K26P02",
+          "K38P02",
+          "K27P01",
+          "Agitation"
+        ]
+      },
+      {
+        "id": "otzdarva_nemesis_1",
+        "name": "Generic",
+        "killerIds": [
+          "nemesis"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenRegression",
+        "AuraReading",
+        "Info",
+        "Hex"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "Hex_Ruin",
+          "K42P03",
+          "HexUndying",
+          "K37P03"
+        ]
+      },
+      {
+        "id": "otzdarva_nemesis_2",
+        "name": "Easy & Accessible",
+        "killerIds": [
+          "nemesis"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenBlocking",
+        "GenRegression",
+        "AuraReading",
+        "Info",
+        "Exposed",
+        "Endgame",
+        "Haste",
+        "Hex"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "CorruptIntervention",
+          "K24P01",
+          "K24P03",
+          "No_One_Escapes_Death"
+        ]
+      },
+      {
+        "id": "otzdarva_nemesis_3",
+        "name": "Multipurpose",
+        "killerIds": [
+          "nemesis"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenBlocking",
+        "GenRegression",
+        "Info"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K31P02",
+          "K26P02",
+          "killer:dead-man-s-switch",
+          "Agitation"
+        ]
+      },
+      {
+        "id": "otzdarva_cenobite_1",
+        "name": "Generic",
+        "killerIds": [
+          "cenobite"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenRegression",
+        "AuraReading",
+        "Info",
+        "Chase",
+        "Haste"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K26P02",
+          "K42P01",
+          "killer:barbecue-chilli",
+          "K33P02"
+        ]
+      },
+      {
+        "id": "otzdarva_cenobite_2",
+        "name": "Info & Regression",
+        "killerIds": [
+          "cenobite"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenRegression",
+        "AuraReading",
+        "Info"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K24P01",
+          "Surge",
+          "K26P02",
+          "killer:barbecue-chilli"
+        ]
+      },
+      {
+        "id": "otzdarva_cenobite_3",
+        "name": "Agressive Chase",
+        "killerIds": [
+          "cenobite"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenRegression",
+        "Info",
+        "Chase",
+        "Haste"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K33P02",
+          "Surge",
+          "K22P03",
+          "Discordance"
+        ]
+      },
+      {
+        "id": "otzdarva_artist_1",
+        "name": "Generic",
+        "killerIds": [
+          "artist"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenBlocking",
+        "GenRegression",
+        "AuraReading",
+        "Info"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K24P01",
+          "K26P02",
+          "killer:dead-man-s-switch",
+          "killer:barbecue-chilli"
+        ]
+      },
+      {
+        "id": "otzdarva_artist_2",
+        "name": "Aura Focused",
+        "killerIds": [
+          "artist"
+        ],
+        "tags": [
+        "Otzdarva",
+        "AuraReading",
+        "Info",
+        "Exposed",
+        "Endgame",
+        "Haste",
+        "Hex"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K24P01",
+          "Predator",
+          "killer:barbecue-chilli",
+          "No_One_Escapes_Death"
+        ]
+      },
+      {
+        "id": "otzdarva_artist_3",
+        "name": "All-Hex",
+        "killerIds": [
+          "artist"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenRegression",
+        "AuraReading",
+        "Info",
+        "Hex"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "Hex_Ruin",
+          "K42P03",
+          "HexUndying",
+          "K37P01"
+        ]
+      },
+      {
+        "id": "otzdarva_artist_4",
+        "name": "Beginner Perks Only",
+        "killerIds": [
+          "artist"
+        ],
+        "tags": [
+        "Otzdarva",
+        "BeginnerFriendly",
+        "GenBlocking",
+        "GenRegression",
+        "AuraReading",
+        "Info",
+        "Exposed",
+        "Endgame",
+        "Haste",
+        "Hex"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K26P02",
+          "K26P01",
+          "Bitter_Murmur",
+          "No_One_Escapes_Death"
+        ]
+      },
+      {
+        "id": "otzdarva_onryo_1",
+        "name": "Generic",
+        "killerIds": [
+          "onryo"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenRegression",
+        "AuraReading",
+        "Info",
+        "Exposed",
+        "Hex"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "Hex_Ruin",
+          "HexUndying",
+          "Hex_HauntedGround",
+          "K37P03"
+        ]
+      },
+      {
+        "id": "otzdarva_onryo_2",
+        "name": "Gen-Kick",
+        "killerIds": [
+          "onryo"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenRegression",
+        "Info",
+        "Exposed"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K44P03",
+          "killer:dragon-s-grip",
+          "K22P02",
+          "Discordance"
+        ]
+      },
+      {
+        "id": "otzdarva_dredge_1",
+        "name": "Generic",
+        "killerIds": [
+          "dredge"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenBlocking",
+        "GenRegression",
+        "AntiHeal"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "CorruptIntervention",
+          "Sloppy_Butcher",
+          "pop_goes_the_weasel",
+          "K42P01"
+        ]
+      },
+      {
+        "id": "otzdarva_dredge_2",
+        "name": "Aggressive Regression",
+        "killerIds": [
+          "dredge"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenBlocking",
+        "GenRegression",
+        "Info",
+        "Chase",
+        "Haste"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K33P02",
+          "ThrillingTremors",
+          "K42P01",
+          "K26P02"
+        ]
+      },
+      {
+        "id": "otzdarva_dredge_3",
+        "name": "Stacked Hex",
+        "killerIds": [
+          "dredge"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenRegression",
+        "AuraReading",
+        "Info",
+        "Hex"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "Hex_Ruin",
+          "K42P03",
+          "HexUndying",
+          "K37P03"
+        ]
+      },
+      {
+        "id": "otzdarva_mastermind_1",
+        "name": "Generic",
+        "killerIds": [
+          "mastermind"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenBlocking",
+        "GenRegression",
+        "AuraReading",
+        "Info",
+        "Chase"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "CorruptIntervention",
+          "Brutal_Strength",
+          "K26P02",
+          "killer:barbecue-chilli"
+        ]
+      },
+      {
+        "id": "otzdarva_mastermind_2",
+        "name": "Gen Stealth",
+        "killerIds": [
+          "mastermind"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenBlocking",
+        "GenRegression",
+        "Info",
+        "Stealth"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K42P02",
+          "CorruptIntervention",
+          "ThrillingTremors",
+          "K35P03"
+        ]
+      },
+      {
+        "id": "otzdarva_mastermind_3",
+        "name": "Gen-Kick Based",
+        "killerIds": [
+          "mastermind"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenRegression",
+        "Stealth",
+        "Exposed",
+        "Endgame",
+        "Haste",
+        "Hex"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K35P02",
+          "pop_goes_the_weasel",
+          "K32P03",
+          "No_One_Escapes_Death"
+        ]
+      },
+      {
+        "id": "otzdarva_knight_1",
+        "name": "Generic",
+        "killerIds": [
+          "knight"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenRegression",
+        "Info",
+        "Hex"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "Hex_Ruin",
+          "Surge",
+          "K26P02",
+          "Surveillance"
+        ]
+      },
+      {
+        "id": "otzdarva_knight_3",
+        "name": "Gen-Focused",
+        "killerIds": [
+          "knight"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenBlocking",
+        "GenRegression",
+        "Info",
+        "Stealth",
+        "Haste"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "ThrillingTremors",
+          "K32P03",
+          "K40P01",
+          "pop_goes_the_weasel"
+        ]
+      },
+      {
+        "id": "otzdarva_skullmerchant_1",
+        "name": "Generic",
+        "killerIds": [
+          "skullmerchant"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenBlocking",
+        "GenRegression",
+        "AuraReading",
+        "Info",
+        "Slugging"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "CorruptIntervention",
+          "K42P01",
+          "killer:barbecue-chilli",
+          "InTheDark"
+        ]
+      },
+      {
+        "id": "otzdarva_skullmerchant_2",
+        "name": "Heavy Slowdown",
+        "killerIds": [
+          "skullmerchant"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenBlocking",
+        "GenRegression",
+        "Info",
+        "Chase"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "CorruptIntervention",
+          "K44P03",
+          "K24P03",
+          "K22P03"
+        ]
+      },
+      {
+        "id": "otzdarva_skullmerchant_3",
+        "name": "Obsession Roulette",
+        "killerIds": [
+          "skullmerchant"
+        ],
+        "tags": [
+        "Otzdarva",
+        "Exposed",
+        "Endgame",
+        "Chase",
+        "Obsession"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "Save_The_Best_For_Last",
+          "K44P01",
+          "Nemesis",
+          "Rancor"
+        ]
+      },
+      {
+        "id": "otzdarva_singularity_1",
+        "name": "Generic",
+        "killerIds": [
+          "singularity"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenBlocking",
+        "GenRegression",
+        "Chase",
+        "Haste"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "CorruptIntervention",
+          "K44P03",
+          "pop_goes_the_weasel",
+          "K33P02"
+        ]
+      },
+      {
+        "id": "otzdarva_singularity_2",
+        "name": "Simple Flexible",
+        "killerIds": [
+          "singularity"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenBlocking",
+        "GenRegression",
+        "Chase"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "Unrelenting",
+          "Bamboozle",
+          "Surge",
+          "CorruptIntervention"
+        ]
+      },
+      {
+        "id": "otzdarva_singularity_3",
+        "name": "Endgame",
+        "killerIds": [
+          "singularity"
+        ],
+        "tags": [
+        "Otzdarva",
+        "AntiHeal",
+        "Stealth",
+        "Endgame",
+        "Haste",
+        "Obsession"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K32P03",
+          "K29P03",
+          "K23P03",
+          "RememberMe"
+        ]
+      },
+      {
+        "id": "otzdarva_xenomorph_1",
+        "name": "Generic",
+        "killerIds": [
+          "xenomorph"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenBlocking",
+        "GenRegression",
+        "Info",
+        "Chase"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K42P01",
+          "Unrelenting",
+          "ThrillingTremors",
+          "K26P02"
+        ]
+      },
+      {
+        "id": "otzdarva_xenomorph_2",
+        "name": "Hex",
+        "killerIds": [
+          "xenomorph"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenRegression",
+        "AuraReading",
+        "Info",
+        "Hex"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "Hex_Ruin",
+          "HexUndying",
+          "K42P03",
+          "K37P03"
+        ]
+      },
+      {
+        "id": "otzdarva_xenomorph_3",
+        "name": "Gen-Control",
+        "killerIds": [
+          "xenomorph"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenRegression",
+        "Info",
+        "Stealth"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "Discordance",
+          "Tinkerer",
+          "K24P03",
+          "pop_goes_the_weasel"
+        ]
+      },
+      {
+        "id": "otzdarva_goodguy_1",
+        "name": "Generic",
+        "killerIds": [
+          "goodguy"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenBlocking",
+        "GenRegression",
+        "Info"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "CorruptIntervention",
+          "K26P02",
+          "K42P01",
+          "Spies_From_The_Shadows"
+        ]
+      },
+      {
+        "id": "otzdarva_goodguy_2",
+        "name": "Hex Control",
+        "killerIds": [
+          "goodguy"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenRegression",
+        "AntiHeal",
+        "AuraReading",
+        "Info",
+        "Hex"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "Hex_Ruin",
+          "HexUndying",
+          "K42P03",
+          "K31P03"
+        ]
+      },
+      {
+        "id": "otzdarva_goodguy_3",
+        "name": "Scourge Aura",
+        "killerIds": [
+          "goodguy"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenRegression",
+        "AuraReading",
+        "Info",
+        "Endgame"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K24P01",
+          "K26P02",
+          "K27P01",
+          "K23P03"
+        ]
+      },
+      {
+        "id": "otzdarva_unknown_1",
+        "name": "Generic",
+        "killerIds": [
+          "unknown"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenRegression",
+        "AuraReading",
+        "Info"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K24P01",
+          "killer:barbecue-chilli",
+          "K24P03",
+          "pop_goes_the_weasel"
+        ]
+      },
+      {
+        "id": "otzdarva_unknown_2",
+        "name": "Overwhelming Aura",
+        "killerIds": [
+          "unknown"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenRegression",
+        "AuraReading",
+        "Info"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K24P01",
+          "killer:barbecue-chilli",
+          "Gearhead",
+          "pop_goes_the_weasel"
+        ]
+      },
+      {
+        "id": "otzdarva_unknown_3",
+        "name": "Ambush",
+        "killerIds": [
+          "unknown"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenRegression",
+        "AuraReading",
+        "Info",
+        "Stealth"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "NurseCalling",
+          "K24P03",
+          "K35P02",
+          "K26P02"
+        ]
+      },
+      {
+        "id": "otzdarva_unknown_4",
+        "name": "Beginner Perks Only",
+        "killerIds": [
+          "unknown"
+        ],
+        "tags": [
+        "Otzdarva",
+        "BeginnerFriendly",
+        "GenRegression",
+        "AuraReading",
+        "Info",
+        "Stealth",
+        "Exposed",
+        "Endgame",
+        "Haste",
+        "Hex"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K35P03",
+          "K35P02",
+          "Bitter_Murmur",
+          "No_One_Escapes_Death"
+        ]
+      },
+      {
+        "id": "otzdarva_lich_1",
+        "name": "Generic",
+        "killerIds": [
+          "lich"
+        ],
+        "tags": [
+        "Otzdarva",
+        "AuraReading",
+        "Info",
+        "Stealth",
+        "Chase",
+        "Haste"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "killer:barbecue-chilli",
+          "K33P02",
+          "K40P01",
+          "K32P03"
+        ]
+      },
+      {
+        "id": "otzdarva_lich_2",
+        "name": "Hex-Oriented",
+        "killerIds": [
+          "lich"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenRegression",
+        "AuraReading",
+        "Info",
+        "Chase",
+        "Hex"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K26P02",
+          "killer:hex-blood-favour",
+          "Hex_Ruin",
+          "HexUndying"
+        ]
+      },
+      {
+        "id": "otzdarva_lich_3",
+        "name": "Instadown & Stealth",
+        "killerIds": [
+          "lich"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenRegression",
+        "AuraReading",
+        "Info",
+        "Stealth",
+        "Exposed",
+        "Endgame",
+        "Haste",
+        "Obsession",
+        "Hex"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "killer:friends-til-the-end",
+          "FurtiveChase",
+          "Surge",
+          "No_One_Escapes_Death"
+        ]
+      },
+      {
+        "id": "otzdarva_darklord_1",
+        "name": "Generic",
+        "killerIds": [
+          "darklord"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenRegression",
+        "AuraReading",
+        "Info"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K24P01",
+          "K26P02",
+          "K42P01",
+          "killer:barbecue-chilli"
+        ]
+      },
+      {
+        "id": "otzdarva_darklord_2",
+        "name": "Heavy Slowdown",
+        "killerIds": [
+          "darklord"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenBlocking",
+        "GenRegression",
+        "Info",
+        "Chase"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "ThrillingTremors",
+          "pop_goes_the_weasel",
+          "K44P03",
+          "FireUp"
+        ]
+      },
+      {
+        "id": "otzdarva_houndmaster_1",
+        "name": "Generic",
+        "killerIds": [
+          "houndmaster"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenRegression",
+        "AuraReading",
+        "Info"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K24P01",
+          "killer:barbecue-chilli",
+          "Surge",
+          "K42P01"
+        ]
+      },
+      {
+        "id": "otzdarva_houndmaster_2",
+        "name": "Scourge",
+        "killerIds": [
+          "houndmaster"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenRegression",
+        "AuraReading",
+        "Info"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K26P02",
+          "K38P02",
+          "K27P01",
+          "K24P01"
+        ]
+      },
+      {
+        "id": "otzdarva_houndmaster_3",
+        "name": "Instadown",
+        "killerIds": [
+          "houndmaster"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenRegression",
+        "Exposed"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K26P02",
+          "K23P01",
+          "Agitation",
+          "Surge"
+        ]
+      },
+      {
+        "id": "otzdarva_ghoul_2",
+        "name": "Hex",
+        "killerIds": [
+          "ghoul"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenRegression",
+        "AuraReading",
+        "Info",
+        "Hex"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "Hex_Ruin",
+          "HexUndying",
+          "K42P03",
+          "K26P03"
+        ]
+      },
+      {
+        "id": "otzdarva_ghoul_3",
+        "name": "Simple Aura",
+        "killerIds": [
+          "ghoul"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenBlocking",
+        "AuraReading",
+        "Info"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K24P01",
+          "K33P03",
+          "killer:dead-man-s-switch",
+          "K26P01"
+        ]
+      },
+      {
+        "id": "otzdarva_animatronic_2",
+        "name": "Compromised",
+        "killerIds": [
+          "animatronic"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenRegression",
+        "Stealth",
+        "Haste",
+        "Hex"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K44P03",
+          "K32P03",
+          "K40P01",
+          "K42P03"
+        ]
+      },
+      {
+        "id": "otzdarva_animatronic_3",
+        "name": "Breaking Speed",
+        "killerIds": [
+          "animatronic"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenRegression",
+        "AuraReading",
+        "Info",
+        "Chase"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K24P01",
+          "K30P01",
+          "K24P03",
+          "FireUp"
+        ]
+      },
+      {
+        "id": "otzdarva_krasue_1",
+        "name": "Generic",
+        "killerIds": [
+          "krasue"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenRegression",
+        "AuraReading",
+        "Info",
+        "Hex"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K26P02",
+          "Hex_Ruin",
+          "HexUndying",
+          "K26P03"
+        ]
+      },
+      {
+        "id": "otzdarva_krasue_2",
+        "name": "Info & Slowdown",
+        "killerIds": [
+          "krasue"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenRegression",
+        "AuraReading",
+        "Info"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K24P01",
+          "K26P02",
+          "K42P01",
+          "K38P02"
+        ]
+      },
+      {
+        "id": "otzdarva_krasue_3",
+        "name": "Oppressive Endgame",
+        "killerIds": [
+          "krasue"
+        ],
+        "tags": [
+        "Otzdarva",
+        "AuraReading",
+        "Info",
+        "Exposed",
+        "Endgame",
+        "Obsession"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K23P03",
+          "RememberMe",
+          "Rancor",
+          "Bitter_Murmur"
+        ]
+      },
+      {
+        "id": "otzdarva_first_1",
+        "name": "Generic",
+        "killerIds": [
+          "first"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenBlocking",
+        "GenRegression",
+        "AuraReading",
+        "Info"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "K38P02",
+          "K26P02",
+          "killer:dead-man-s-switch",
+          "K27P01"
+        ]
+      },
+      {
+        "id": "otzdarva_first_2",
+        "name": "Gen Kick",
+        "killerIds": [
+          "first"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenBlocking",
+        "GenRegression",
+        "AuraReading",
+        "Info",
+        "Stealth",
+        "Haste"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "CorruptIntervention",
+          "K44P03",
+          "K32P03",
+          "K30P01"
+        ]
+      },
+      {
+        "id": "otzdarva_slasher_2",
+        "name": "Ruin-Focused",
+        "killerIds": [
+          "slasher"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenRegression",
+        "AuraReading",
+        "Info",
+        "Hex"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "Hex_Ruin",
+          "HexUndying",
+          "K26P03",
+          "K42P03"
+        ]
+      },
+      {
+        "id": "otzdarva_slasher_3",
+        "name": "Gen-Control",
+        "killerIds": [
+          "slasher"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenRegression",
+        "Info",
+        "Stealth",
+        "Haste"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "Discordance",
+          "Tinkerer",
+          "pop_goes_the_weasel",
+          "K32P03"
+        ]
+      },
+      {
+        "id": "otzdarva_judgment_1",
+        "name": "Generic",
+        "killerIds": [
+          "judgment"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenRegression",
+        "AuraReading",
+        "Info",
+        "Hex"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "Gearhead",
+          "NurseCalling",
+          "Hex_Ruin",
+          "HexUndying"
+        ]
+      },
+      {
+        "id": "otzdarva_judgment_2",
+        "name": "Hex Trap",
+        "killerIds": [
+          "judgment"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenRegression",
+        "AuraReading",
+        "Info",
+        "Hex"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "Hex_Ruin",
+          "K37P01",
+          "K26P03",
+          "HexRetribution"
+        ]
+      },
+      {
+        "id": "otzdarva_judgment_3",
+        "name": "Obsession-Reveal",
+        "killerIds": [
+          "judgment"
+        ],
+        "tags": [
+        "Otzdarva",
+        "GenBlocking",
+        "AuraReading",
+        "Info",
+        "Obsession"
+      ],
+        "addonImages": [],
+        "description": "",
+        "patch": "10.2.0",
+        "version": "",
+        "favorite": false,
+        "currentlyUsing": false,
+        "changes": "",
+        "perkIds": [
+          "Nemesis",
+          "K44P01",
+          "K24P01",
+          "CorruptIntervention"
+        ]
+      },
     {
-      "name": "Build Without Limitations",
+      "name": "Without Limitations",
       "killerIds": [
         "trapper"
       ],
-      "perks": [
-        "Scourge Hook: Pain Resonance",
-        "Corrupt Intervention",
-        "Agitation",
-        "Turn Back the Clock"
-      ],
       "tags": [
         "GenRegression",
-        "GenBlocking"
+        "GenBlocking",
+        "Hens"
       ],
       "addonImages": [
-        "https://otz-addon-tierlist.pages.dev/public/addons/trapper/iridescentstone.png",
-        "https://otz-addon-tierlist.pages.dev/public/addons/trapper/bloodycoil.png"
+        "https://otz-addon-tierlist.pages.dev/public/addons/trapper/bloodycoil.png",
+        "https://otz-addon-tierlist.pages.dev/public/addons/trapper/iridescentstone.png"
       ],
-      "description": "A fairly typical build with no chase perks, so winning consistently may be difficult. Still, it is a solid build with generator regression and Agitation, designed to play near the basement and secure a win.",
+      "description": "A fairly typical build with no chase perks, so winning consistently may be difficult. Still, it is a solid build with generator regression and Agitation, designed to play near the basement and secure a win.\n\nAlso listed as: Best Trapper Without Limitations.",
       "patch": "10.1.2",
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
       "changes": "",
-      "id": "b1790005623137"
+      "id": "b1790005623137",
+      "perkIds": [
+        "K26P02",
+        "CorruptIntervention",
+        "Agitation",
+        "K42P01"
+      ],
+      "addons": [
+        "Bloody Coil",
+        "Iridescent Stone"
+      ]
     },
     {
       "id": "hens_animatronic_1",
       "name": "Best Animatronic Without Limitations",
       "killerIds": [
         "animatronic"
-      ],
-      "perks": [
-        "Corrupt Intervention",
-        "Scourge Hook: Pain Resonance",
-        "Turn Back the Clock",
-        "Mindbreaker"
       ],
       "tags": [
         "Hens",
@@ -1287,19 +6033,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "CorruptIntervention",
+        "K26P02",
+        "K42P01",
+        "Mindbreaker"
+      ]
     },
     {
       "id": "hens_animatronic_2",
       "name": "Funny Animatronic",
       "killerIds": [
         "animatronic"
-      ],
-      "perks": [
-        "Batteries Included",
-        "Furtive Chase",
-        "Machine Learning",
-        "Unbound"
       ],
       "tags": [
         "Hens",
@@ -1321,19 +6067,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": true,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "K34P03",
+        "FurtiveChase",
+        "K32P03",
+        "K35P01"
+      ]
     },
     {
       "id": "hens_animatronic_3",
       "name": "Best Beginner Animatronic",
       "killerIds": [
         "animatronic"
-      ],
-      "perks": [
-        "Brutal Strength",
-        "Tinkerer",
-        "Phantom Fear",
-        "Scourge Hook: Gift of Pain"
       ],
       "tags": [
         "Hens",
@@ -1352,19 +6098,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "Brutal_Strength",
+        "Tinkerer",
+        "K40P02",
+        "K25P03"
+      ]
     },
     {
       "id": "hens_artist_4",
       "name": "Best Artist Without Limitations",
       "killerIds": [
         "artist"
-      ],
-      "perks": [
-        "Corrupt Intervention",
-        "Scourge Hook: Pain Resonance",
-        "Dead Man's Switch",
-        "Rapid Brutality"
       ],
       "tags": [
         "Hens",
@@ -1383,19 +6129,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "CorruptIntervention",
+        "K26P02",
+        "killer:dead-man-s-switch",
+        "K33P02"
+      ]
     },
     {
       "id": "hens_artist_5",
       "name": "Funny Artist",
       "killerIds": [
         "artist"
-      ],
-      "perks": [
-        "Barbecue & Chilli",
-        "Surveillance",
-        "Oppression",
-        "Discordance"
       ],
       "tags": [
         "Hens",
@@ -1414,19 +6160,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": true,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "killer:barbecue-chilli",
+        "Surveillance",
+        "K22P02",
+        "Discordance"
+      ]
     },
     {
       "id": "hens_artist_6",
       "name": "Best Beginner Artist",
       "killerIds": [
         "artist"
-      ],
-      "perks": [
-        "Hex: Pentimento",
-        "Scourge Hook: Pain Resonance",
-        "Grim Embrace",
-        "Hex: Plaything"
       ],
       "tags": [
         "Hens",
@@ -1446,49 +6192,20 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "K26P03",
+        "K26P02",
+        "K26P01",
+        "K25P02"
+      ]
     },
-    {
-      "id": "hens_artist_7",
-      "name": "Unique Artist — Stagger Shot Artist",
-      "killerIds": [
-        "artist"
-      ],
-      "perks": [
-        "Discordance",
-        "Oppression",
-        "Surveillance",
-        "Barbecue & Chilli"
-      ],
-      "tags": [
-        "Hens",
-        "AuraReading",
-        "GenRegression",
-        "Info"
-      ],
-      "addons": [
-        "Severed Hands",
-        "Thick Tar"
-      ],
-      "addonImages": [],
-      "description": "",
-      "patch": "10.1.2",
-      "version": "",
-      "favorite": false,
-      "currentlyUsing": false,
-      "changes": ""
-    },
+
     {
       "id": "hens_blight_8",
       "name": "Best Blight Without Limitations",
       "killerIds": [
         "blight"
-      ],
-      "perks": [
-        "Scourge Hook: Pain Resonance",
-        "Corrupt Intervention",
-        "Eruption",
-        "Pop Goes the Weasel"
       ],
       "tags": [
         "Hens",
@@ -1505,19 +6222,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "K26P02",
+        "CorruptIntervention",
+        "K24P03",
+        "pop_goes_the_weasel"
+      ]
     },
     {
       "id": "hens_blight_9",
       "name": "Funny Blight",
       "killerIds": [
         "blight"
-      ],
-      "perks": [
-        "Barbecue & Chilli",
-        "Lethal Pursuer",
-        "Awakened Awareness",
-        "Agitation"
       ],
       "tags": [
         "Hens",
@@ -1535,19 +6252,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": true,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "killer:barbecue-chilli",
+        "K24P01",
+        "K29P02",
+        "Agitation"
+      ]
     },
     {
       "id": "hens_blight_10",
       "name": "Best Beginner Blight",
       "killerIds": [
         "blight"
-      ],
-      "perks": [
-        "Brutal Strength",
-        "Enduring",
-        "Scourge Hook: Gift of Pain",
-        "Deadlock"
       ],
       "tags": [
         "Hens",
@@ -1566,19 +6283,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "Brutal_Strength",
+        "Enduring",
+        "K25P03",
+        "K25P01"
+      ]
     },
     {
       "id": "hens_blight_11",
-      "name": "Unique Blight — Stealth Blight",
+      "name": "Unique Blight - Stealth Blight",
       "killerIds": [
         "blight"
-      ],
-      "perks": [
-        "A Nurse's Calling",
-        "Gearhead",
-        "Spies from the Shadows",
-        "Tinkerer"
       ],
       "tags": [
         "Hens",
@@ -1595,19 +6312,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "NurseCalling",
+        "Gearhead",
+        "Spies_From_The_Shadows",
+        "Tinkerer"
+      ]
     },
     {
       "id": "hens_cannibal_12",
       "name": "Best Cannibal Without Limitations",
       "killerIds": [
         "cannibal"
-      ],
-      "perks": [
-        "Corrupt Intervention",
-        "Scourge Hook: Pain Resonance",
-        "Turn Back the Clock",
-        "Bamboozle"
       ],
       "tags": [
         "Hens",
@@ -1625,19 +6342,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "CorruptIntervention",
+        "K26P02",
+        "K42P01",
+        "Bamboozle"
+      ]
     },
     {
       "id": "hens_cannibal_13",
       "name": "Funny Cannibal",
       "killerIds": [
         "cannibal"
-      ],
-      "perks": [
-        "Corrupt Intervention",
-        "Bamboozle",
-        "Unforeseen",
-        "Scourge Hook: Pain Resonance"
       ],
       "tags": [
         "Hens",
@@ -1657,19 +6374,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": true,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "CorruptIntervention",
+        "Bamboozle",
+        "K35P02",
+        "K26P02"
+      ]
     },
     {
       "id": "hens_cannibal_14",
       "name": "Best Beginner Cannibal",
       "killerIds": [
         "cannibal"
-      ],
-      "perks": [
-        "Enduring",
-        "Bamboozle",
-        "Pop Goes the Weasel",
-        "Barbecue & Chilli"
       ],
       "tags": [
         "Hens",
@@ -1689,19 +6406,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "Enduring",
+        "Bamboozle",
+        "pop_goes_the_weasel",
+        "killer:barbecue-chilli"
+      ]
     },
     {
       "id": "hens_cannibal_15",
-      "name": "Unique Cannibal — Snowball Bubba",
+      "name": "Unique Cannibal - Snowball Bubba",
       "killerIds": [
         "cannibal"
-      ],
-      "perks": [
-        "Insidious",
-        "Infectious Fright",
-        "Iron Maiden",
-        "Forced Hesitation"
       ],
       "tags": [
         "Hens",
@@ -1719,19 +6436,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "Insidious",
+        "InfectiousFright",
+        "Ironmaiden",
+        "K32P02"
+      ]
     },
     {
       "id": "hens_cenobite_16",
       "name": "Best Cenobite Without Limitations",
       "killerIds": [
         "cenobite"
-      ],
-      "perks": [
-        "Scourge Hook: Pain Resonance",
-        "Dead Man's Switch",
-        "Corrupt Intervention",
-        "Turn Back the Clock"
       ],
       "tags": [
         "Hens",
@@ -1748,19 +6465,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "K26P02",
+        "killer:dead-man-s-switch",
+        "CorruptIntervention",
+        "K42P01"
+      ]
     },
     {
       "id": "hens_cenobite_17",
       "name": "Funny Cenobite",
       "killerIds": [
         "cenobite"
-      ],
-      "perks": [
-        "Hex: Ruin",
-        "Sloppy Butcher",
-        "Lethal Pursuer",
-        "Barbecue & Chilli"
       ],
       "tags": [
         "Hens",
@@ -1781,19 +6498,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": true,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "Hex_Ruin",
+        "Sloppy_Butcher",
+        "K24P01",
+        "killer:barbecue-chilli"
+      ]
     },
     {
       "id": "hens_cenobite_18",
       "name": "Best Beginner Cenobite",
       "killerIds": [
         "cenobite"
-      ],
-      "perks": [
-        "Brutal Strength",
-        "Deadlock",
-        "Hex: Plaything",
-        "Scourge Hook: Gift of Pain"
       ],
       "tags": [
         "Hens",
@@ -1814,51 +6531,20 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "Brutal_Strength",
+        "K25P01",
+        "K25P02",
+        "K25P03"
+      ]
     },
-    {
-      "id": "hens_cenobite_19",
-      "name": "Unique Cenobite — Infinite Chainhunt Pinhead",
-      "killerIds": [
-        "cenobite"
-      ],
-      "perks": [
-        "Hex: Ruin",
-        "Barbecue & Chilli",
-        "Lethal Pursuer",
-        "Sloppy Butcher"
-      ],
-      "tags": [
-        "Hens",
-        "AuraReading",
-        "AntiHeal",
-        "GenRegression",
-        "Hex",
-        "Info"
-      ],
-      "addons": [
-        "Frank's Heart",
-        "Larry's Blood"
-      ],
-      "addonImages": [],
-      "description": "",
-      "patch": "10.1.2",
-      "version": "",
-      "favorite": false,
-      "currentlyUsing": false,
-      "changes": ""
-    },
+
     {
       "id": "hens_clown_20",
       "name": "Best Clown Without Limitations",
       "killerIds": [
         "clown"
-      ],
-      "perks": [
-        "Corrupt Intervention",
-        "Scourge Hook: Pain Resonance",
-        "Eruption",
-        "Dragon's Grip"
       ],
       "tags": [
         "Hens",
@@ -1876,19 +6562,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "CorruptIntervention",
+        "K26P02",
+        "K24P03",
+        "killer:dragon-s-grip"
+      ]
     },
     {
       "id": "hens_clown_21",
       "name": "Funny Clown",
       "killerIds": [
         "clown"
-      ],
-      "perks": [
-        "Rapid Brutality",
-        "Dead Man's Switch",
-        "Scourge Hook: Pain Resonance",
-        "Brutal Strength"
       ],
       "tags": [
         "Hens",
@@ -1908,19 +6594,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": true,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "K33P02",
+        "killer:dead-man-s-switch",
+        "K26P02",
+        "Brutal_Strength"
+      ]
     },
     {
       "id": "hens_clown_22",
       "name": "Best Beginner Clown",
       "killerIds": [
         "clown"
-      ],
-      "perks": [
-        "Pop Goes the Weasel",
-        "Brutal Strength",
-        "Sloppy Butcher",
-        "Bamboozle"
       ],
       "tags": [
         "Hens",
@@ -1939,19 +6625,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "pop_goes_the_weasel",
+        "Brutal_Strength",
+        "Sloppy_Butcher",
+        "Bamboozle"
+      ]
     },
     {
       "id": "hens_clown_23",
-      "name": "Unique Clown — Speed Clown",
+      "name": "Unique Clown - Speed Clown",
       "killerIds": [
         "clown"
-      ],
-      "perks": [
-        "Rapid Brutality",
-        "Machine Learning",
-        "Coup de Grâce",
-        "Save the Best for Last"
       ],
       "tags": [
         "Hens",
@@ -1970,19 +6656,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "K33P02",
+        "K32P03",
+        "K22P03",
+        "Save_The_Best_For_Last"
+      ]
     },
     {
       "id": "hens_darklord_24",
       "name": "Best Dark Lord Without Limitations",
       "killerIds": [
         "darklord"
-      ],
-      "perks": [
-        "Hex: Hive Mind",
-        "Hex: Thrill of the Hunt",
-        "Hex: Ruin",
-        "Hex: Pentimento"
       ],
       "tags": [
         "Hens",
@@ -1999,19 +6685,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "K42P03",
+        "Hex_Thrill_Of_The_Hunt",
+        "Hex_Ruin",
+        "K26P03"
+      ]
     },
     {
       "id": "hens_darklord_25",
       "name": "Funny Dark Lord",
       "killerIds": [
         "darklord"
-      ],
-      "perks": [
-        "Hex: Ruin",
-        "Barbecue & Chilli",
-        "Spies from the Shadows",
-        "Hex: Undying"
       ],
       "tags": [
         "Hens",
@@ -2031,19 +6717,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": true,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "Hex_Ruin",
+        "killer:barbecue-chilli",
+        "Spies_From_The_Shadows",
+        "HexUndying"
+      ]
     },
     {
       "id": "hens_darklord_26",
       "name": "Best Beginner Dark Lord",
       "killerIds": [
         "darklord"
-      ],
-      "perks": [
-        "Hex: Wretched Fate",
-        "Dominance",
-        "Scourge Hook: Gift of Pain",
-        "Hex: Plaything"
       ],
       "tags": [
         "Hens",
@@ -2062,19 +6748,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "K37P01",
+        "K37P03",
+        "K25P03",
+        "K25P02"
+      ]
     },
     {
       "id": "hens_darklord_27",
-      "name": "Unique Dark Lord — Wolf Dracula",
+      "name": "Unique Dark Lord - Wolf Dracula",
       "killerIds": [
         "darklord"
-      ],
-      "perks": [
-        "Lethal Pursuer",
-        "Coup de Grâce",
-        "Rapid Brutality",
-        "Unforeseen"
       ],
       "tags": [
         "Hens",
@@ -2094,19 +6780,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "K24P01",
+        "K22P03",
+        "K33P02",
+        "K35P02"
+      ]
     },
     {
       "id": "hens_deathslinger_28",
       "name": "Best Deathslinger Without Limitations",
       "killerIds": [
         "deathslinger"
-      ],
-      "perks": [
-        "Corrupt Intervention",
-        "Scourge Hook: Pain Resonance",
-        "Dead Man's Switch",
-        "Turn Back the Clock"
       ],
       "tags": [
         "Hens",
@@ -2123,19 +6809,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "CorruptIntervention",
+        "K26P02",
+        "killer:dead-man-s-switch",
+        "K42P01"
+      ]
     },
     {
       "id": "hens_deathslinger_29",
       "name": "Funny Deathslinger",
       "killerIds": [
         "deathslinger"
-      ],
-      "perks": [
-        "Unforeseen",
-        "Eruption",
-        "Scourge Hook: Pain Resonance",
-        "Barbecue & Chilli"
       ],
       "tags": [
         "Hens",
@@ -2155,19 +6841,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": true,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "K35P02",
+        "K24P03",
+        "K26P02",
+        "killer:barbecue-chilli"
+      ]
     },
     {
       "id": "hens_deathslinger_30",
       "name": "Best Beginner Deathslinger",
       "killerIds": [
         "deathslinger"
-      ],
-      "perks": [
-        "A Nurse's Calling",
-        "Dead Man's Switch",
-        "Scourge Hook: Gift of Pain",
-        "Hex: Plaything"
       ],
       "tags": [
         "Hens",
@@ -2189,19 +6875,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "NurseCalling",
+        "killer:dead-man-s-switch",
+        "K25P03",
+        "K25P02"
+      ]
     },
     {
       "id": "hens_deathslinger_31",
-      "name": "Unique Deathslinger — 0 Terror Radius Deathslinger",
+      "name": "Unique Deathslinger - 0 Terror Radius Deathslinger",
       "killerIds": [
         "deathslinger"
-      ],
-      "perks": [
-        "Monitor & Abuse",
-        "Gearhead",
-        "Whispers",
-        "Barbecue & Chilli"
       ],
       "tags": [
         "Hens",
@@ -2219,19 +6905,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "MonitorAndAbuse",
+        "Gearhead",
+        "Whispers",
+        "killer:barbecue-chilli"
+      ]
     },
     {
       "id": "hens_demogorgon_32",
       "name": "Best Demogorgon Without Limitations",
       "killerIds": [
         "demogorgon"
-      ],
-      "perks": [
-        "Corrupt Intervention",
-        "Scourge Hook: Pain Resonance",
-        "Turn Back the Clock",
-        "Dead Man's Switch"
       ],
       "tags": [
         "Hens",
@@ -2248,19 +6934,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "CorruptIntervention",
+        "K26P02",
+        "K42P01",
+        "killer:dead-man-s-switch"
+      ]
     },
     {
       "id": "hens_demogorgon_33",
       "name": "Funny Demogorgon",
       "killerIds": [
         "demogorgon"
-      ],
-      "perks": [
-        "Barbecue & Chilli",
-        "Scourge Hook: Pain Resonance",
-        "Corrupt Intervention",
-        "Grim Embrace"
       ],
       "tags": [
         "Hens",
@@ -2280,19 +6966,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": true,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "killer:barbecue-chilli",
+        "K26P02",
+        "CorruptIntervention",
+        "K26P01"
+      ]
     },
     {
       "id": "hens_demogorgon_34",
       "name": "Best Beginner Demogorgon",
       "killerIds": [
         "demogorgon"
-      ],
-      "perks": [
-        "Bamboozle",
-        "Enduring",
-        "Pop Goes the Weasel",
-        "Scourge Hook: Gift of Pain"
       ],
       "tags": [
         "Hens",
@@ -2311,19 +6997,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "Bamboozle",
+        "Enduring",
+        "pop_goes_the_weasel",
+        "K25P03"
+      ]
     },
     {
       "id": "hens_demogorgon_35",
-      "name": "Unique Demogorgon — Devour Demogorgon",
+      "name": "Unique Demogorgon - Devour Demogorgon",
       "killerIds": [
         "demogorgon"
-      ],
-      "perks": [
-        "Hex: Devour Hope",
-        "Hex: Undying",
-        "Hex: Thrill of the Hunt",
-        "Hex: Pentimento"
       ],
       "tags": [
         "Hens",
@@ -2343,19 +7029,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "Hex_Devour_Hope",
+        "HexUndying",
+        "Hex_Thrill_Of_The_Hunt",
+        "K26P03"
+      ]
     },
     {
       "id": "hens_doctor_36",
       "name": "Best Doctor Without Limitations",
       "killerIds": [
         "doctor"
-      ],
-      "perks": [
-        "Corrupt Intervention",
-        "Scourge Hook: Pain Resonance",
-        "Dead Man's Switch",
-        "Rapid Brutality"
       ],
       "tags": [
         "Hens",
@@ -2374,7 +7060,13 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "CorruptIntervention",
+        "K26P02",
+        "killer:dead-man-s-switch",
+        "K33P02"
+      ]
     },
     {
       "id": "hens_doctor_37",
@@ -2382,43 +7074,39 @@ const INITIAL_DATA = {
       "killerIds": [
         "doctor"
       ],
-      "perks": [
-        "Rapid Brutality",
-        "Corrupt Intervention",
-        "Scourge Hook: Pain Resonance",
-        "Merciless Storm"
-      ],
       "tags": [
         "Hens",
         "Fun",
         "Chase",
         "GenRegression",
         "GenBlocking",
-        "Haste"
+        "Haste",
+        "Otzdarva",
+        "Info"
       ],
       "addons": [
         "\"Discipline\" - Carter's Notes",
         "\"Discipline\" - Class II"
       ],
       "addonImages": [],
-      "description": "",
-      "patch": "10.1.2",
+      "description": "Also listed as: Generic Build (Otzdarva), patch 10.2.0. Funny Doctor (Hens), patch 10.1.2.",
+      "patch": "10.2.0",
       "version": "",
       "favorite": true,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "K33P02",
+        "CorruptIntervention",
+        "K26P02",
+        "K27P03"
+      ]
     },
     {
       "id": "hens_doctor_38",
       "name": "Best Beginner Doctor",
       "killerIds": [
         "doctor"
-      ],
-      "perks": [
-        "Agitation",
-        "Pop Goes the Weasel",
-        "Brutal Strength",
-        "Scourge Hook: Gift of Pain"
       ],
       "tags": [
         "Hens",
@@ -2437,19 +7125,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "Agitation",
+        "pop_goes_the_weasel",
+        "Brutal_Strength",
+        "K25P03"
+      ]
     },
     {
       "id": "hens_doctor_39",
-      "name": "Unique Doctor — Terror Radius Doctor",
+      "name": "Unique Doctor - Terror Radius Doctor",
       "killerIds": [
         "doctor"
-      ],
-      "perks": [
-        "Merciless Storm",
-        "Unforeseen",
-        "Monitor & Abuse",
-        "Hex: Face the Darkness"
       ],
       "tags": [
         "Hens",
@@ -2467,19 +7155,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "K27P03",
+        "K35P02",
+        "MonitorAndAbuse",
+        "K30P02"
+      ]
     },
     {
       "id": "hens_dredge_40",
       "name": "Best Dredge Without Limitations",
       "killerIds": [
         "dredge"
-      ],
-      "perks": [
-        "Pop Goes the Weasel",
-        "Scourge Hook: Pain Resonance",
-        "Eruption",
-        "Corrupt Intervention"
       ],
       "tags": [
         "Hens",
@@ -2496,19 +7184,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "pop_goes_the_weasel",
+        "K26P02",
+        "K24P03",
+        "CorruptIntervention"
+      ]
     },
     {
       "id": "hens_dredge_41",
       "name": "Funny Dredge",
       "killerIds": [
         "dredge"
-      ],
-      "perks": [
-        "Eruption",
-        "Corrupt Intervention",
-        "Scourge Hook: Pain Resonance",
-        "Sloppy Butcher"
       ],
       "tags": [
         "Hens",
@@ -2527,19 +7215,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": true,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "K24P03",
+        "CorruptIntervention",
+        "K26P02",
+        "Sloppy_Butcher"
+      ]
     },
     {
       "id": "hens_dredge_42",
       "name": "Best Beginner Dredge",
       "killerIds": [
         "dredge"
-      ],
-      "perks": [
-        "A Nurse's Calling",
-        "Tinkerer",
-        "Brutal Strength",
-        "Scourge Hook: Gift of Pain"
       ],
       "tags": [
         "Hens",
@@ -2559,19 +7247,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "NurseCalling",
+        "Tinkerer",
+        "Brutal_Strength",
+        "K25P03"
+      ]
     },
     {
       "id": "hens_dredge_43",
-      "name": "Unique Dredge — One Shot Dredge",
+      "name": "Unique Dredge - One Shot Dredge",
       "killerIds": [
         "dredge"
-      ],
-      "perks": [
-        "Make Your Choice",
-        "Dragon's Grip",
-        "Hex: Devour Hope",
-        "Friends 'Til The End"
       ],
       "tags": [
         "Hens",
@@ -2592,19 +7280,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "MakeYourChoice",
+        "killer:dragon-s-grip",
+        "Hex_Devour_Hope",
+        "killer:friends-til-the-end"
+      ]
     },
     {
       "id": "hens_executioner_44",
       "name": "Best Executioner Without Limitations",
       "killerIds": [
         "executioner"
-      ],
-      "perks": [
-        "Hex: Ruin",
-        "Hex: Thrill of the Hunt",
-        "Hex: Pentimento",
-        "Hex: Hive Mind"
       ],
       "tags": [
         "Hens",
@@ -2621,19 +7309,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "Hex_Ruin",
+        "Hex_Thrill_Of_The_Hunt",
+        "K26P03",
+        "K42P03"
+      ]
     },
     {
       "id": "hens_executioner_45",
       "name": "Funny Executioner",
       "killerIds": [
         "executioner"
-      ],
-      "perks": [
-        "Trail of Torment",
-        "Dragon's Grip",
-        "A Nurse's Calling",
-        "Mindbreaker"
       ],
       "tags": [
         "Hens",
@@ -2654,19 +7342,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": true,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "TrailofTorment",
+        "killer:dragon-s-grip",
+        "NurseCalling",
+        "Mindbreaker"
+      ]
     },
     {
       "id": "hens_executioner_46",
       "name": "Best Beginner Executioner",
       "killerIds": [
         "executioner"
-      ],
-      "perks": [
-        "Brutal Strength",
-        "Spies from the Shadows",
-        "Deadlock",
-        "Scourge Hook: Gift of Pain"
       ],
       "tags": [
         "Hens",
@@ -2686,51 +7374,20 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "Brutal_Strength",
+        "Spies_From_The_Shadows",
+        "K25P01",
+        "K25P03"
+      ]
     },
-    {
-      "id": "hens_executioner_47",
-      "name": "Unique Executioner — Jumpscare One Shot Pyramid Head",
-      "killerIds": [
-        "executioner"
-      ],
-      "perks": [
-        "Mindbreaker",
-        "Dragon's Grip",
-        "Trail of Torment",
-        "A Nurse's Calling"
-      ],
-      "tags": [
-        "Hens",
-        "AuraReading",
-        "Stealth",
-        "Exposed",
-        "Chase",
-        "Info"
-      ],
-      "addons": [
-        "Obsidian Goblet",
-        "Crimson Ceremony Book"
-      ],
-      "addonImages": [],
-      "description": "",
-      "patch": "10.1.2",
-      "version": "",
-      "favorite": false,
-      "currentlyUsing": false,
-      "changes": ""
-    },
+
     {
       "id": "hens_first_48",
       "name": "Best First Without Limitations",
       "killerIds": [
         "first"
-      ],
-      "perks": [
-        "Hex: Hive Mind",
-        "Hex: Ruin",
-        "Hex: Thrill of the Hunt",
-        "Hex: Pentimento"
       ],
       "tags": [
         "Hens",
@@ -2747,19 +7404,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "K42P03",
+        "Hex_Ruin",
+        "Hex_Thrill_Of_The_Hunt",
+        "K26P03"
+      ]
     },
     {
       "id": "hens_ghostface_49",
       "name": "Best Ghost Face Without Limitations",
       "killerIds": [
         "ghostface"
-      ],
-      "perks": [
-        "Corrupt Intervention",
-        "Scourge Hook: Pain Resonance",
-        "Play with Your Food",
-        "Turn Back the Clock"
       ],
       "tags": [
         "Hens",
@@ -2779,19 +7436,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "CorruptIntervention",
+        "K26P02",
+        "Play_With_Your_Food",
+        "K42P01"
+      ]
     },
     {
       "id": "hens_ghostface_50",
       "name": "Funny Ghost Face",
       "killerIds": [
         "ghostface"
-      ],
-      "perks": [
-        "Surge",
-        "Discordance",
-        "Spies from the Shadows",
-        "Sloppy Butcher"
       ],
       "tags": [
         "Hens",
@@ -2810,19 +7467,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": true,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "Surge",
+        "Discordance",
+        "Spies_From_The_Shadows",
+        "Sloppy_Butcher"
+      ]
     },
     {
       "id": "hens_ghostface_51",
       "name": "Best Beginner Ghost Face",
       "killerIds": [
         "ghostface"
-      ],
-      "perks": [
-        "Sloppy Butcher",
-        "A Nurse's Calling",
-        "Hex: Ruin",
-        "Deadlock"
       ],
       "tags": [
         "Hens",
@@ -2847,19 +7504,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "Sloppy_Butcher",
+        "NurseCalling",
+        "Hex_Ruin",
+        "K25P01"
+      ]
     },
     {
       "id": "hens_ghostface_52",
-      "name": "Unique Ghost Face — Jumpscare License Ghostface",
+      "name": "Unique Ghost Face - Jumpscare License Ghostface",
       "killerIds": [
         "ghostface"
-      ],
-      "perks": [
-        "Spies from the Shadows",
-        "Pop Goes the Weasel",
-        "Scourge Hook: Floods of Rage",
-        "Discordance"
       ],
       "tags": [
         "Hens",
@@ -2879,19 +7536,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "Spies_From_The_Shadows",
+        "pop_goes_the_weasel",
+        "K27P01",
+        "Discordance"
+      ]
     },
     {
       "id": "hens_ghoul_53",
       "name": "Best Ghoul Without Limitations",
       "killerIds": [
         "ghoul"
-      ],
-      "perks": [
-        "Hex: Hive Mind",
-        "Hex: Ruin",
-        "Hex: Thrill of the Hunt",
-        "Hex: Blood Favour"
       ],
       "tags": [
         "Hens",
@@ -2909,19 +7566,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "K42P03",
+        "Hex_Ruin",
+        "Hex_Thrill_Of_The_Hunt",
+        "killer:hex-blood-favour"
+      ]
     },
     {
       "id": "hens_ghoul_54",
       "name": "Funny Ghoul",
       "killerIds": [
         "ghoul"
-      ],
-      "perks": [
-        "Scourge Hook: Pain Resonance",
-        "Barbecue & Chilli",
-        "Surge",
-        "Thanatophobia"
       ],
       "tags": [
         "Hens",
@@ -2941,19 +7598,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": true,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "K26P02",
+        "killer:barbecue-chilli",
+        "Surge",
+        "Thanatophobia"
+      ]
     },
     {
       "id": "hens_ghoul_55",
-      "name": "Unique Ghoul — Endgame Kaneki",
+      "name": "Unique Ghoul - Endgame Kaneki",
       "killerIds": [
         "ghoul"
-      ],
-      "perks": [
-        "No Way Out",
-        "None Are Free",
-        "Hex: No One Escapes Death",
-        "Bitter Murmur"
       ],
       "tags": [
         "Hens",
@@ -2976,19 +7633,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "K23P03",
+        "K39P03",
+        "No_One_Escapes_Death",
+        "Bitter_Murmur"
+      ]
     },
     {
       "id": "hens_ghoul_56",
       "name": "Best Beginner Ghoul",
       "killerIds": [
         "ghoul"
-      ],
-      "perks": [
-        "Forever Entwined",
-        "Brutal Strength",
-        "Spies from the Shadows",
-        "Scourge Hook: Gift of Pain"
       ],
       "tags": [
         "Hens",
@@ -3007,19 +7664,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "K39P02",
+        "Brutal_Strength",
+        "Spies_From_The_Shadows",
+        "K25P03"
+      ]
     },
     {
       "id": "hens_goodguy_57",
       "name": "Best Good Guy Without Limitations",
       "killerIds": [
         "goodguy"
-      ],
-      "perks": [
-        "Scourge Hook: Pain Resonance",
-        "Corrupt Intervention",
-        "Turn Back the Clock",
-        "Dead Man's Switch"
       ],
       "tags": [
         "Hens",
@@ -3036,19 +7693,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "K26P02",
+        "CorruptIntervention",
+        "K42P01",
+        "killer:dead-man-s-switch"
+      ]
     },
     {
       "id": "hens_goodguy_58",
       "name": "Funny Good Guy",
       "killerIds": [
         "goodguy"
-      ],
-      "perks": [
-        "Barbecue & Chilli",
-        "Brutal Strength",
-        "Scourge Hook: Pain Resonance",
-        "Corrupt Intervention"
       ],
       "tags": [
         "Hens",
@@ -3069,19 +7726,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": true,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "killer:barbecue-chilli",
+        "Brutal_Strength",
+        "K26P02",
+        "CorruptIntervention"
+      ]
     },
     {
       "id": "hens_goodguy_59",
       "name": "Best Beginner Good Guy",
       "killerIds": [
         "goodguy"
-      ],
-      "perks": [
-        "Brutal Strength",
-        "Friends 'Til The End",
-        "Hex: Plaything",
-        "Scourge Hook: Gift of Pain"
       ],
       "tags": [
         "Hens",
@@ -3105,19 +7762,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "Brutal_Strength",
+        "killer:friends-til-the-end",
+        "K25P02",
+        "K25P03"
+      ]
     },
     {
       "id": "hens_goodguy_60",
-      "name": "Unique Good Guy — Infinite Dash Chucky",
+      "name": "Unique Good Guy - Infinite Dash Chucky",
       "killerIds": [
         "goodguy"
-      ],
-      "perks": [
-        "Remember Me",
-        "No Way Out",
-        "Zanshin Tactics",
-        "Terminus"
       ],
       "tags": [
         "Hens",
@@ -3134,19 +7791,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "RememberMe",
+        "K23P03",
+        "ZanshinTactics",
+        "K29P03"
+      ]
     },
     {
       "id": "hens_hag_61",
       "name": "Best Hag Without Limitations",
       "killerIds": [
         "hag"
-      ],
-      "perks": [
-        "Corrupt Intervention",
-        "Turn Back the Clock",
-        "Sloppy Butcher",
-        "Scourge Hook: Pain Resonance"
       ],
       "tags": [
         "Hens",
@@ -3164,19 +7821,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "CorruptIntervention",
+        "K42P01",
+        "Sloppy_Butcher",
+        "K26P02"
+      ]
     },
     {
       "id": "hens_hag_62",
       "name": "Funny Hag",
       "killerIds": [
         "hag"
-      ],
-      "perks": [
-        "Sloppy Butcher",
-        "Corrupt Intervention",
-        "A Nurse's Calling",
-        "Spies from the Shadows"
       ],
       "tags": [
         "Hens",
@@ -3196,19 +7853,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": true,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "Sloppy_Butcher",
+        "CorruptIntervention",
+        "NurseCalling",
+        "Spies_From_The_Shadows"
+      ]
     },
     {
       "id": "hens_hag_63",
       "name": "Best Beginner Hag",
       "killerIds": [
         "hag"
-      ],
-      "perks": [
-        "Hex: Thrill of the Hunt",
-        "Hex: Devour Hope",
-        "Hex: Ruin",
-        "Sloppy Butcher"
       ],
       "tags": [
         "Hens",
@@ -3229,19 +7886,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "Hex_Thrill_Of_The_Hunt",
+        "Hex_Devour_Hope",
+        "Hex_Ruin",
+        "Sloppy_Butcher"
+      ]
     },
     {
       "id": "hens_hag_64",
-      "name": "Unique Hag — Chase Hag",
+      "name": "Unique Hag - Chase Hag",
       "killerIds": [
         "hag"
-      ],
-      "perks": [
-        "Unrelenting",
-        "Rapid Brutality",
-        "Save the Best for Last",
-        "Play with Your Food"
       ],
       "tags": [
         "Hens",
@@ -3259,19 +7916,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "Unrelenting",
+        "K33P02",
+        "Save_The_Best_For_Last",
+        "Play_With_Your_Food"
+      ]
     },
     {
       "id": "hens_hillbilly_65",
       "name": "Best Hillbilly Without Limitations",
       "killerIds": [
         "hillbilly"
-      ],
-      "perks": [
-        "Barbecue & Chilli",
-        "Scourge Hook: Pain Resonance",
-        "Turn Back the Clock",
-        "Dead Man's Switch"
       ],
       "tags": [
         "Hens",
@@ -3290,19 +7947,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "killer:barbecue-chilli",
+        "K26P02",
+        "K42P01",
+        "killer:dead-man-s-switch"
+      ]
     },
     {
       "id": "hens_hillbilly_66",
       "name": "Funny Hillbilly",
       "killerIds": [
         "hillbilly"
-      ],
-      "perks": [
-        "Barbecue & Chilli",
-        "Lethal Pursuer",
-        "Awakened Awareness",
-        "Agitation"
       ],
       "tags": [
         "Hens",
@@ -3320,19 +7977,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": true,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "killer:barbecue-chilli",
+        "K24P01",
+        "K29P02",
+        "Agitation"
+      ]
     },
     {
       "id": "hens_hillbilly_67",
       "name": "Best Beginner Hillbilly",
       "killerIds": [
         "hillbilly"
-      ],
-      "perks": [
-        "Enduring",
-        "Bamboozle",
-        "Spies from the Shadows",
-        "Scourge Hook: Gift of Pain"
       ],
       "tags": [
         "Hens",
@@ -3351,19 +8008,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "Enduring",
+        "Bamboozle",
+        "Spies_From_The_Shadows",
+        "K25P03"
+      ]
     },
     {
       "id": "hens_hillbilly_68",
-      "name": "Unique Hillbilly — Jumpscare Billy",
+      "name": "Unique Hillbilly - Jumpscare Billy",
       "killerIds": [
         "hillbilly"
-      ],
-      "perks": [
-        "Machine Learning",
-        "Mindbreaker",
-        "Trail of Torment",
-        "Hex: Plaything"
       ],
       "tags": [
         "Hens",
@@ -3382,19 +8039,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "K32P03",
+        "Mindbreaker",
+        "TrailofTorment",
+        "K25P02"
+      ]
     },
     {
       "id": "hens_houndmaster_69",
       "name": "Best Houndmaster Without Limitations",
       "killerIds": [
         "houndmaster"
-      ],
-      "perks": [
-        "Corrupt Intervention",
-        "Scourge Hook: Pain Resonance",
-        "Turn Back the Clock",
-        "Starstruck"
       ],
       "tags": [
         "Hens",
@@ -3412,19 +8069,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "CorruptIntervention",
+        "K26P02",
+        "K42P01",
+        "K23P01"
+      ]
     },
     {
       "id": "hens_houndmaster_70",
       "name": "Funny Houndmaster",
       "killerIds": [
         "houndmaster"
-      ],
-      "perks": [
-        "Agitation",
-        "Awakened Awareness",
-        "Starstruck",
-        "Barbecue & Chilli"
       ],
       "tags": [
         "Hens",
@@ -3443,19 +8100,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": true,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "Agitation",
+        "K29P02",
+        "K23P01",
+        "killer:barbecue-chilli"
+      ]
     },
     {
       "id": "hens_houndmaster_71",
       "name": "Best Beginner Houndmaster",
       "killerIds": [
         "houndmaster"
-      ],
-      "perks": [
-        "No Quarter",
-        "Brutal Strength",
-        "Spies from the Shadows",
-        "Scourge Hook: Gift of Pain"
       ],
       "tags": [
         "Hens",
@@ -3474,19 +8131,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "K38P03",
+        "Brutal_Strength",
+        "Spies_From_The_Shadows",
+        "K25P03"
+      ]
     },
     {
       "id": "hens_huntress_72",
       "name": "Best Huntress Without Limitations",
       "killerIds": [
         "huntress"
-      ],
-      "perks": [
-        "Corrupt Intervention",
-        "Scourge Hook: Pain Resonance",
-        "Dead Man's Switch",
-        "Turn Back the Clock"
       ],
       "tags": [
         "Hens",
@@ -3503,19 +8160,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "CorruptIntervention",
+        "K26P02",
+        "killer:dead-man-s-switch",
+        "K42P01"
+      ]
     },
     {
       "id": "hens_huntress_73",
       "name": "Funny Huntress",
       "killerIds": [
         "huntress"
-      ],
-      "perks": [
-        "Darkness Revealed",
-        "Barbecue & Chilli",
-        "Lethal Pursuer",
-        "Bitter Murmur"
       ],
       "tags": [
         "Hens",
@@ -3533,19 +8190,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": true,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "K28P02",
+        "killer:barbecue-chilli",
+        "K24P01",
+        "Bitter_Murmur"
+      ]
     },
     {
       "id": "hens_huntress_74",
       "name": "Best Beginner Huntress",
       "killerIds": [
         "huntress"
-      ],
-      "perks": [
-        "Brutal Strength",
-        "Bitter Murmur",
-        "A Nurse's Calling",
-        "Deadlock"
       ],
       "tags": [
         "Hens",
@@ -3565,19 +8222,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "Brutal_Strength",
+        "Bitter_Murmur",
+        "NurseCalling",
+        "K25P01"
+      ]
     },
     {
       "id": "hens_huntress_75",
-      "name": "Unique Huntress — Jump Scare Melee Huntress",
+      "name": "Unique Huntress - Jump Scare Melee Huntress",
       "killerIds": [
         "huntress"
-      ],
-      "perks": [
-        "Discordance",
-        "Spies from the Shadows",
-        "Darkness Revealed",
-        "Coup de Grâce"
       ],
       "tags": [
         "Hens",
@@ -3595,19 +8252,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "Discordance",
+        "Spies_From_The_Shadows",
+        "K28P02",
+        "K22P03"
+      ]
     },
     {
       "id": "hens_knight_76",
       "name": "Best Knight Without Limitations",
       "killerIds": [
         "knight"
-      ],
-      "perks": [
-        "Hex: Ruin",
-        "Hex: Hive Mind",
-        "Hex: Thrill of the Hunt",
-        "Hex: Pentimento"
       ],
       "tags": [
         "Hens",
@@ -3624,19 +8281,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "Hex_Ruin",
+        "K42P03",
+        "Hex_Thrill_Of_The_Hunt",
+        "K26P03"
+      ]
     },
     {
       "id": "hens_knight_77",
       "name": "Funny Knight",
       "killerIds": [
         "knight"
-      ],
-      "perks": [
-        "Discordance",
-        "Barbecue & Chilli",
-        "Scourge Hook: Pain Resonance",
-        "Corrupt Intervention"
       ],
       "tags": [
         "Hens",
@@ -3656,19 +8313,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": true,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "Discordance",
+        "killer:barbecue-chilli",
+        "K26P02",
+        "CorruptIntervention"
+      ]
     },
     {
       "id": "hens_knight_78",
       "name": "Best Beginner Knight",
       "killerIds": [
         "knight"
-      ],
-      "perks": [
-        "Nowhere to Hide",
-        "Spies from the Shadows",
-        "Pop Goes the Weasel",
-        "Scourge Hook: Gift of Pain"
       ],
       "tags": [
         "Hens",
@@ -3688,19 +8345,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "K30P01",
+        "Spies_From_The_Shadows",
+        "pop_goes_the_weasel",
+        "K25P03"
+      ]
     },
     {
       "id": "hens_knight_79",
-      "name": "Unique Knight — Languid Spies Knight",
+      "name": "Unique Knight - Languid Spies Knight",
       "killerIds": [
         "knight"
-      ],
-      "perks": [
-        "Machine Learning",
-        "Spies from the Shadows",
-        "Languid Touch",
-        "Discordance"
       ],
       "tags": [
         "Hens",
@@ -3718,19 +8375,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "K32P03",
+        "Spies_From_The_Shadows",
+        "K36P02",
+        "Discordance"
+      ]
     },
     {
       "id": "hens_krasue_80",
       "name": "Best Krasue Without Limitations",
       "killerIds": [
         "krasue"
-      ],
-      "perks": [
-        "Scourge Hook: Pain Resonance",
-        "Hex: Ruin",
-        "Hex: Undying",
-        "Dead Man's Switch"
       ],
       "tags": [
         "Hens",
@@ -3750,19 +8407,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "K26P02",
+        "Hex_Ruin",
+        "HexUndying",
+        "killer:dead-man-s-switch"
+      ]
     },
     {
       "id": "hens_krasue_81",
       "name": "Funny Krasue",
       "killerIds": [
         "krasue"
-      ],
-      "perks": [
-        "Bamboozle",
-        "Barbecue & Chilli",
-        "Hex: Ruin",
-        "Hex: Undying"
       ],
       "tags": [
         "Hens",
@@ -3783,19 +8440,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": true,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "Bamboozle",
+        "killer:barbecue-chilli",
+        "Hex_Ruin",
+        "HexUndying"
+      ]
     },
     {
       "id": "hens_krasue_82",
       "name": "Best Beginner Krasue",
       "killerIds": [
         "krasue"
-      ],
-      "perks": [
-        "Bamboozle",
-        "Spies from the Shadows",
-        "Hex: Plaything",
-        "Scourge Hook: Gift of Pain"
       ],
       "tags": [
         "Hens",
@@ -3816,19 +8473,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "Bamboozle",
+        "Spies_From_The_Shadows",
+        "K25P02",
+        "K25P03"
+      ]
     },
     {
       "id": "hens_legion_83",
       "name": "Best Legion Without Limitations",
       "killerIds": [
         "legion"
-      ],
-      "perks": [
-        "Corrupt Intervention",
-        "Scourge Hook: Pain Resonance",
-        "Turn Back the Clock",
-        "Bamboozle"
       ],
       "tags": [
         "Hens",
@@ -3846,19 +8503,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "CorruptIntervention",
+        "K26P02",
+        "K42P01",
+        "Bamboozle"
+      ]
     },
     {
       "id": "hens_legion_84",
       "name": "Funny Legion",
       "killerIds": [
         "legion"
-      ],
-      "perks": [
-        "Corrupt Intervention",
-        "Scourge Hook: Pain Resonance",
-        "Enduring",
-        "Spirit Fury"
       ],
       "tags": [
         "Hens",
@@ -3877,19 +8534,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": true,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "CorruptIntervention",
+        "K26P02",
+        "Enduring",
+        "SpiritFury"
+      ]
     },
     {
       "id": "hens_legion_85",
       "name": "Best Beginner Legion",
       "killerIds": [
         "legion"
-      ],
-      "perks": [
-        "Discordance",
-        "Bamboozle",
-        "Pop Goes the Weasel",
-        "Scourge Hook: Gift of Pain"
       ],
       "tags": [
         "Hens",
@@ -3909,19 +8566,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "Discordance",
+        "Bamboozle",
+        "pop_goes_the_weasel",
+        "K25P03"
+      ]
     },
     {
       "id": "hens_legion_86",
-      "name": "Unique Legion — 150% Speed Legion",
+      "name": "Unique Legion - 150% Speed Legion",
       "killerIds": [
         "legion"
-      ],
-      "perks": [
-        "No Way Out",
-        "Hex: No One Escapes Death",
-        "Batteries Included",
-        "Machine Learning"
       ],
       "tags": [
         "Hens",
@@ -3942,19 +8599,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "K23P03",
+        "No_One_Escapes_Death",
+        "K34P03",
+        "K32P03"
+      ]
     },
     {
       "id": "hens_lich_87",
       "name": "Best Lich Without Limitations",
       "killerIds": [
         "lich"
-      ],
-      "perks": [
-        "Scourge Hook: Pain Resonance",
-        "Corrupt Intervention",
-        "Turn Back the Clock",
-        "Deerstalker"
       ],
       "tags": [
         "Hens",
@@ -3974,19 +8631,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "K26P02",
+        "CorruptIntervention",
+        "K42P01",
+        "Deerstalker"
+      ]
     },
     {
       "id": "hens_lich_88",
       "name": "Funny Lich",
       "killerIds": [
         "lich"
-      ],
-      "perks": [
-        "Barbecue & Chilli",
-        "Rapid Brutality",
-        "Scourge Hook: Pain Resonance",
-        "Scourge Hook: Gift of Pain"
       ],
       "tags": [
         "Hens",
@@ -4008,19 +8665,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "killer:barbecue-chilli",
+        "K33P02",
+        "K26P02",
+        "K25P03"
+      ]
     },
     {
       "id": "hens_lich_89",
       "name": "Best Beginner Lich",
       "killerIds": [
         "lich"
-      ],
-      "perks": [
-        "A Nurse's Calling",
-        "Languid Touch",
-        "Spies from the Shadows",
-        "Scourge Hook: Gift of Pain"
       ],
       "tags": [
         "Hens",
@@ -4039,19 +8696,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "NurseCalling",
+        "K36P02",
+        "Spies_From_The_Shadows",
+        "K25P03"
+      ]
     },
     {
       "id": "hens_lich_90",
-      "name": "Unique Lich — Sneak Fake Chest Vecna",
+      "name": "Unique Lich - Sneak Fake Chest Vecna",
       "killerIds": [
         "lich"
-      ],
-      "perks": [
-        "Trail of Torment",
-        "Rapid Brutality",
-        "Machine Learning",
-        "Dragon's Grip"
       ],
       "tags": [
         "Hens",
@@ -4070,19 +8727,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "TrailofTorment",
+        "K33P02",
+        "K32P03",
+        "killer:dragon-s-grip"
+      ]
     },
     {
       "id": "hens_mastermind_91",
       "name": "Best Mastermind Without Limitations",
       "killerIds": [
         "mastermind"
-      ],
-      "perks": [
-        "Pop Goes the Weasel",
-        "Scourge Hook: Pain Resonance",
-        "Eruption",
-        "Grim Embrace"
       ],
       "tags": [
         "Hens",
@@ -4099,19 +8756,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "pop_goes_the_weasel",
+        "K26P02",
+        "K24P03",
+        "K26P01"
+      ]
     },
     {
       "id": "hens_mastermind_92",
       "name": "Funny Mastermind",
       "killerIds": [
         "mastermind"
-      ],
-      "perks": [
-        "Barbecue & Chilli",
-        "Brutal Strength",
-        "Scourge Hook: Pain Resonance",
-        "Lethal Pursuer"
       ],
       "tags": [
         "Hens",
@@ -4131,19 +8788,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": true,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "killer:barbecue-chilli",
+        "Brutal_Strength",
+        "K26P02",
+        "K24P01"
+      ]
     },
     {
       "id": "hens_mastermind_93",
       "name": "Best Beginner Mastermind",
       "killerIds": [
         "mastermind"
-      ],
-      "perks": [
-        "Brutal Strength",
-        "Spies from the Shadows",
-        "Hex: Plaything",
-        "Scourge Hook: Gift of Pain"
       ],
       "tags": [
         "Hens",
@@ -4164,19 +8821,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "Brutal_Strength",
+        "Spies_From_The_Shadows",
+        "K25P02",
+        "K25P03"
+      ]
     },
     {
       "id": "hens_mastermind_94",
-      "name": "Unique Mastermind — Throw Wesker",
+      "name": "Unique Mastermind - Throw Wesker",
       "killerIds": [
         "mastermind"
-      ],
-      "perks": [
-        "Dominance",
-        "Hex: Undying",
-        "Hex: Blood Favour",
-        "Hex: Plaything"
       ],
       "tags": [
         "Hens",
@@ -4196,19 +8853,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "K37P03",
+        "HexUndying",
+        "killer:hex-blood-favour",
+        "K25P02"
+      ]
     },
     {
       "id": "hens_nemesis_95",
       "name": "Best Nemesis Without Limitations",
       "killerIds": [
         "nemesis"
-      ],
-      "perks": [
-        "Turn Back the Clock",
-        "Discordance",
-        "Corrupt Intervention",
-        "Scourge Hook: Pain Resonance"
       ],
       "tags": [
         "Hens",
@@ -4226,19 +8883,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "K42P01",
+        "Discordance",
+        "CorruptIntervention",
+        "K26P02"
+      ]
     },
     {
       "id": "hens_nemesis_96",
       "name": "Funny Nemesis",
       "killerIds": [
         "nemesis"
-      ],
-      "perks": [
-        "Corrupt Intervention",
-        "Hex: Ruin",
-        "Hex: Undying",
-        "Discordance"
       ],
       "tags": [
         "Hens",
@@ -4259,19 +8916,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": true,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "CorruptIntervention",
+        "Hex_Ruin",
+        "HexUndying",
+        "Discordance"
+      ]
     },
     {
       "id": "hens_nemesis_97",
       "name": "Best Beginner Nemesis",
       "killerIds": [
         "nemesis"
-      ],
-      "perks": [
-        "Pop Goes the Weasel",
-        "Eruption",
-        "Lethal Pursuer",
-        "Scourge Hook: Gift of Pain"
       ],
       "tags": [
         "Hens",
@@ -4291,19 +8948,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "pop_goes_the_weasel",
+        "K24P03",
+        "K24P01",
+        "K25P03"
+      ]
     },
     {
       "id": "hens_nemesis_98",
-      "name": "Unique Nemesis — Speed Zombie Nemesis",
+      "name": "Unique Nemesis - Speed Zombie Nemesis",
       "killerIds": [
         "nemesis"
-      ],
-      "perks": [
-        "Hex: Ruin",
-        "Discordance",
-        "Hex: Face the Darkness",
-        "Infectious Fright"
       ],
       "tags": [
         "Hens",
@@ -4322,19 +8979,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "Hex_Ruin",
+        "Discordance",
+        "K30P02",
+        "InfectiousFright"
+      ]
     },
     {
       "id": "hens_nightmare_99",
       "name": "Best Nightmare Without Limitations",
       "killerIds": [
         "nightmare"
-      ],
-      "perks": [
-        "Corrupt Intervention",
-        "Scourge Hook: Pain Resonance",
-        "Pop Goes the Weasel",
-        "Eruption"
       ],
       "tags": [
         "Hens",
@@ -4351,19 +9008,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "CorruptIntervention",
+        "K26P02",
+        "pop_goes_the_weasel",
+        "K24P03"
+      ]
     },
     {
       "id": "hens_nightmare_100",
       "name": "Funny Nightmare",
       "killerIds": [
         "nightmare"
-      ],
-      "perks": [
-        "Pop Goes the Weasel",
-        "Barbecue & Chilli",
-        "Rapid Brutality",
-        "Sloppy Butcher"
       ],
       "tags": [
         "Hens",
@@ -4385,19 +9042,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": true,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "pop_goes_the_weasel",
+        "killer:barbecue-chilli",
+        "K33P02",
+        "Sloppy_Butcher"
+      ]
     },
     {
       "id": "hens_nightmare_101",
       "name": "Best Beginner Nightmare",
       "killerIds": [
         "nightmare"
-      ],
-      "perks": [
-        "Pop Goes the Weasel",
-        "Tinkerer",
-        "Brutal Strength",
-        "Scourge Hook: Gift of Pain"
       ],
       "tags": [
         "Hens",
@@ -4417,19 +9074,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "pop_goes_the_weasel",
+        "Tinkerer",
+        "Brutal_Strength",
+        "K25P03"
+      ]
     },
     {
       "id": "hens_nightmare_102",
-      "name": "Unique Nightmare — Skillcheck Freddy",
+      "name": "Unique Nightmare - Skillcheck Freddy",
       "killerIds": [
         "nightmare"
-      ],
-      "perks": [
-        "Merciless Storm",
-        "Overcharge",
-        "Hex: Huntress Lullaby",
-        "Oppression"
       ],
       "tags": [
         "Hens",
@@ -4447,19 +9104,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "K27P03",
+        "GeneratorOvercharge",
+        "Hex_HuntressLullaby",
+        "K22P02"
+      ]
     },
     {
       "id": "hens_nurse_103",
       "name": "Best Nurse Without Limitations",
       "killerIds": [
         "nurse"
-      ],
-      "perks": [
-        "Scourge Hook: Pain Resonance",
-        "Eruption",
-        "Lethal Pursuer",
-        "Nowhere to Hide"
       ],
       "tags": [
         "Hens",
@@ -4477,19 +9134,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "K26P02",
+        "K24P03",
+        "K24P01",
+        "K30P01"
+      ]
     },
     {
       "id": "hens_nurse_104",
       "name": "Funny Nurse",
       "killerIds": [
         "nurse"
-      ],
-      "perks": [
-        "Barbecue & Chilli",
-        "Lethal Pursuer",
-        "Scourge Hook: Floods of Rage",
-        "Agitation"
       ],
       "tags": [
         "Hens",
@@ -4507,19 +9164,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": true,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "killer:barbecue-chilli",
+        "K24P01",
+        "K27P01",
+        "Agitation"
+      ]
     },
     {
       "id": "hens_nurse_105",
       "name": "Best Beginner Nurse",
       "killerIds": [
         "nurse"
-      ],
-      "perks": [
-        "Spies from the Shadows",
-        "Thanatophobia",
-        "Predator",
-        "Scourge Hook: Gift of Pain"
       ],
       "tags": [
         "Hens",
@@ -4537,19 +9194,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "Spies_From_The_Shadows",
+        "Thanatophobia",
+        "Predator",
+        "K25P03"
+      ]
     },
     {
       "id": "hens_nurse_106",
-      "name": "Unique Nurse — 5 Blink Nurse",
+      "name": "Unique Nurse - 5 Blink Nurse",
       "killerIds": [
         "nurse"
-      ],
-      "perks": [
-        "Barbecue & Chilli",
-        "Discordance",
-        "Lethal Pursuer",
-        "Hex: Plaything"
       ],
       "tags": [
         "Hens",
@@ -4568,19 +9225,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "killer:barbecue-chilli",
+        "Discordance",
+        "K24P01",
+        "K25P02"
+      ]
     },
     {
       "id": "hens_oni_107",
       "name": "Best Oni Without Limitations",
       "killerIds": [
         "oni"
-      ],
-      "perks": [
-        "Corrupt Intervention",
-        "Eruption",
-        "Scourge Hook: Pain Resonance",
-        "Dead Man's Switch"
       ],
       "tags": [
         "Hens",
@@ -4597,19 +9254,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "CorruptIntervention",
+        "K24P03",
+        "K26P02",
+        "killer:dead-man-s-switch"
+      ]
     },
     {
       "id": "hens_oni_108",
       "name": "Funny Oni",
       "killerIds": [
         "oni"
-      ],
-      "perks": [
-        "Barbecue & Chilli",
-        "Corrupt Intervention",
-        "Scourge Hook: Pain Resonance",
-        "Brutal Strength"
       ],
       "tags": [
         "Hens",
@@ -4630,19 +9287,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": true,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "killer:barbecue-chilli",
+        "CorruptIntervention",
+        "K26P02",
+        "Brutal_Strength"
+      ]
     },
     {
       "id": "hens_oni_109",
       "name": "Best Beginner Oni",
       "killerIds": [
         "oni"
-      ],
-      "perks": [
-        "Pop Goes the Weasel",
-        "Brutal Strength",
-        "Bamboozle",
-        "Scourge Hook: Gift of Pain"
       ],
       "tags": [
         "Hens",
@@ -4661,19 +9318,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "pop_goes_the_weasel",
+        "Brutal_Strength",
+        "Bamboozle",
+        "K25P03"
+      ]
     },
     {
       "id": "hens_oni_110",
-      "name": "Unique Oni — All Seeing Oni",
+      "name": "Unique Oni - All Seeing Oni",
       "killerIds": [
         "oni"
-      ],
-      "perks": [
-        "Machine Learning",
-        "Tinkerer",
-        "Mindbreaker",
-        "Trail of Torment"
       ],
       "tags": [
         "Hens",
@@ -4692,19 +9349,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "K32P03",
+        "Tinkerer",
+        "Mindbreaker",
+        "TrailofTorment"
+      ]
     },
     {
       "id": "hens_onryo_111",
       "name": "Best Onryo Without Limitations",
       "killerIds": [
         "onryo"
-      ],
-      "perks": [
-        "Corrupt Intervention",
-        "Sloppy Butcher",
-        "Hex: Ruin",
-        "Hex: Face the Darkness"
       ],
       "tags": [
         "Hens",
@@ -4724,19 +9381,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "CorruptIntervention",
+        "Sloppy_Butcher",
+        "Hex_Ruin",
+        "K30P02"
+      ]
     },
     {
       "id": "hens_onryo_112",
       "name": "Funny Onryo",
       "killerIds": [
         "onryo"
-      ],
-      "perks": [
-        "Hex: Face the Darkness",
-        "Sloppy Butcher",
-        "Discordance",
-        "Spies from the Shadows"
       ],
       "tags": [
         "Hens",
@@ -4755,19 +9412,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": true,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "K30P02",
+        "Sloppy_Butcher",
+        "Discordance",
+        "Spies_From_The_Shadows"
+      ]
     },
     {
       "id": "hens_onryo_113",
       "name": "Best Beginner Onryo",
       "killerIds": [
         "onryo"
-      ],
-      "perks": [
-        "Spies from the Shadows",
-        "Sloppy Butcher",
-        "A Nurse's Calling",
-        "Hex: Ruin"
       ],
       "tags": [
         "Hens",
@@ -4788,19 +9445,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "Spies_From_The_Shadows",
+        "Sloppy_Butcher",
+        "NurseCalling",
+        "Hex_Ruin"
+      ]
     },
     {
       "id": "hens_onryo_114",
-      "name": "Unique Onryo — Infinite Teleport Onryo",
+      "name": "Unique Onryo - Infinite Teleport Onryo",
       "killerIds": [
         "onryo"
-      ],
-      "perks": [
-        "Surveillance",
-        "Oppression",
-        "Sloppy Butcher",
-        "Hex: Face the Darkness"
       ],
       "tags": [
         "Hens",
@@ -4819,19 +9476,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "Surveillance",
+        "K22P02",
+        "Sloppy_Butcher",
+        "K30P02"
+      ]
     },
     {
       "id": "hens_pig_115",
       "name": "Best Pig Without Limitations",
       "killerIds": [
         "pig"
-      ],
-      "perks": [
-        "Scourge Hook: Pain Resonance",
-        "Pop Goes the Weasel",
-        "Eruption",
-        "Brutal Strength"
       ],
       "tags": [
         "Hens",
@@ -4848,19 +9505,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "K26P02",
+        "pop_goes_the_weasel",
+        "K24P03",
+        "Brutal_Strength"
+      ]
     },
     {
       "id": "hens_pig_116",
       "name": "Funny Pig",
       "killerIds": [
         "pig"
-      ],
-      "perks": [
-        "Sloppy Butcher",
-        "Scourge Hook: Pain Resonance",
-        "Monitor & Abuse",
-        "Whispers"
       ],
       "tags": [
         "Hens",
@@ -4880,19 +9537,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": true,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "Sloppy_Butcher",
+        "K26P02",
+        "MonitorAndAbuse",
+        "Whispers"
+      ]
     },
     {
       "id": "hens_pig_117",
       "name": "Best Beginner Pig",
       "killerIds": [
         "pig"
-      ],
-      "perks": [
-        "Whispers",
-        "Brutal Strength",
-        "Scourge Hook: Gift of Pain",
-        "Hex: Plaything"
       ],
       "tags": [
         "Hens",
@@ -4913,19 +9570,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "Whispers",
+        "Brutal_Strength",
+        "K25P03",
+        "K25P02"
+      ]
     },
     {
       "id": "hens_pig_118",
-      "name": "Unique Pig — Scream Pig",
+      "name": "Unique Pig - Scream Pig",
       "killerIds": [
         "pig"
-      ],
-      "perks": [
-        "Hex: Face the Darkness",
-        "Ultimate Weapon",
-        "Infectious Fright",
-        "THWACK!"
       ],
       "tags": [
         "Hens",
@@ -4943,19 +9600,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "K30P02",
+        "K33P01",
+        "InfectiousFright",
+        "K31P02"
+      ]
     },
     {
       "id": "hens_plague_119",
       "name": "Best Plague Without Limitations",
       "killerIds": [
         "plague"
-      ],
-      "perks": [
-        "Hex: Ruin",
-        "Hex: Thrill of the Hunt",
-        "Hex: Blood Favour",
-        "Hex: Pentimento"
       ],
       "tags": [
         "Hens",
@@ -4973,19 +9630,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "Hex_Ruin",
+        "Hex_Thrill_Of_The_Hunt",
+        "killer:hex-blood-favour",
+        "K26P03"
+      ]
     },
     {
       "id": "hens_plague_120",
       "name": "Funny Plague",
       "killerIds": [
         "plague"
-      ],
-      "perks": [
-        "Corrupt Intervention",
-        "Scourge Hook: Pain Resonance",
-        "Eruption",
-        "Trail of Torment"
       ],
       "tags": [
         "Hens",
@@ -5004,19 +9661,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": true,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "CorruptIntervention",
+        "K26P02",
+        "K24P03",
+        "TrailofTorment"
+      ]
     },
     {
       "id": "hens_plague_121",
       "name": "Best Beginner Plague",
       "killerIds": [
         "plague"
-      ],
-      "perks": [
-        "Corrupt Intervention",
-        "Thanatophobia",
-        "Hex: Plaything",
-        "Deadlock"
       ],
       "tags": [
         "Hens",
@@ -5036,19 +9693,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "CorruptIntervention",
+        "Thanatophobia",
+        "K25P02",
+        "K25P01"
+      ]
     },
     {
       "id": "hens_plague_122",
-      "name": "Unique Plague — Speed Plague",
+      "name": "Unique Plague - Speed Plague",
       "killerIds": [
         "plague"
-      ],
-      "perks": [
-        "Play with Your Food",
-        "Batteries Included",
-        "Furtive Chase",
-        "Machine Learning"
       ],
       "tags": [
         "Hens",
@@ -5069,19 +9726,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "Play_With_Your_Food",
+        "K34P03",
+        "FurtiveChase",
+        "K32P03"
+      ]
     },
     {
       "id": "hens_shape_123",
       "name": "Best Shape Without Limitations",
       "killerIds": [
         "shape"
-      ],
-      "perks": [
-        "Corrupt Intervention",
-        "Scourge Hook: Pain Resonance",
-        "Turn Back the Clock",
-        "Bamboozle"
       ],
       "tags": [
         "Hens",
@@ -5099,19 +9756,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "CorruptIntervention",
+        "K26P02",
+        "K42P01",
+        "Bamboozle"
+      ]
     },
     {
       "id": "hens_shape_124",
       "name": "Funny Shape",
       "killerIds": [
         "shape"
-      ],
-      "perks": [
-        "Bamboozle",
-        "Fire Up",
-        "Superior Anatomy",
-        "Dark Arrogance"
       ],
       "tags": [
         "Hens",
@@ -5128,19 +9785,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": true,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "Bamboozle",
+        "FireUp",
+        "K29P01",
+        "K36P03"
+      ]
     },
     {
       "id": "hens_shape_125",
       "name": "Best Beginner Shape",
       "killerIds": [
         "shape"
-      ],
-      "perks": [
-        "Bamboozle",
-        "Pop Goes the Weasel",
-        "Play with Your Food",
-        "Tinkerer"
       ],
       "tags": [
         "Hens",
@@ -5161,19 +9818,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "Bamboozle",
+        "pop_goes_the_weasel",
+        "Play_With_Your_Food",
+        "Tinkerer"
+      ]
     },
     {
       "id": "hens_shape_126",
-      "name": "Unique Shape — Speed Vault Wallhack Myers",
+      "name": "Unique Shape - Speed Vault Wallhack Myers",
       "killerIds": [
         "shape"
-      ],
-      "perks": [
-        "Bamboozle",
-        "Superior Anatomy",
-        "Monitor & Abuse",
-        "Hex: Face the Darkness"
       ],
       "tags": [
         "Hens",
@@ -5192,19 +9849,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "Bamboozle",
+        "K29P01",
+        "MonitorAndAbuse",
+        "K30P02"
+      ]
     },
     {
       "id": "hens_singularity_127",
       "name": "Best Singularity Without Limitations",
       "killerIds": [
         "singularity"
-      ],
-      "perks": [
-        "Rapid Brutality",
-        "Scourge Hook: Pain Resonance",
-        "Eruption",
-        "Pop Goes the Weasel"
       ],
       "tags": [
         "Hens",
@@ -5222,19 +9879,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "K33P02",
+        "K26P02",
+        "K24P03",
+        "pop_goes_the_weasel"
+      ]
     },
     {
       "id": "hens_singularity_128",
       "name": "Funny Singularity",
       "killerIds": [
         "singularity"
-      ],
-      "perks": [
-        "Corrupt Intervention",
-        "Rapid Brutality",
-        "Sloppy Butcher",
-        "Scourge Hook: Pain Resonance"
       ],
       "tags": [
         "Hens",
@@ -5255,19 +9912,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": true,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "CorruptIntervention",
+        "K33P02",
+        "Sloppy_Butcher",
+        "K26P02"
+      ]
     },
     {
       "id": "hens_singularity_129",
       "name": "Best Beginner Singularity",
       "killerIds": [
         "singularity"
-      ],
-      "perks": [
-        "Machine Learning",
-        "Genetic Limits",
-        "A Nurse's Calling",
-        "Scourge Hook: Gift of Pain"
       ],
       "tags": [
         "Hens",
@@ -5288,19 +9945,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "K32P03",
+        "K32P01",
+        "NurseCalling",
+        "K25P03"
+      ]
     },
     {
       "id": "hens_singularity_130",
-      "name": "Unique Singularity — Speed Singularity",
+      "name": "Unique Singularity - Speed Singularity",
       "killerIds": [
         "singularity"
-      ],
-      "perks": [
-        "Enduring",
-        "Hubris",
-        "Coup de Grâce",
-        "Batteries Included"
       ],
       "tags": [
         "Hens",
@@ -5317,19 +9974,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "Enduring",
+        "K30P03",
+        "K22P03",
+        "K34P03"
+      ]
     },
     {
       "id": "hens_skullmerchant_131",
       "name": "Best Skull Merchant Without Limitations",
       "killerIds": [
         "skullmerchant"
-      ],
-      "perks": [
-        "Corrupt Intervention",
-        "Scourge Hook: Pain Resonance",
-        "Turn Back the Clock",
-        "Dead Man's Switch"
       ],
       "tags": [
         "Hens",
@@ -5346,19 +10003,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "CorruptIntervention",
+        "K26P02",
+        "K42P01",
+        "killer:dead-man-s-switch"
+      ]
     },
     {
       "id": "hens_skullmerchant_132",
       "name": "Funny Skull Merchant",
       "killerIds": [
         "skullmerchant"
-      ],
-      "perks": [
-        "Dissolution",
-        "Hex: Ruin",
-        "Hex: Undying",
-        "Barbecue & Chilli"
       ],
       "tags": [
         "Hens",
@@ -5379,19 +10036,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": true,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "K28P01",
+        "Hex_Ruin",
+        "HexUndying",
+        "killer:barbecue-chilli"
+      ]
     },
     {
       "id": "hens_skullmerchant_133",
       "name": "Best Beginner Skull Merchant",
       "killerIds": [
         "skullmerchant"
-      ],
-      "perks": [
-        "Leverage",
-        "A Nurse's Calling",
-        "Brutal Strength",
-        "Scourge Hook: Gift of Pain"
       ],
       "tags": [
         "Hens",
@@ -5411,19 +10068,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "K31P03",
+        "NurseCalling",
+        "Brutal_Strength",
+        "K25P03"
+      ]
     },
     {
       "id": "hens_skullmerchant_134",
-      "name": "Unique Skull Merchant — Wall Beam Skull Merchant",
+      "name": "Unique Skull Merchant - Wall Beam Skull Merchant",
       "killerIds": [
         "skullmerchant"
-      ],
-      "perks": [
-        "Dissolution",
-        "Rapid Brutality",
-        "Dark Devotion",
-        "Infectious Fright"
       ],
       "tags": [
         "Hens",
@@ -5444,19 +10101,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "K28P01",
+        "K33P02",
+        "DarkDevotion",
+        "InfectiousFright"
+      ]
     },
     {
       "id": "hens_spirit_135",
       "name": "Best Spirit Without Limitations",
       "killerIds": [
         "spirit"
-      ],
-      "perks": [
-        "Scourge Hook: Pain Resonance",
-        "Corrupt Intervention",
-        "Turn Back the Clock",
-        "Genetic Limits"
       ],
       "tags": [
         "Hens",
@@ -5473,19 +10130,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "K26P02",
+        "CorruptIntervention",
+        "K42P01",
+        "K32P01"
+      ]
     },
     {
       "id": "hens_spirit_136",
       "name": "Funny Spirit",
       "killerIds": [
         "spirit"
-      ],
-      "perks": [
-        "Barbecue & Chilli",
-        "Scourge Hook: Jagged Compass",
-        "Scourge Hook: Pain Resonance",
-        "Scourge Hook: Gift of Pain"
       ],
       "tags": [
         "Hens",
@@ -5505,19 +10162,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "killer:barbecue-chilli",
+        "K38P02",
+        "K26P02",
+        "K25P03"
+      ]
     },
     {
       "id": "hens_spirit_137",
       "name": "Best Beginner Spirit",
       "killerIds": [
         "spirit"
-      ],
-      "perks": [
-        "Hex: Ruin",
-        "Hex: Haunted Ground",
-        "Hex: Devour Hope",
-        "Hex: Thrill of the Hunt"
       ],
       "tags": [
         "Hens",
@@ -5537,19 +10194,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "Hex_Ruin",
+        "Hex_HauntedGround",
+        "Hex_Devour_Hope",
+        "Hex_Thrill_Of_The_Hunt"
+      ]
     },
     {
       "id": "hens_spirit_138",
-      "name": "Unique Spirit — One Shot Spirit",
+      "name": "Unique Spirit - One Shot Spirit",
       "killerIds": [
         "spirit"
-      ],
-      "perks": [
-        "Hubris",
-        "Fire Up",
-        "Brutal Strength",
-        "Enduring"
       ],
       "tags": [
         "Hens",
@@ -5565,48 +10222,20 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "K30P03",
+        "FireUp",
+        "Brutal_Strength",
+        "Enduring"
+      ]
     },
-    {
-      "id": "hens_trapper_139",
-      "name": "Best Trapper Without Limitations",
-      "killerIds": [
-        "trapper"
-      ],
-      "perks": [
-        "Corrupt Intervention",
-        "Agitation",
-        "Scourge Hook: Pain Resonance",
-        "Turn Back the Clock"
-      ],
-      "tags": [
-        "Hens",
-        "GenRegression",
-        "GenBlocking"
-      ],
-      "addons": [
-        "Bloody Coil",
-        "Iridescent Stone"
-      ],
-      "addonImages": [],
-      "description": "",
-      "patch": "10.1.2",
-      "version": "",
-      "favorite": false,
-      "currentlyUsing": false,
-      "changes": ""
-    },
+
     {
       "id": "hens_trapper_140",
       "name": "Funny Trapper",
       "killerIds": [
         "trapper"
-      ],
-      "perks": [
-        "Save the Best for Last",
-        "Agitation",
-        "Fire Up",
-        "Mad Grit"
       ],
       "tags": [
         "Hens",
@@ -5624,19 +10253,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": true,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "Save_The_Best_For_Last",
+        "Agitation",
+        "FireUp",
+        "MadGrit"
+      ]
     },
     {
       "id": "hens_trapper_141",
       "name": "Best Beginner Trapper",
       "killerIds": [
         "trapper"
-      ],
-      "perks": [
-        "Agitation",
-        "Brutal Strength",
-        "Bamboozle",
-        "Pop Goes the Weasel"
       ],
       "tags": [
         "Hens",
@@ -5654,19 +10283,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "Agitation",
+        "Brutal_Strength",
+        "Bamboozle",
+        "pop_goes_the_weasel"
+      ]
     },
     {
       "id": "hens_trapper_142",
-      "name": "Unique Trapper — Small Room Trapper",
+      "name": "Unique Trapper - Small Room Trapper",
       "killerIds": [
         "trapper"
-      ],
-      "perks": [
-        "Insidious",
-        "Dragon's Grip",
-        "Agitation",
-        "Mad Grit"
       ],
       "tags": [
         "Hens",
@@ -5683,19 +10312,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "Insidious",
+        "killer:dragon-s-grip",
+        "Agitation",
+        "MadGrit"
+      ]
     },
     {
       "id": "hens_trickster_143",
       "name": "Best Trickster Without Limitations",
       "killerIds": [
         "trickster"
-      ],
-      "perks": [
-        "Hex: Pentimento",
-        "Hex: Ruin",
-        "Hex: Thrill of the Hunt",
-        "Hex: Crowd Control"
       ],
       "tags": [
         "Hens",
@@ -5713,19 +10342,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "K26P03",
+        "Hex_Ruin",
+        "Hex_Thrill_Of_The_Hunt",
+        "K23P02"
+      ]
     },
     {
       "id": "hens_trickster_144",
       "name": "Funny Trickster",
       "killerIds": [
         "trickster"
-      ],
-      "perks": [
-        "Barbecue & Chilli",
-        "Hex: Blood Favour",
-        "Corrupt Intervention",
-        "Scourge Hook: Pain Resonance"
       ],
       "tags": [
         "Hens",
@@ -5747,19 +10376,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": true,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "killer:barbecue-chilli",
+        "killer:hex-blood-favour",
+        "CorruptIntervention",
+        "K26P02"
+      ]
     },
     {
       "id": "hens_trickster_145",
       "name": "Best Beginner Trickster",
       "killerIds": [
         "trickster"
-      ],
-      "perks": [
-        "Hex: Crowd Control",
-        "Deadlock",
-        "Scourge Hook: Gift of Pain",
-        "Hex: Plaything"
       ],
       "tags": [
         "Hens",
@@ -5780,19 +10409,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "K23P02",
+        "K25P01",
+        "K25P03",
+        "K25P02"
+      ]
     },
     {
       "id": "hens_trickster_146",
-      "name": "Unique Trickster — Main Event Trickster",
+      "name": "Unique Trickster - Main Event Trickster",
       "killerIds": [
         "trickster"
-      ],
-      "perks": [
-        "Forced Hesitation",
-        "Batteries Included",
-        "Discordance",
-        "Machine Learning"
       ],
       "tags": [
         "Hens",
@@ -5812,19 +10441,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "K32P02",
+        "K34P03",
+        "Discordance",
+        "K32P03"
+      ]
     },
     {
       "id": "hens_twins_147",
       "name": "Best Twins Without Limitations",
       "killerIds": [
         "twins"
-      ],
-      "perks": [
-        "Hex: Pentimento",
-        "Hex: Ruin",
-        "Hex: Hive Mind",
-        "Hex: Thrill of the Hunt"
       ],
       "tags": [
         "Hens",
@@ -5841,19 +10470,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "K26P03",
+        "Hex_Ruin",
+        "K42P03",
+        "Hex_Thrill_Of_The_Hunt"
+      ]
     },
     {
       "id": "hens_twins_148",
       "name": "Funny Twins",
       "killerIds": [
         "twins"
-      ],
-      "perks": [
-        "Deerstalker",
-        "Scourge Hook: Pain Resonance",
-        "Corrupt Intervention",
-        "Forced Hesitation"
       ],
       "tags": [
         "Hens",
@@ -5874,19 +10503,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": true,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "Deerstalker",
+        "K26P02",
+        "CorruptIntervention",
+        "K32P02"
+      ]
     },
     {
       "id": "hens_twins_149",
       "name": "Best Beginner Twins",
       "killerIds": [
         "twins"
-      ],
-      "perks": [
-        "Hex: Thrill of the Hunt",
-        "Hex: Ruin",
-        "Coup de Grâce",
-        "Scourge Hook: Gift of Pain"
       ],
       "tags": [
         "Hens",
@@ -5906,19 +10535,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "Hex_Thrill_Of_The_Hunt",
+        "Hex_Ruin",
+        "K22P03",
+        "K25P03"
+      ]
     },
     {
       "id": "hens_twins_150",
-      "name": "Unique Twins — Insidious Twins",
+      "name": "Unique Twins - Insidious Twins",
       "killerIds": [
         "twins"
-      ],
-      "perks": [
-        "Deerstalker",
-        "Insidious",
-        "Forced Hesitation",
-        "Dragon's Grip"
       ],
       "tags": [
         "Hens",
@@ -5938,19 +10567,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "Deerstalker",
+        "Insidious",
+        "K32P02",
+        "killer:dragon-s-grip"
+      ]
     },
     {
       "id": "hens_unknown_151",
       "name": "Best Unknown Without Limitations",
       "killerIds": [
         "unknown"
-      ],
-      "perks": [
-        "Corrupt Intervention",
-        "Scourge Hook: Pain Resonance",
-        "Dead Man's Switch",
-        "Eruption"
       ],
       "tags": [
         "Hens",
@@ -5967,19 +10596,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "CorruptIntervention",
+        "K26P02",
+        "killer:dead-man-s-switch",
+        "K24P03"
+      ]
     },
     {
       "id": "hens_unknown_152",
       "name": "Funny Unknown",
       "killerIds": [
         "unknown"
-      ],
-      "perks": [
-        "Scourge Hook: Pain Resonance",
-        "Barbecue & Chilli",
-        "Eruption",
-        "Nowhere to Hide"
       ],
       "tags": [
         "Hens",
@@ -5998,19 +10627,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": true,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "K26P02",
+        "killer:barbecue-chilli",
+        "K24P03",
+        "K30P01"
+      ]
     },
     {
       "id": "hens_unknown_153",
       "name": "Best Beginner Unknown",
       "killerIds": [
         "unknown"
-      ],
-      "perks": [
-        "Unforeseen",
-        "Brutal Strength",
-        "A Nurse's Calling",
-        "Scourge Hook: Gift of Pain"
       ],
       "tags": [
         "Hens",
@@ -6031,19 +10660,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "K35P02",
+        "Brutal_Strength",
+        "NurseCalling",
+        "K25P03"
+      ]
     },
     {
       "id": "hens_unknown_154",
-      "name": "Unique Unknown — Fake Illusion Unknown",
+      "name": "Unique Unknown - Fake Illusion Unknown",
       "killerIds": [
         "unknown"
-      ],
-      "perks": [
-        "Dragon's Grip",
-        "Insidious",
-        "Discordance",
-        "Scourge Hook: Floods of Rage"
       ],
       "tags": [
         "Hens",
@@ -6062,7 +10691,13 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "killer:dragon-s-grip",
+        "Insidious",
+        "Discordance",
+        "K27P01"
+      ]
     },
     {
       "id": "hens_wraith_155",
@@ -6070,17 +10705,12 @@ const INITIAL_DATA = {
       "killerIds": [
         "wraith"
       ],
-      "perks": [
-        "Sloppy Butcher",
-        "Scourge Hook: Pain Resonance",
-        "Eruption",
-        "Bamboozle"
-      ],
       "tags": [
         "Hens",
         "AntiHeal",
         "Chase",
-        "GenRegression"
+        "GenRegression",
+        "Fun"
       ],
       "addons": [
         "\"Shadow Dance\" - Blood",
@@ -6090,58 +10720,25 @@ const INITIAL_DATA = {
         "https://otz-addon-tierlist.pages.dev/public/addons/wraith/shadowdanceblood.png",
         "https://otz-addon-tierlist.pages.dev/public/addons/wraith/swifthuntblood.png"
       ],
-      "description": "",
+      "description": "Also listed as: Funny Wraith.",
       "patch": "10.1.2",
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "Sloppy_Butcher",
+        "K26P02",
+        "K24P03",
+        "Bamboozle"
+      ]
     },
-    {
-      "id": "hens_wraith_156",
-      "name": "Funny Wraith",
-      "killerIds": [
-        "wraith"
-      ],
-      "perks": [
-        "Bamboozle",
-        "Sloppy Butcher",
-        "Eruption",
-        "Scourge Hook: Pain Resonance"
-      ],
-      "tags": [
-        "Hens",
-        "Fun",
-        "AntiHeal",
-        "Chase",
-        "GenRegression"
-      ],
-      "addons": [
-        "\"Swift Hunt\" - Blood",
-        "\"Shadow Dance\" - Blood"
-      ],
-      "addonImages": [
-        "https://otz-addon-tierlist.pages.dev/public/addons/wraith/swifthuntblood.png",
-        "https://otz-addon-tierlist.pages.dev/public/addons/wraith/shadowdanceblood.png"
-      ],
-      "description": "",
-      "patch": "10.1.2",
-      "version": "",
-      "favorite": false,
-      "currentlyUsing": false,
-      "changes": ""
-    },
+
     {
       "id": "hens_wraith_157",
       "name": "Best Beginner Wraith",
       "killerIds": [
         "wraith"
-      ],
-      "perks": [
-        "Pop Goes the Weasel",
-        "Bamboozle",
-        "A Nurse's Calling",
-        "Scourge Hook: Gift of Pain"
       ],
       "tags": [
         "Hens",
@@ -6164,19 +10761,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "pop_goes_the_weasel",
+        "Bamboozle",
+        "NurseCalling",
+        "K25P03"
+      ]
     },
     {
       "id": "hens_wraith_158",
-      "name": "Unique Wraith — Dissolution Wraith",
+      "name": "Unique Wraith - Dissolution Wraith",
       "killerIds": [
         "wraith"
-      ],
-      "perks": [
-        "Dissolution",
-        "Rapid Brutality",
-        "Hex: Crowd Control",
-        "Coup de Grâce"
       ],
       "tags": [
         "Hens",
@@ -6197,19 +10794,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "K28P01",
+        "K33P02",
+        "K23P02",
+        "K22P03"
+      ]
     },
     {
       "id": "hens_xenomorph_159",
       "name": "Best Xenomorph Without Limitations",
       "killerIds": [
         "xenomorph"
-      ],
-      "perks": [
-        "Hex: Pentimento",
-        "Hex: Ruin",
-        "Hex: Thrill of the Hunt",
-        "Hex: Blood Favour"
       ],
       "tags": [
         "Hens",
@@ -6227,19 +10824,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "K26P03",
+        "Hex_Ruin",
+        "Hex_Thrill_Of_The_Hunt",
+        "killer:hex-blood-favour"
+      ]
     },
     {
       "id": "hens_xenomorph_160",
       "name": "Funny Xenomorph",
       "killerIds": [
         "xenomorph"
-      ],
-      "perks": [
-        "Barbecue & Chilli",
-        "Scourge Hook: Pain Resonance",
-        "Eruption",
-        "Bamboozle"
       ],
       "tags": [
         "Hens",
@@ -6259,19 +10856,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": true,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "killer:barbecue-chilli",
+        "K26P02",
+        "K24P03",
+        "Bamboozle"
+      ]
     },
     {
       "id": "hens_xenomorph_161",
       "name": "Best Beginner Xenomorph",
       "killerIds": [
         "xenomorph"
-      ],
-      "perks": [
-        "Bamboozle",
-        "Spies from the Shadows",
-        "Pop Goes the Weasel",
-        "Scourge Hook: Gift of Pain"
       ],
       "tags": [
         "Hens",
@@ -6291,19 +10888,19 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "Bamboozle",
+        "Spies_From_The_Shadows",
+        "pop_goes_the_weasel",
+        "K25P03"
+      ]
     },
     {
       "id": "hens_xenomorph_162",
-      "name": "Unique Xenomorph — One Shot Xenomorph",
+      "name": "Unique Xenomorph - One Shot Xenomorph",
       "killerIds": [
         "xenomorph"
-      ],
-      "perks": [
-        "Bamboozle",
-        "Enduring",
-        "Superior Anatomy",
-        "Spirit Fury"
       ],
       "tags": [
         "Hens",
@@ -6319,7 +10916,13 @@ const INITIAL_DATA = {
       "version": "",
       "favorite": false,
       "currentlyUsing": false,
-      "changes": ""
+      "changes": "",
+      "perkIds": [
+        "Bamboozle",
+        "Enduring",
+        "K29P01",
+        "SpiritFury"
+      ]
     }
   ],
   "survivorBuilds": [],
@@ -6331,3 +10934,4 @@ const INITIAL_DATA = {
     "patch": ""
   }
 };
+if(typeof window!=="undefined")window.INITIAL_DATA=INITIAL_DATA;

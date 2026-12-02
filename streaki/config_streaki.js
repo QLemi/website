@@ -1,6 +1,19 @@
 const STREAKS_PUBLIC_URL = 'https://qlemi.github.io/website/streaki/';
 
 const STREAK_WINCON_RULES = {
+  "Group Copycat": {
+    "description": [
+    "Each match uses an opponent’s loadout from the previous match.",
+    "After each survivor match, one player from the survivor group plays the next match as killer.",
+    "No player takes another killer turn until everyone has had one.",
+    "A survivor win requires at least 3 survivors to escape.",
+    "Two or more deaths end the streak.",
+    "A killer win requires at least 3 kills.",
+    "A hatch escape is allowed regardless of how many generators were completed.",
+    "An exit-gate escape is allowed if the hatch was closed or all generators were completed.",
+    "Bleed-outs count as kills."
+  ]
+  },
   "3k+": {
     "description": [
       "Get at least three kills. Both 3K and 4K count as wins.",

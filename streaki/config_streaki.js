@@ -1,7 +1,7 @@
 const STREAKS_PUBLIC_URL = 'https://qlemi.github.io/website/streaki/';
 
 const STREAK_WINCON_RULES = {
-  "Group Copycat": {
+  "Team Virtus": {
     "description": [
     "Each match uses an opponent’s loadout from the previous match.",
     "After each survivor match, one player from the survivor group plays the next match as killer.",

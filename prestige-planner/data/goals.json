@@ -1,0 +1,706 @@
+{
+  "app": "dbd-prestige-goals",
+  "version": 2,
+  "goals": [
+    {
+      "id": "bab9a820-d43a-45a1-ae19-939b32b15dce",
+      "character": "gabriel-soma",
+      "category": "temporary",
+      "start": 20,
+      "target": 26,
+      "priority": 5,
+      "expires": "2026-11-03T15:00:00.000Z",
+      "note": "Halloween"
+    },
+    {
+      "id": "c5b46925-411d-491f-9d3d-308e9606f002",
+      "character": "kwon-tae-young",
+      "category": "temporary",
+      "start": 21,
+      "target": 26,
+      "priority": 5,
+      "expires": "2026-11-03T15:00:00.000Z",
+      "note": "Halloween"
+    },
+    {
+      "id": "77f9fed7-a2a5-42d2-b03a-e5016d737709",
+      "character": "goodguy",
+      "category": "general",
+      "start": 22,
+      "target": 31,
+      "priority": 6,
+      "expires": null,
+      "note": ""
+    },
+    {
+      "id": "6665b87c-60c4-4845-a9a2-9777e2fa7e67",
+      "character": "nightmare",
+      "category": "general",
+      "start": 22,
+      "target": 26,
+      "priority": 7,
+      "expires": null,
+      "note": ""
+    },
+    {
+      "id": "2af55c27-d92a-44b8-b7f8-42094c322d02",
+      "character": "goodguy",
+      "category": "milestones",
+      "start": 22,
+      "target": 51,
+      "priority": 6,
+      "expires": null,
+      "note": ""
+    },
+    {
+      "id": "51596b03-36dd-4541-97bd-2a26f9253572",
+      "character": "slasher",
+      "category": "milestones",
+      "start": 32,
+      "target": 51,
+      "priority": 4,
+      "expires": null,
+      "note": ""
+    },
+    {
+      "id": "35e9c7fc-5979-4c4d-8c9d-2af2c2de5d25",
+      "character": "nightmare",
+      "category": "milestones",
+      "start": 22,
+      "target": 51,
+      "priority": 7,
+      "expires": null,
+      "note": ""
+    },
+    {
+      "id": "9be02008-b4a3-4803-b47b-603257bea00c",
+      "character": "pig",
+      "category": "milestones",
+      "start": 21,
+      "target": 51,
+      "priority": 5,
+      "expires": null,
+      "note": ""
+    },
+    {
+      "id": "d7f7a13e-c12b-4c76-8d70-99e8a29781ba",
+      "character": "demogorgon",
+      "category": "short-term",
+      "start": 16,
+      "target": 21,
+      "priority": 5,
+      "expires": null,
+      "note": ""
+    },
+    {
+      "id": "e54f0d7b-91c7-410a-8c51-0e3c48e470fa",
+      "character": "legion",
+      "category": "short-term",
+      "start": 23,
+      "target": 26,
+      "priority": 5,
+      "expires": null,
+      "note": ""
+    },
+    {
+      "id": "61e431f3-fcd5-4c0b-b5e4-f736f235c10c",
+      "character": "singularity",
+      "category": "short-term",
+      "start": 14,
+      "target": 16,
+      "priority": 5,
+      "expires": null,
+      "note": ""
+    },
+    {
+      "id": "ebeb524e-f883-4839-b56c-e9ac684f962a",
+      "character": "xenomorph",
+      "category": "short-term",
+      "start": 14,
+      "target": 16,
+      "priority": 5,
+      "expires": null,
+      "note": ""
+    },
+    {
+      "id": "d16f66c8-0b27-4de2-bd54-f6ad37a0d157",
+      "character": "unknown",
+      "category": "general",
+      "start": 26,
+      "target": 31,
+      "priority": 6,
+      "expires": null,
+      "note": ""
+    },
+    {
+      "id": "8e2ea0b1-3bcb-4821-a534-d6a471522e20",
+      "character": "darklord",
+      "category": "short-term",
+      "start": 25,
+      "target": 26,
+      "priority": 5,
+      "expires": null,
+      "note": ""
+    },
+    {
+      "id": "f5634feb-7e07-4962-aa16-568160c75a89",
+      "character": "slasher",
+      "category": "general",
+      "start": 32,
+      "target": 36,
+      "priority": 5,
+      "expires": null,
+      "note": ""
+    },
+    {
+      "id": "94fadc41-c5bc-4c24-9d22-cbb8f7d6758a",
+      "character": "plague",
+      "category": "milestones",
+      "start": 22,
+      "target": 51,
+      "priority": 5,
+      "expires": null,
+      "note": ""
+    },
+    {
+      "id": "4fceb16f-b1ce-4443-95fb-350e8fab00f7",
+      "character": "shape",
+      "category": "general",
+      "start": 21,
+      "target": 26,
+      "priority": 5,
+      "expires": null,
+      "note": ""
+    },
+    {
+      "id": "d1607bc6-1c0b-4cbc-b109-e86bd31b210b",
+      "character": "cannibal",
+      "category": "general",
+      "start": 18,
+      "target": 21,
+      "priority": 4,
+      "expires": null,
+      "note": ""
+    },
+    {
+      "id": "237db398-56c4-48d1-b97a-04c6185fef0a",
+      "character": "demogorgon",
+      "category": "milestones",
+      "start": 16,
+      "target": 51,
+      "priority": 6,
+      "expires": null,
+      "note": ""
+    },
+    {
+      "id": "965059b7-5d90-41ff-a5a1-2d44af493099",
+      "character": "oni",
+      "category": "general",
+      "start": 17,
+      "target": 26,
+      "priority": 4,
+      "expires": null,
+      "note": ""
+    },
+    {
+      "id": "04679c08-5308-45a9-b479-d094dc6d9f57",
+      "character": "shape",
+      "category": "milestones",
+      "start": 21,
+      "target": 51,
+      "priority": 5,
+      "expires": null,
+      "note": ""
+    },
+    {
+      "id": "058f7253-2181-4932-a86a-92a8ead25298",
+      "character": "darklord",
+      "category": "milestones",
+      "start": 25,
+      "target": 51,
+      "priority": 4,
+      "expires": null,
+      "note": ""
+    },
+    {
+      "id": "77d8b050-575d-41ef-83a0-e4ecc8734316",
+      "character": "lich",
+      "category": "general",
+      "start": 14,
+      "target": 16,
+      "priority": 4,
+      "expires": null,
+      "note": ""
+    },
+    {
+      "id": "dbd31daf-9ce2-4894-8ecd-dee94be29620",
+      "character": "krasue",
+      "category": "general",
+      "start": 14,
+      "target": 21,
+      "priority": 4,
+      "expires": null,
+      "note": ""
+    },
+    {
+      "id": "dcb87d2d-96e0-472d-898f-6281e5c8a7ff",
+      "character": "mastermind",
+      "category": "general",
+      "start": 19,
+      "target": 21,
+      "priority": 4,
+      "expires": null,
+      "note": ""
+    },
+    {
+      "id": "b877b0dc-3b93-4660-9f50-e55d5d6fb3c1",
+      "character": "plague",
+      "category": "general",
+      "start": 22,
+      "target": 31,
+      "priority": 5,
+      "expires": null,
+      "note": ""
+    },
+    {
+      "id": "6d45540b-fbe0-4c08-9f8f-395a705ffd76",
+      "character": "wraith",
+      "category": "road-to-p100",
+      "start": 18,
+      "target": 100,
+      "priority": 6,
+      "expires": null,
+      "note": ""
+    },
+    {
+      "id": "572684bb-56f5-42c3-90ba-5bd67712dd0b",
+      "character": "nurse",
+      "category": "road-to-p100",
+      "start": 14,
+      "target": 100,
+      "priority": 3,
+      "expires": null,
+      "note": ""
+    },
+    {
+      "id": "4fe2634b-976d-44e6-ab49-797263839c83",
+      "character": "shape",
+      "category": "road-to-p100",
+      "start": 21,
+      "target": 100,
+      "priority": 6,
+      "expires": null,
+      "note": ""
+    },
+    {
+      "id": "cb7b35d5-7400-4242-830b-8ed8768f4119",
+      "character": "nightmare",
+      "category": "road-to-p100",
+      "start": 22,
+      "target": 100,
+      "priority": 9,
+      "expires": null,
+      "note": ""
+    },
+    {
+      "id": "8b0bde69-110a-46e4-b7c9-788cb1ff8226",
+      "character": "pig",
+      "category": "road-to-p100",
+      "start": 21,
+      "target": 100,
+      "priority": 8,
+      "expires": null,
+      "note": ""
+    },
+    {
+      "id": "99d87763-e4df-4a6e-856d-a4cd29e9a5f4",
+      "character": "clown",
+      "category": "road-to-p100",
+      "start": 17,
+      "target": 100,
+      "priority": 7,
+      "expires": null,
+      "note": ""
+    },
+    {
+      "id": "d8b9339b-8ac2-4adc-9531-90a0838c7055",
+      "character": "spirit",
+      "category": "road-to-p100",
+      "start": 53,
+      "target": 100,
+      "priority": 4,
+      "expires": null,
+      "note": ""
+    },
+    {
+      "id": "d9a0ff94-eaae-4c96-b499-70778c539c8e",
+      "character": "legion",
+      "category": "road-to-p100",
+      "start": 24,
+      "target": 100,
+      "priority": 8,
+      "expires": null,
+      "note": ""
+    },
+    {
+      "id": "6059a3ec-960a-46d2-81d7-5a4c75e684f2",
+      "character": "plague",
+      "category": "road-to-p100",
+      "start": 22,
+      "target": 100,
+      "priority": 6,
+      "expires": null,
+      "note": ""
+    },
+    {
+      "id": "2b2a94ad-3c49-4824-a5a1-d0739cedf253",
+      "character": "demogorgon",
+      "category": "road-to-p100",
+      "start": 18,
+      "target": 100,
+      "priority": 7,
+      "expires": null,
+      "note": ""
+    },
+    {
+      "id": "eeb7d0d2-0333-422e-b915-f2613a04915e",
+      "character": "oni",
+      "category": "road-to-p100",
+      "start": 17,
+      "target": 100,
+      "priority": 4,
+      "expires": null,
+      "note": ""
+    },
+    {
+      "id": "3640a4a0-dd9e-40bc-bfc2-8ab3471a9c05",
+      "character": "goodguy",
+      "category": "road-to-p100",
+      "start": 22,
+      "target": 100,
+      "priority": 7,
+      "expires": null,
+      "note": ""
+    },
+    {
+      "id": "a4d5ba92-b642-4a2c-a752-ab10b86f0401",
+      "character": "darklord",
+      "category": "road-to-p100",
+      "start": 25,
+      "target": 100,
+      "priority": 5,
+      "expires": null,
+      "note": ""
+    },
+    {
+      "id": "babc903f-3218-4ee8-806d-9fc5224ac111",
+      "character": "trapper",
+      "category": "road-to-p100",
+      "start": 14,
+      "target": 100,
+      "priority": 3,
+      "expires": null,
+      "note": ""
+    },
+    {
+      "id": "edf19da1-db63-45fa-93d9-c12057adab6b",
+      "character": "singularity",
+      "category": "road-to-p100",
+      "start": 15,
+      "target": 100,
+      "priority": 5,
+      "expires": null,
+      "note": ""
+    },
+    {
+      "id": "5bc97ee8-d159-4857-a8db-2fd308d7b6a1",
+      "character": "slasher",
+      "category": "road-to-p100",
+      "start": 32,
+      "target": 100,
+      "priority": 6,
+      "expires": null,
+      "note": ""
+    },
+    {
+      "id": "3f21b58d-c744-41f3-923c-d81816d42663",
+      "character": "unknown",
+      "category": "road-to-p100",
+      "start": 26,
+      "target": 100,
+      "priority": 6,
+      "expires": null,
+      "note": ""
+    },
+    {
+      "id": "efe9fa69-86d9-43bf-a345-450bde900cf2",
+      "character": "xenomorph",
+      "category": "road-to-p100",
+      "start": 14,
+      "target": 100,
+      "priority": 4,
+      "expires": null,
+      "note": ""
+    },
+    {
+      "id": "b70af465-86cd-4bb3-8bd4-b636a6bf8eef",
+      "character": "dwight-fairfield",
+      "category": "road-to-p100",
+      "start": 5,
+      "target": 100,
+      "priority": 4,
+      "expires": null,
+      "note": ""
+    },
+    {
+      "id": "8ae3ac7f-d9c9-4ee6-9286-a2056c92636a",
+      "character": "kate-denson",
+      "category": "road-to-p100",
+      "start": 9,
+      "target": 100,
+      "priority": 6,
+      "expires": null,
+      "note": ""
+    },
+    {
+      "id": "04eebb91-4064-4e44-9d0c-a6802dd488c1",
+      "character": "kwon-tae-young",
+      "category": "road-to-p100",
+      "start": 24,
+      "target": 100,
+      "priority": 8,
+      "expires": null,
+      "note": ""
+    },
+    {
+      "id": "f109ef38-7cc5-4603-9d69-673e6bfc8e48",
+      "character": "vee-boonyasak",
+      "category": "road-to-p100",
+      "start": 3,
+      "target": 100,
+      "priority": 7,
+      "expires": null,
+      "note": ""
+    },
+    {
+      "id": "29b6d0aa-68a6-4fbe-aef4-8eacbb5468b6",
+      "character": "taurie-cain",
+      "category": "road-to-p100",
+      "start": 4,
+      "target": 100,
+      "priority": 6,
+      "expires": null,
+      "note": ""
+    },
+    {
+      "id": "fb1134c0-2405-4a43-8e01-95a0ab04b7ea",
+      "character": "gabriel-soma",
+      "category": "road-to-p100",
+      "start": 22,
+      "target": 100,
+      "priority": 7,
+      "expires": null,
+      "note": ""
+    },
+    {
+      "id": "681b91ce-74c9-41f1-b1de-828826137793",
+      "character": "ace-visconti",
+      "category": "road-to-p100",
+      "start": 4,
+      "target": 100,
+      "priority": 6,
+      "expires": null,
+      "note": ""
+    },
+    {
+      "id": "f29b0378-1bdc-474f-a88d-e02a8a197127",
+      "character": "lara-croft",
+      "category": "road-to-p100",
+      "start": 4,
+      "target": 100,
+      "priority": 6,
+      "expires": null,
+      "note": ""
+    },
+    {
+      "id": "7d6855f1-7f38-45fd-9fee-98c79a502224",
+      "character": "thalita-lyra",
+      "category": "road-to-p100",
+      "start": 3,
+      "target": 100,
+      "priority": 4,
+      "expires": null,
+      "note": ""
+    },
+    {
+      "id": "31f3544d-cd20-489c-b2d9-0e68ed59e582",
+      "character": "ada-wong",
+      "category": "road-to-p100",
+      "start": 3,
+      "target": 100,
+      "priority": 4,
+      "expires": null,
+      "note": ""
+    },
+    {
+      "id": "9e177773-db47-472e-be50-1a047fa8bbe8",
+      "character": "jake-park",
+      "category": "road-to-p100",
+      "start": 4,
+      "target": 100,
+      "priority": 3,
+      "expires": null,
+      "note": ""
+    },
+    {
+      "id": "3cd5bfba-e4af-421c-97de-63a66f8f0a96",
+      "character": "claudette-morel",
+      "category": "road-to-p100",
+      "start": 7,
+      "target": 100,
+      "priority": 3,
+      "expires": null,
+      "note": ""
+    },
+    {
+      "id": "65ec28db-e108-47c5-9379-8f0e80941277",
+      "character": "quentin-smith",
+      "category": "road-to-p100",
+      "start": 4,
+      "target": 100,
+      "priority": 2,
+      "expires": null,
+      "note": ""
+    },
+    {
+      "id": "0c15ec64-05c5-4a3d-a984-cfaefd37b467",
+      "character": "adam-francis",
+      "category": "road-to-p100",
+      "start": 4,
+      "target": 100,
+      "priority": 3,
+      "expires": null,
+      "note": ""
+    },
+    {
+      "id": "cc78c7af-f23e-4b35-9a63-0f248bdaf31d",
+      "character": "cheryl-mason",
+      "category": "road-to-p100",
+      "start": 4,
+      "target": 100,
+      "priority": 5,
+      "expires": null,
+      "note": ""
+    },
+    {
+      "id": "283a4c87-f937-49dd-942b-99067e358c5a",
+      "character": "first",
+      "category": "short-term",
+      "start": 14,
+      "target": 16,
+      "priority": 5,
+      "expires": null,
+      "note": ""
+    },
+    {
+      "id": "ea64195f-c300-4e54-bb9a-48150c8ea8c6",
+      "character": "nightmare",
+      "category": "long-term",
+      "start": 22,
+      "target": 31,
+      "priority": 6,
+      "expires": null,
+      "note": ""
+    },
+    {
+      "id": "611d867a-0307-4eec-ba7d-d66487bc7b07",
+      "character": "clown",
+      "category": "long-term",
+      "start": 17,
+      "target": 21,
+      "priority": 5,
+      "expires": null,
+      "note": ""
+    },
+    {
+      "id": "16063c9a-1111-4900-b470-a18f485db25a",
+      "character": "spirit",
+      "category": "long-term",
+      "start": 53,
+      "target": 71,
+      "priority": 5,
+      "expires": null,
+      "note": ""
+    },
+    {
+      "id": "e721a7bd-2162-489b-acb7-f7847d01ab73",
+      "character": "legion",
+      "category": "milestones",
+      "start": 24,
+      "target": 41,
+      "priority": 5,
+      "expires": null,
+      "note": ""
+    },
+    {
+      "id": "c3f717cb-da2a-4ff5-8fde-f5c784612294",
+      "character": "demogorgon",
+      "category": "long-term",
+      "start": 19,
+      "target": 41,
+      "priority": 5,
+      "expires": null,
+      "note": ""
+    },
+    {
+      "id": "7b9373be-9279-4dab-829f-b7af07eb4419",
+      "character": "oni",
+      "category": "long-term",
+      "start": 17,
+      "target": 31,
+      "priority": 5,
+      "expires": null,
+      "note": ""
+    },
+    {
+      "id": "397dd468-3e42-4ce6-a7a4-6d63b1feedfe",
+      "character": "blight",
+      "category": "long-term",
+      "start": 14,
+      "target": 21,
+      "priority": 5,
+      "expires": null,
+      "note": ""
+    },
+    {
+      "id": "7385858d-dd1b-4955-94de-1baeabee0525",
+      "character": "singularity",
+      "category": "general",
+      "start": 15,
+      "target": 21,
+      "priority": 5,
+      "expires": null,
+      "note": ""
+    },
+    {
+      "id": "bbd3120f-f7f6-4faf-9792-81f8579cd309",
+      "character": "xenomorph",
+      "category": "general",
+      "start": 14,
+      "target": 21,
+      "priority": 5,
+      "expires": null,
+      "note": ""
+    },
+    {
+      "id": "a6c9b667-4b4b-45eb-843d-8ae7c50f8026",
+      "character": "first",
+      "category": "general",
+      "start": 14,
+      "target": 21,
+      "priority": 6,
+      "expires": null,
+      "note": ""
+    }
+  ]
+}

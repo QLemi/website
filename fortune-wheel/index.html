@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#080808">
+  <title>DBD Randomizer · Lemi</title><meta name="description" content="Randomize a character or perks and customize your pool.">
+  <link rel="stylesheet" href="style.css?v=page-style-1">
+  <script defer src="../SharedFiles/catalog.js?v=shared-1"></script><script defer src="script.js?v=page-local-1"></script>
+  
+<link rel="stylesheet" href="../SharedFiles/pages/navigation.css?v=dbd-nav-1">
+
+
+
+<link rel="stylesheet" href="wzorzec.css?v=page-style-1"><link rel="stylesheet" href="../SharedFiles/pages/sidebar-groups.css?v=1">
+<script defer src="../SharedFiles/pages/navigation/sidebar-links.js"></script>
+<script defer src="../SharedFiles/pages/navigation/sidebar.js"></script>
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"13025904a55346ff8201f3e4a9a4eb5e"}'></script>
+</head>
+<body class="dbd-layout page-wheel">
+<dialog id="page-readiness" class="page-readiness-dialog" aria-labelledby="page-readiness-title" aria-describedby="page-readiness-message"><h2 id="page-readiness-title">Please note</h2><p id="page-readiness-message">This page may be incomplete or outdated.</p><button type="button">Continue</button></dialog>
+
+
+
+<a class="skip" href="#main">Skip to randomizer</a>
+<div data-site-sidebar data-mobile-max="760"></div>
+
+<header class="wheel-topbar"><span>DBD TOOLS <b>/</b> Randomizer</span></header>
+
+<div class="shell">
+  
+  <main id="main"><div class="intro"><div><h1>DBD Randomizer</h1><p>Choose your pool, then spin.</p></div><span class="badge" id="pool-count">Loading catalog…</span></div>
+    <noscript><p class="notice">Enable JavaScript to use the randomizer.</p></noscript><p class="status" id="status" role="status">Loading the shared catalog…</p>
+    <div class="split"><div class="stack"><section class="panel wheel-panel" aria-label="Randomizer"><details class="sound-menu"><summary>Sound</summary><div class="sound-controls"><label class="sound-mute"><input type="checkbox" id="sound-mute"> Mute</label><label for="sound-volume">Volume <output id="sound-level">65%</output></label><input id="sound-volume" type="range" min="0" max="100" value="65"></div></details><div id="roulette-rows"><div id="roulette-view" class="roulette-view" hidden><div class="roulette-reel"><div class="roulette-marker" aria-hidden="true"></div><div class="roulette-window"><div id="roulette-track" class="roulette-track"></div></div></div></div></div><div class="spin-controls"><button class="primary spin" id="spin" disabled>Spin <span aria-hidden="true">↻</span></button><p class="muted small" id="spin-hint"></p></div><div id="result-overlay" class="result-overlay" hidden><section class="result-modal" role="dialog" aria-modal="true" aria-labelledby="result-heading"><button type="button" id="close-result" class="result-close" aria-label="Close result">×</button><div class="result-body"><div class="result-character"><img id="winner-image" alt=""><h2 id="result-heading"></h2><p id="winner-chapter"></p></div><div id="build" class="result-diamond"></div></div><div id="perk-names" class="result-names"></div><button id="copy-result" class="quiet" type="button">Copy result</button></section></div></section>
+
+    <section class="panel history-panel"><div class="panel-heading"><h2>Recent trials</h2><button class="quiet" id="clear-history">Clear history</button></div><div id="history" class="history"><p class="muted small">Your last 8 spins will appear here.</p></div></section></div>
+    <aside class="stack"><section class="panel rules-panel"><div class="panel-heading"><h2>Draw settings</h2></div><div class="stack"><div class="side-choice" id="side-switch"><span>Character side</span><div class="side-buttons"><button type="button" data-role="killer">Killer</button><button type="button" data-role="survivor">Survivor</button></div></div><p class="settings-intro">What would you like to randomize?</p><div class="draw-choices" role="group" aria-label="Draw type"><button type="button" class="draw-choice" data-draw-choice="character"><strong>Character</strong><small>Choose a killer or survivor</small></button><button type="button" class="draw-choice" data-draw-choice="build"><strong>Character + build</strong><small>One character and four perks</small></button><button type="button" class="draw-choice" data-draw-choice="perk"><strong>Perks only</strong><small>Build a set of 1 to 4 perks</small></button></div><select id="draw-role" hidden><option value="killer">Killer</option><option value="survivor">Survivor</option></select><select id="draw-type" hidden><option value="character">A character</option><option value="perk">Perks only</option></select><label id="draw-count-label" hidden>Number of perks<select id="draw-count"><option>1</option><option>2</option><option>3</option><option>4</option></select></label><label class="check" id="build-option"><input type="checkbox" id="with-build" checked>Roll a four-perk build</label><label class="check" id="no-repeat-option"><input type="checkbox" id="no-repeat">Avoid the previous character</label><label>Animation<select id="duration"><option value="5600">Normal</option><option value="3000">Fast</option></select></label><p class="muted small">Your pool and rules stay in this browser. Reduced motion follows your device settings.</p></div></section>
+    <section class="panel killer-pool-panel" id="character-pool-panel"><details id="character-details"><summary><span id="character-pool-heading">Killer pool</span> <span class="badge" id="selected-count">0 selected</span></summary><div class="fields"><label id="license-label">License<select id="license"><option value="all">All characters</option><option value="original">Original</option><option value="licensed">Licensed</option></select></label><label>Gender<select id="gender-filter"><option value="all">All genders</option><option value="female">Female</option><option value="male">Male</option></select></label><label>Find a character<input id="killer-search" type="search" placeholder="Name or chapter"></label></div><label>Selection<select id="character-selection-filter"><option value="all">All characters</option><option value="selected">Selected only</option><option value="unselected">Not selected</option></select></label><div class="filter-meta"><span id="character-filter-count" aria-live="polite"></span><button type="button" id="character-filter-reset" class="quiet">Reset filters</button></div><div class="row pool-actions"><button id="select-visible" class="quiet">Select shown</button><button id="clear-visible" class="quiet">Clear shown</button></div><div id="killer-pool" class="scroll-list"></div></details></section>
+    <section class="panel perks-panel" id="perks-panel"><details id="perk-details"><summary>Perk pool <span class="badge" id="perk-count">0</span></summary><label class="search">Find a perk<input type="search" id="perk-search" placeholder="Perk name"></label><label>Selection<select id="perk-selection-filter"><option value="all">All perks</option><option value="selected">Selected only</option><option value="unselected">Not selected</option></select></label><div class="filter-meta"><span id="perk-filter-count" aria-live="polite"></span><button type="button" id="perk-filter-reset" class="quiet">Reset filters</button></div><div class="row pool-actions"><button id="perks-select" class="quiet">Select shown</button><button id="perks-clear" class="quiet">Clear shown</button></div><div id="perk-pool" class="scroll-list"></div><p class="muted small">Only checked perks enter the draw.</p></details></section></aside></div>
+  </main><footer class="foot"><span>LEMI · Unofficial Dead by Daylight tools</span><span>Characters &amp; perks from SharedFiles</span></footer></div></body></html>
+

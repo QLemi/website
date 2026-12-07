@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Warlords Battlecry II encyclopedia. Unit stats, armor, upgrades and economy for all 12 races.">
+  <meta name="theme-color" content="#0c0c0e">
+  <title>Warlords Battlecry II · Lemi</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="race-ui.css">
+  <link rel="stylesheet" href="site-layout.css">
+  <link rel="stylesheet" href="../SharedFiles/pages/sidebar-groups.css?v=1">
+  <script defer src="../SharedFiles/pages/navigation/sidebar-links.js"></script>
+  <script defer src="../SharedFiles/pages/navigation/sidebar.js"></script>
+  <script defer src="data.js"></script>
+  <script defer src="hero-catalog-data.js"></script>
+  <script defer src="rosters.js"></script>
+  <script defer src="planner.js"></script>
+  <script defer src="asset-index.js"></script>
+  <script defer src="race-ui.js"></script>
+  <script defer src="army-flags.js"></script>
+  <script defer src="battle-mechanics.js"></script>
+  <script defer src="comparison.js"></script>
+  <script defer src="unit-upgrades.js"></script>
+  <script defer src="unit-level-stats.js"></script>
+  <script defer src="english-data.js"></script>
+  <script defer src="language.js"></script>
+  <script defer src="app.js"></script>
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"13025904a55346ff8201f3e4a9a4eb5e"}'></script>
+</head>
+<body class="page-wbc2" data-race="H">
+  <a class="skip" href="#main">Przejdź do treści</a>
+  <div data-site-sidebar data-active-page="wbc2/index.html" data-mobile-max="840"></div>
+  <div class="app">
+    <aside class="sidebar">
+      <nav class="race-nav" aria-label="Wybór rasy">
+        <h2>Rasy</h2>
+        <div id="races" class="race-list"></div>
+      </nav>
+      <nav id="references" class="reference-nav" aria-label="Mechaniki gry">
+        <h2>Mechaniki gry</h2>
+      </nav>
+    </aside>
+    <main id="main" class="workspace" tabindex="-1">
+      <header class="topline">
+        <h1>Warlords Battlecry <span>II</span></h1>
+        <nav class="topline-links" aria-label="Nawigacja główna">
+          <a href="#mechaniki">Mechaniki gry</a>
+          <a href="#szukaj" id="catalog-search-link">Szukaj w encyklopedii</a>
+          <button type="button" class="button" id="translate-passages" hidden>Translate remaining game text</button>
+          <select id="site-language" aria-label="Language / Język"><option value="en" lang="en">English</option><option value="pl" lang="pl">Polski</option></select>
+        </nav>
+      </header>
+      <div class="content">
+        <nav id="mechanics-path" class="mechanics-path" aria-label="Ścieżka nawigacji" hidden></nav>
+        <div class="pagebar">
+          <div id="mechanics-page-art" class="mechanics-page-art" hidden></div>
+          <div>
+            <h2 id="page-title">Ludzie</h2>
+            <p id="page-subtitle">Encyklopedia ras i mechanik gry</p>
+          </div>
+          <label class="mobile-race" for="mobile-race">Rasa lub dział
+            <select id="mobile-race"></select>
+          </label>
+        </div>
+        <nav id="tabs" class="tabs" aria-label="Widok rasy"></nav>
+        <div id="load-status" role="status">Wczytywanie danych gry…</div>
+        <noscript><p>Enable JavaScript to use the encyclopedia and calculators.</p></noscript>
+        <div id="view"></div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

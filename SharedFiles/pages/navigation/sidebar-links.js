@@ -10,6 +10,7 @@ const SIDEBAR_LINKS = [
   {"path":"fortune-wheel/index.html","label":"Randomizer","icon":"◎"},
   {"path":"player-card-creator/index.html","label":"Player Cards","icon":"▣"},
   {"path":"loadout/loadout.html","label":"Loadout Checker","icon":"☷"},
+  {"path":"wbc2/index.html","label":"Warlords Battlecry II","icon":"⚔"},
   {"group":"Personal & Community"},
   {"path":"tierlista_widzów/tierlista_widzów.html","label":"Viewer Tier List (De_Destru)","icon":"▦"}
 ];

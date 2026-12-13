@@ -1,3 +1,45 @@
+const galleryButton = document.getElementById('layout-toggle');
+const detail = document.getElementById('streak-detail');
+const board = document.getElementById('streak-grid');
+const step = 4;
+const cardSizes = new ResizeObserver(entries => {
+  for (const {target, borderBoxSize} of entries) {
+    const height = borderBoxSize[0].blockSize;
+    if (height) target.style.setProperty('--streak-card-rows', Math.ceil((height + 20) / step));
+  }
+});
+
+function sizeGallery() {
+  cardSizes.disconnect();
+  const cards = [...board.querySelectorAll('.card')];
+  const gallery = document.body.dataset.layout === 'Gallery';
+  const heights = gallery ? cards.map(card => card.getBoundingClientRect().height) : [];
+  cards.forEach((card, i) => {
+    if (gallery) {
+      card.style.setProperty('--streak-card-rows', Math.ceil((heights[i] + 20) / step));
+      cardSizes.observe(card, {box:'border-box'});
+    } else card.style.removeProperty('--streak-card-rows');
+  });
+}
+
+function setLayout(ranking) {
+  document.body.dataset.layout = ranking ? 'Ranking' : 'Gallery';
+  galleryButton.setAttribute('aria-checked', String(ranking));
+  sizeGallery();
+}
+galleryButton.addEventListener('click', () => setLayout(document.body.dataset.layout !== 'Ranking'));
+function arrangeResults(results, characters) {
+  const max = Math.max(1, ...characters.map(c => c.best));
+  results.querySelectorAll('.card').forEach((card, i) => {
+    card.style.setProperty('--score', characters[i].best / max * 100 + '%');
+    if (i < 6) card.querySelector('img').loading = 'eager';
+    if (characters[i].groups.some(g => g.current)) card.classList.add('ongoing');
+  });
+  sizeGallery();
+}
+
+
+
 const profileLink = document.querySelector('.steam-chip');
 if (profileLink) {
   const profileUrl = STREAKI_CONFIG.PROFILE_URL?.trim();
@@ -93,22 +135,8 @@ let selectedWincons = new Set();
 let availableWincons = new Map();
 let streakView = 'streaks';
 let sortMode = 'best-desc';
-const openHistories = new Set();
-const fullHistories = new Set();
 let linkedResultId = '';
 const drawerAnimations = new WeakMap();
-const cardLayout = new ResizeObserver(entries => {
-  const sizes = entries.map(({ target, borderBoxSize }) => {
-    const gridStyle = getComputedStyle(target.parentElement);
-    const rowHeight = parseFloat(gridStyle.gridAutoRows);
-    const gap = parseFloat(gridStyle.getPropertyValue('--streak-card-gap'));
-    return {
-      card: target,
-      rows: rowHeight ? Math.ceil((borderBoxSize[0].blockSize + gap) / rowHeight) : 1
-    };
-  });
-  sizes.forEach(({ card, rows }) => card.style.setProperty('--streak-card-rows', rows));
-});
 function parseCSV(text) {
   const rows = [];
   let current = [];
@@ -368,10 +396,10 @@ function streakLinkId(key) {
 function seriesDetails(name, roles, wincon) {
   const key = [STREAKI_CONFIG.page, normSafe(name), roles, wincon].join('|');
   const metadata = Object.hasOwn(STREAK_SERIES_METADATA, key) ? STREAK_SERIES_METADATA[key] : {};
-  // Stable across source order and score changes. Use a fixed override for a renamed series.
   const id = /^[a-z0-9-]{1,40}$/.test(metadata.id || '') ? metadata.id : streakLinkId(key);
   const defaults = Object.hasOwn(STREAK_WINCON_RULES, wincon) ? STREAK_WINCON_RULES[wincon] : {};
-  return { id, rules: { ...defaults, ...metadata.rules } };
+  const base = metadata.rules?.description != null ? {} : defaults;
+  return { id, rules: { ...base, ...metadata.rules } };
 }
 function readStreakStorage(key, fallback) {
   try {
@@ -383,9 +411,7 @@ function readStreakStorage(key, fallback) {
 function writeStreakStorage(key, value) {
   try {
     localStorage.setItem(key, JSON.stringify(value));
-  } catch {
-    // Scores remain available in memory when storage is unavailable.
-  }
+  } catch {}
 }
 const sourcesKey = 'dbd-streaks:sources:v1:' + STREAKI_CONFIG.page + ':' + [SHEET_ID, SHEET_MAIN_GID, SHEET_INNE_GID, SHEET_PLAY_GID].join(':');
 let sourceSnapshots = readStreakStorage(sourcesKey, []);
@@ -774,13 +800,10 @@ function openSteamExport(filtered = false) {
   document.getElementById('steam-export-dialog').showModal();
 }
 function renderWinconBlock(group, character, showRoles = false) {
-  const { id, category, record, current, attemptCount, hasHistory, dated, attempts } = group;
-  const open = openHistories.has(id);
-  const showAll = fullHistories.has(id);
-  const shownAttempts = showAll ? attempts : attempts.slice(0, 5);
+  const { id, category, record, current, attemptCount, hasHistory } = group;
   const role = typeFromTags(group.tags);
   const title = escapeHtml(category);
-  const context = escapeHtml(character + ' Â· ' + category);
+  const context = escapeHtml(character + ' · ' + category);
   const roles = group.tags.map(tag => TAG_LABELS[tag]).filter(Boolean).join(' / ');
   const score = (label, value, className) =>
     `<span class="streak-score ${className}"><span class="streak-score-label">${label}</span> <strong>${value}</strong></span>`;
@@ -788,7 +811,7 @@ function renderWinconBlock(group, character, showRoles = false) {
     <section class="streak-series streak-series--${role}" id="series-${id}" tabindex="-1"${linkedResultId === 'series-' + id ? ' data-highlighted' : ''}>
       <div class="streak-series-head">
         <div class="streak-series-name">
-          <h5 title="${title}">${title}</h5>
+          <h5 title="${title}"><a href="${escapeHtml(detailURL('series-' + id).href)}">${title}</a></h5>
           ${showRoles ? `<span class="streak-series-role" title="${escapeHtml(roles)}">${escapeHtml(roles)}</span>` : ''}
         </div>
         <div class="streak-scores">
@@ -796,36 +819,23 @@ function renderWinconBlock(group, character, showRoles = false) {
           ${score('<abbr title="Personal best">PB</abbr>', record.value, 'is-record')}
         </div>
         <div class="streak-series-actions">
+          <button type="button" class="streak-series-icon copy-series" data-series-action="copy" aria-label="Copy link to ${context}" title="Copy streak link">⧉</button>
           <button type="button" class="streak-action streak-series-icon" data-series-action="rules" popovertarget="streak-rules-popover" aria-expanded="false" aria-controls="streak-rules-popover" aria-label="Rules for ${context}" title="Win condition rules"><span aria-hidden="true">?</span></button>
         </div>
       </div>
       ${hasHistory ? `
-        <button type="button" class="streak-action streak-attempt-toggle" data-series-action="attempts" aria-expanded="${open}" aria-controls="attempts-${id}">
-          <span class="streak-attempt-label">${open ? 'Hide attempts' : 'Attempts'}</span>
+        <button type="button" class="streak-action streak-attempt-toggle" data-series-action="attempts" popovertarget="streak-rules-popover" aria-expanded="false" aria-controls="streak-rules-popover">
+          <span class="streak-attempt-label">Attempts</span>
           <span class="streak-attempt-number">${attemptCount}</span>
           <span class="streak-attempt-chevron" aria-hidden="true"></span>
         </button>` : ''}
-      ${hasHistory ? `
-        <div class="streak-attempts" id="attempts-${id}"${open ? '' : ' hidden'}>
-          <p>${dated ? 'Newest first' : 'Highest score first'}</p>
-          <ol>${shownAttempts.map(attempt => `
-            <li>
-              <strong>${attempt.value}</strong>
-              <div class="streak-attempt-state">
-                <span class="${attempt.active ? 'is-current' : ''}">${attempt.active ? 'Active' : 'Finished'}</span>
-                ${attempt.value === record.value ? '<span class="is-record">PB</span>' : ''}
-              </div>
-              ${attempt.date ? `<time datetime="${escapeHtml(attempt.date)}">${escapeHtml(attempt.date)}</time>` : ''}
-            </li>`).join('')}</ol>
-          ${attempts.length > 5 ? `<button type="button" class="streak-action" data-series-action="more">${showAll ? 'Show fewer attempts' : 'Show all ' + attemptCount + ' attempts'}</button>` : ''}
-        </div>` : ''}
     </section>`;
 }
-let rulesTrigger = null;
-function positionWinconRules() {
+let seriesTrigger = null;
+function positionSeriesPanel() {
   const panel = document.getElementById('streak-rules-popover');
-  if (!panel.matches(':popover-open') || !rulesTrigger) return;
-  if (!rulesTrigger.isConnected) {
+  if (!panel.matches(':popover-open') || !seriesTrigger) return;
+  if (!seriesTrigger.isConnected) {
     panel.hidePopover();
     return;
   }
@@ -833,7 +843,7 @@ function positionWinconRules() {
   const gap = 7;
   const viewportWidth = document.documentElement.clientWidth;
   const viewportHeight = document.documentElement.clientHeight;
-  const anchor = rulesTrigger.getBoundingClientRect();
+  const anchor = seriesTrigger.getBoundingClientRect();
   if (anchor.bottom <= 0 || anchor.top >= viewportHeight) {
     panel.hidePopover();
     return;
@@ -846,61 +856,60 @@ function positionWinconRules() {
   panel.style.left = Math.max(edge, Math.min(anchor.right - width, viewportWidth - width - edge)) + 'px';
   panel.style.top = (openAbove ? anchor.top - gap - height : anchor.bottom + gap) + 'px';
 }
-function appendWinconRule(definition, value) {
-  const marker = /^\s*[-*+\u2022]\s+/;
-  const lines = Array.isArray(value) ? value : value.split(/\r?\n/);
-  if (!Array.isArray(value) && !lines.some(line => marker.test(line))) {
-    definition.textContent = value;
-    return;
-  }
-  let list = null;
-  for (const line of lines) {
-    const text = line.replace(marker, '').trim();
-    if (!text) continue;
-    if (Array.isArray(value) || marker.test(line)) {
-      if (!list) {
-        list = document.createElement('ul');
-        definition.append(list);
-      }
-      const item = document.createElement('li');
-      item.textContent = text;
-      list.append(item);
-    } else {
-      list = null;
-      const paragraph = document.createElement('p');
-      paragraph.textContent = text;
-      definition.append(paragraph);
-    }
-  }
+function renderAttemptHistory(container, group) {
+  const { dated, attempts, record } = group;
+  const shownAttempts = attempts.slice(0, 5);
+  container.innerHTML = `<p>${dated ? 'Newest first' : 'Highest score first'}</p>
+          <ol>${shownAttempts.map(attempt => `
+            <li>
+              <strong>${attempt.value}</strong>
+              <div class="streak-attempt-state">
+                <span class="${attempt.active ? 'is-current' : ''}">${attempt.active ? 'Active' : 'Finished'}</span>
+                ${attempt.value === record.value ? '<span class="is-record">PB</span>' : ''}
+              </div>
+              ${attempt.date ? `<time datetime="${escapeHtml(attempt.date)}">${escapeHtml(attempt.date)}</time>` : ''}
+            </li>`).join('')}</ol>`;
+  if (attempts.length <= 5) return;
+  const more = document.createElement('button');
+  more.type = 'button';
+  more.textContent = 'Show all ' + attempts.length + ' attempts →';
+  more.addEventListener('click', () => {
+    const target = document.getElementById('series-' + group.id);
+    container.closest('[popover]').hidePopover();
+    if (target) openDetail(target);
+  });
+  container.append(more);
 }
-function showWinconRules(group, button) {
+
+function showSeriesPanel(group, button, character) {
   const panel = document.getElementById('streak-rules-popover');
-  if (rulesTrigger === button && panel.matches(':popover-open')) {
+  if (seriesTrigger === button && panel.matches(':popover-open')) {
     panel.hidePopover();
     return;
   }
-  rulesTrigger?.setAttribute('aria-expanded', 'false');
-  rulesTrigger = button;
+  seriesTrigger?.setAttribute('aria-expanded', 'false');
+  seriesTrigger = button;
   button.setAttribute('aria-expanded', 'true');
-  document.getElementById('streak-rules-title').textContent = group.category;
+  const historyView = button.dataset.seriesAction === 'attempts';
+  document.getElementById('streak-rules-title').textContent = historyView
+    ? character + ' · ' + group.category : group.category;
   const contents = document.getElementById('streak-rules-content');
+  const history = document.getElementById('attempt-history');
+  panel.classList.toggle('rules-preview', !historyView);
+  document.getElementById('preview-icon').hidden = historyView;
+  document.getElementById('view-wincon').hidden = true;
+  contents.hidden = historyView;
+  history.hidden = !historyView;
   contents.replaceChildren();
-  const { description, exceptions } = group.rules;
-  for (const [label, value] of [
-    ['Win condition', description || 'Rules for this win condition have not been added yet.'],
-    ['Exceptions and restrictions', exceptions]
-  ]) {
-    if (!value || (Array.isArray(value) && !value.some(line => line.trim()))) continue;
-    const term = document.createElement('dt');
-    const definition = document.createElement('dd');
-    term.textContent = label;
-    appendWinconRule(definition, value);
-    contents.append(term, definition);
-  }
+  history.replaceChildren();
+  if (historyView) renderAttemptHistory(history, group);
+  else renderRules(contents, group);
   if (!panel.matches(':popover-open')) panel.showPopover({ source: button });
-  positionWinconRules();
+  panel.scrollTop = 0;
+  positionSeriesPanel();
   if (panel.matches(':popover-open')) panel.focus({ preventScroll: true });
 }
+
 let copyToastTimer;
 function copyWithSelection(text) {
   const previousFocus = document.activeElement;
@@ -933,12 +942,8 @@ async function copyStreakAddress(url) {
   toast.replaceChildren(copied ? 'Copied' : 'Could not copy link');
   copyToastTimer = window.setTimeout(() => toast.replaceChildren(), 1600);
 }
-function characterLink(id) {
-  const url = new URL(STREAKI_CONFIG.page, STREAKS_PUBLIC_URL);
-  url.hash = 'c=' + id;
-  return url;
-}
-function handleSeriesAction(event, character, groups, showRoles) {
+
+function handleSeriesAction(event, character, groups) {
   const button = event.target.closest('[data-series-action]');
   if (!button) return;
   const block = button.closest('.streak-series');
@@ -946,22 +951,16 @@ function handleSeriesAction(event, character, groups, showRoles) {
   const group = groups.find(item => item.id === id);
   if (!group) return;
   switch (button.dataset.seriesAction) {
+    case 'copy':
+      copyStreakAddress(detailURL(block.id));
+      break;
     case 'rules':
       event.preventDefault();
-      showWinconRules(group, button);
+      showSeriesPanel(group, button, character);
       break;
-    case 'attempts': {
-      const open = !openHistories.has(id);
-      if (open) openHistories.add(id);else openHistories.delete(id);
-      button.setAttribute('aria-expanded', String(open));
-      button.querySelector('.streak-attempt-label').textContent = open ? 'Hide attempts' : 'Attempts';
-      document.getElementById(button.getAttribute('aria-controls')).hidden = !open;
-      break;
-    }
-    case 'more':
-      if (fullHistories.has(id)) fullHistories.delete(id);else fullHistories.add(id);
-      block.outerHTML = renderWinconBlock(group, character, showRoles);
-      document.querySelector('#series-' + id + ' [data-series-action="more"]').focus();
+    case 'attempts':
+      event.preventDefault();
+      showSeriesPanel(group, button, character);
       break;
   }
 }
@@ -1141,6 +1140,8 @@ function bindPlayExpanders(root) {
 }
 function selectView(view) {
   streakView = view === 'playthroughs' ? view : 'streaks';
+  galleryButton.hidden = streakView !== 'streaks';
+  if (galleryButton.hidden) setLayout(false);
   document.querySelectorAll('[data-streak-view]').forEach(button => {
     if (button.dataset.streakView === streakView) button.setAttribute('aria-current', 'page');
     else button.removeAttribute('aria-current');
@@ -1149,19 +1150,24 @@ function selectView(view) {
   const profilesOnly = streakView === 'playthroughs' || !hasConfiguredSources;
   controls.classList.toggle('streak-controls-profile-only', profilesOnly);
   controls.hidden = profilesOnly && STREAKI_PROFILES.length < 2;
-  document.querySelector('.results-heading .section-title').textContent = streakView === 'streaks' ? 'Streaks by character' : 'Playthroughs';
-  document.getElementById('streak-layout-switch').hidden = !hasConfiguredSources;
+  document.querySelector('.results-heading .section-title').textContent = streakView === 'streaks' ? 'Results' : 'Playthroughs';
+
   document.getElementById('filter-summary').hidden = streakView !== 'streaks';
   document.getElementById('streak-play-type').closest('label').hidden = streakView !== 'playthroughs';
 }
+function detailFromAddress(url) {
+  const hash = new URLSearchParams(url.hash.slice(1));
+  const params = hash.has('s') || hash.has('c') ? hash : url.searchParams;
+  for (const [param, prefix] of [['s', 'series-'], ['c', 'character-']]) {
+    const id = params.get(param);
+    if (id && /^[a-z0-9-]{1,40}$/.test(id)) return prefix + id;
+  }
+  return '';
+}
+
 function loadCatalogAddress() {
   const url = new URL(location.href);
-  const hash = new URLSearchParams(url.hash.slice(1));
-  const character = hash.get('c') || '';
-  const series = hash.get('s') || '';
-  linkedResultId = '';
-  if (/^[a-z0-9-]{1,40}$/.test(character)) linkedResultId = 'character-' + character;
-  else if (/^[a-z0-9-]{1,40}$/.test(series)) linkedResultId = 'series-' + series;
+  linkedResultId = detailFromAddress(url);
   const filters = linkedResultId ? new URLSearchParams() : url.searchParams;
   const roles = filters.get('r');
   ['K', 'S', 'O'].forEach(tag => { enabledTags[tag] = roles === null || roles.includes(tag); });
@@ -1203,26 +1209,198 @@ function catalogAddress() {
   }
   return url;
 }
+let returnPoint = null;
+let detailKey = '';
+let fromBoard = false;
+history.scrollRestoration = 'manual';
+
+function detailURL(id) {
+  const url = new URL(location.href);
+  url.hash = '';
+  url.search = '';
+  const key = id.replace('character-', 'c=').replace('series-', 's=');
+  if (url.protocol === 'file:') url.hash = key;
+  else url.search = key;
+  return url;
+}
+
+function switchToCharacter(card) {
+  linkedResultId = card.id;
+  history.replaceState(fromBoard ? {streakDetail:card.id} : null, '', detailURL(card.id));
+  revealLinkedResult(true);
+}
+
+function openDetail(target) {
+  const id = target.id;
+  returnPoint = { id, top: target.getBoundingClientRect().top };
+  fromBoard = true;
+  history.pushState({streakDetail:id}, '', detailURL(id));
+  linkedResultId = id;
+  revealLinkedResult(true);
+}
+
+function showBoard() {
+  const point = returnPoint || {id:detailKey};
+  detail.hidden = true;
+  detail.replaceChildren();
+  document.body.classList.remove('in-detail');
+  linkedResultId = detailKey = '';
+  fromBoard = false;
+  sizeGallery();
+  const target = document.getElementById(point.id);
+  if (!target) return;
+  target.focus({preventScroll:true});
+  if (point.top == null || point.top >= innerHeight || point.top + target.offsetHeight <= 0)
+    target.scrollIntoView({block:'center'});
+  else window.scrollBy(0, target.getBoundingClientRect().top - point.top);
+}
+
+function leaveDetail() {
+  if (fromBoard && history.state?.streakDetail === detailKey) {
+    history.back();
+  } else {
+    const url = new URL(location.href);
+    url.hash = '';
+    url.searchParams.delete('s');
+    url.searchParams.delete('c');
+    history.replaceState(null, '', url);
+    showBoard();
+  }
+}
+
+function syncAddress() {
+  const key = detailFromAddress(new URL(location.href));
+  if (key === detailKey) return;
+  if (history.state?.streakDetail === key && document.getElementById(key)) {
+    fromBoard = true;
+    linkedResultId = key;
+    revealLinkedResult(true);
+    return;
+  }
+  if (!key && detailKey) {
+    showBoard();
+    return;
+  }
+  loadCatalogAddress();
+  renderCharacters();
+  revealLinkedResult(!!cachedCharacters || !hasConfiguredSources);
+}
+window.addEventListener('popstate', syncAddress);
+window.addEventListener('hashchange', syncAddress);
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && detailKey && !event.defaultPrevented &&
+      !document.querySelector('dialog[open], :popover-open, .nav-open')) leaveDetail();
+});
+
 function revealLinkedResult(announceMissing = false) {
   const notice = document.getElementById('streak-link-notice');
   notice.hidden = true;
   if (!linkedResultId) return;
   const target = document.getElementById(linkedResultId);
-  if (target) {
-    if (target.hasAttribute('data-revealed')) return;
-    target.dataset.revealed = '';
-    target.focus({ preventScroll: true });
-    target.scrollIntoView({ block: 'center' });
-  } else if (announceMissing) {
-    notice.textContent = 'This streak link could not be found in the available results. You can browse the profile below.';
-    notice.hidden = false;
+  const card = target?.closest('.card');
+  const character = cachedCharacters?.find(c => 'character-' + streakLinkId(normSafe(c.name)) === card?.id);
+  if (!character) {
+    if (announceMissing) {
+      if (detailKey) showBoard();
+      notice.textContent = 'This streak could not be found. Browse the available results below.';
+      notice.hidden = false;
+    }
+    return;
+  }
+  const groups = target === card ? character.groups : character.groups.filter(g => 'series-' + g.id === target.id);
+  const fresh = detailKey !== linkedResultId;
+  const expanded = !fresh && detail.querySelector('.other-wincons')?.open;
+  const others = target === card ? [] : character.groups.filter(group => !groups.includes(group));
+  detailKey = linkedResultId;
+  if (fresh && !fromBoard) returnPoint = {id:detailKey};
+  const best = Math.max(...groups.map(g => g.best));
+  const attempts = groups.reduce((sum,g) => sum + g.attemptCount, 0);
+  function renderRun(group, scale) {
+    const available = hasGuide(group);
+    const bars = group.attempts.map(a => `<li>
+      <span class="${a.active ? 'is-current' : ''}">${a.active ? 'Active' : 'Finished'}</span>
+      <i style="--width:${100 * a.value / Math.max(1,scale)}%"></i>
+      <strong>${a.value}</strong>
+      ${a.date ? `<time>${escapeHtml(a.date)}</time>` : ''}
+    </li>`).join('');
+    return `<article class="run">
+      <h3>${available
+        ? `<button class="guide-link" type="button" aria-haspopup="dialog" data-guide="${group.id}">${escapeHtml(group.category)}</button>`
+        : escapeHtml(group.category)}</h3>
+      <div class="run-scores"><span>PB <b>${group.best}</b></span>
+      ${group.current ? `<span class="is-current">Active <b>${group.current.value}</b></span>` : ''}</div>
+      ${available ? `<div class="run-rules">
+        <p>${escapeHtml(winconPreview(group))}</p>
+        <button class="run-guide" type="button" aria-haspopup="dialog" data-guide="${group.id}">
+          View full rules <span aria-hidden="true">→</span>
+        </button>
+      </div>` : ''}
+      <h4>Attempts · ${group.attemptCount}</h4>
+      <ol>${bars}</ol></article>`;
+  }
+  const rows = groups.map(group => renderRun(group, best)).join('');
+  const allBest = Math.max(...character.groups.map(group => group.best));
+  const more = others.length ? `
+    <details class="other-wincons" ${expanded ? 'open' : ''}>
+      <summary>
+        <span class="show-all">Show all win conditions</span>
+        <span class="show-one">Show selected only</span>
+        <span class="other-count">${character.groups.length} total</span>
+      </summary>
+      <div class="run-list">${others.map(group => renderRun(group, allBest)).join('')}</div>
+    </details>` : '';
+  detail.innerHTML = `<div class="detail-tools">
+    <button class="leave-detail" type="button">← Back to ${document.body.dataset.layout.toLowerCase()}</button>
+    <div class="detail-actions">
+      ${others.length ? '<button type="button" class="view-character">Full character view</button>' : ''}
+      <button class="copy-detail" type="button">Copy link</button>
+    </div></div>
+    <div class="detail-hero"><img src="${escapeHtml(character.image || PLACEHOLDER_IMG)}" alt="">
+    <div><p class="subtitle">Dead by Daylight</p><h2>${escapeHtml(character.name)}</h2>
+    <p>${groups.length} ${groups.length === 1 ? 'win condition' : 'win conditions'} · ${attempts} ${attempts === 1 ? 'attempt' : 'attempts'}</p></div>
+    <div class="detail-best">Best<strong>${best}</strong></div></div>
+    <div class="run-list">${rows}</div>${more}`;
+  detail.querySelector('.view-character')?.addEventListener('click', () => switchToCharacter(card));
+  const disclosure = detail.querySelector('.other-wincons');
+  if (disclosure) {
+    const summary = detail.querySelector('.detail-hero p:last-child');
+    const initialSummary = summary.textContent;
+    const total = character.groups.reduce((sum, group) => sum + group.attemptCount, 0);
+    const bars = detail.querySelectorAll(':scope > .run-list .run li i');
+    const updateSummary = () => {
+      summary.textContent = disclosure.open
+        ? `${character.groups.length} win conditions · ${total} attempts`
+        : initialSummary;
+      const maximum = disclosure.open ? allBest : best;
+      detail.querySelector('.detail-best strong').textContent = maximum;
+      bars.forEach((bar, index) => {
+        bar.style.setProperty('--width', 100 * groups[0].attempts[index].value / Math.max(1, maximum) + '%');
+      });
+    };
+    disclosure.addEventListener('toggle', updateSummary);
+    updateSummary();
+  }
+  for (const button of detail.querySelectorAll('[data-guide]')) {
+    button.addEventListener('click', () => openGuide(character.groups.find(g => g.id === button.dataset.guide)));
+  }
+  const back = detail.querySelector('.leave-detail');
+  back.addEventListener('click', leaveDetail);
+  detail.querySelector('.copy-detail').addEventListener('click', () => copyStreakAddress(detailURL(detailKey)));
+  document.body.classList.add('in-detail');
+  detail.hidden = false;
+  if (fresh) {
+    window.scrollTo(0,0);
+    back.focus({preventScroll:true});
   }
 }
+
+
 function renderDefault(characters) {
   const results = document.getElementById('streak-grid');
-  cardLayout.disconnect();
+  
   const rules = document.getElementById('streak-rules-popover');
   if (rules.matches(':popover-open')) rules.hidePopover();
+  cardSizes.disconnect();
   results.replaceChildren();
   const play = streakView === 'playthroughs';
   if (!characters.length) {
@@ -1250,7 +1428,7 @@ function renderDefault(characters) {
     });
     return;
   }
-  const renderStreakCard = c => {
+  const renderStreakCard = (c, index) => {
     const card = document.createElement('article');
     const groups = c.groups || [];
     const type = typeFromTags(c.tags);
@@ -1259,14 +1437,15 @@ function renderDefault(characters) {
     card.tabIndex = -1;
     if (linkedResultId === card.id) card.setAttribute('data-highlighted', '');
     card.className = 'card' + typeClass(type);
-    card.classList.toggle('streak-density-many', groups.length >= 4);
+    card.classList.toggle('wide', groups.length >= 4);
+    card.classList.toggle('full-width', groups.length >= 9);
     const showRoles = c.tags.length > 1;
     const body = groups.map(group => renderWinconBlock(group, c.name, showRoles)).join('');
     card.innerHTML = `
       <button type="button" class="streak-action streak-series-icon streak-card-copy" data-character-link aria-label="Copy link to ${escapeHtml(c.name)}" title="Copy character link">
-        <span class="streak-link-icon" aria-hidden="true"></span>
+        <span class="streak-link-icon" aria-hidden="true">⧉</span>
       </button>
-      <div class="card-top">
+      <div class="card-top"><span class="rank">${String(index+1).padStart(2,"0")}</span>
         <div class="portrait">
           <img src="${escapeHtml(c.image || PLACEHOLDER_IMG)}" alt="" loading="lazy" decoding="async">
         </div>
@@ -1281,8 +1460,25 @@ function renderDefault(characters) {
       </div>
       <div class="streaks-list">${body}</div>
     `;
-    card.querySelector('[data-character-link]').addEventListener('click', () => void copyStreakAddress(characterLink(characterId)));
-    card.addEventListener('click', event => handleSeriesAction(event, c.name, groups, showRoles));
+    const top = card.querySelector('.card-top');
+    top.tabIndex = 0;
+    top.setAttribute('role','link');
+    top.setAttribute('aria-label','View ' + c.name + ' streaks');
+    card.querySelector('[data-character-link]').addEventListener('click', () => copyStreakAddress(detailURL(card.id)));
+    card.addEventListener('keydown', event => {
+      if (event.key === 'Enter' && event.target === top) openDetail(card);
+    });
+    card.addEventListener('click', event => {
+      if (event.target.closest('button')) {
+        handleSeriesAction(event, c.name, groups);
+        return;
+      }
+      if (event.target.closest('.streak-attempts') || window.getSelection()?.toString()) return;
+      const link = event.target.closest('a');
+      if (link && (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)) return;
+      event.preventDefault();
+      openDetail(event.target.closest('.streak-series') || card);
+    });
     return card;
   };
   const appendSection = (title, cards, renderCard) => {
@@ -1300,13 +1496,10 @@ function renderDefault(characters) {
   };
   appendSection(play ? 'Playthrough results' : 'Character results', characters, play ? renderPlayCard : renderStreakCard);
   bindPlayExpanders(results);
-  observeCompactCards(results);
-}
-function observeCompactCards(results) {
-  if (results.classList.contains('streak-grid-uniform')) return;
-  results.querySelectorAll('.grid > article').forEach(card => cardLayout.observe(card, { box: 'border-box' }));
+  if (!play) arrangeResults(results, characters);
 }
 function renderCharacters(characters) {
+
   if (characters) {
     cachedCharacters = characters.map(character => {
       const groups = groupStreaksByCategory(character.streaks, character.name);
@@ -1432,35 +1625,34 @@ document.addEventListener('DOMContentLoaded', async () => {
   const rules = document.getElementById('streak-rules-popover');
   rules.addEventListener('toggle', () => {
     if (rules.matches(':popover-open')) return;
-    rulesTrigger?.setAttribute('aria-expanded', 'false');
-    rulesTrigger = null;
+    seriesTrigger?.setAttribute('aria-expanded', 'false');
+    seriesTrigger = null;
   });
   rules.addEventListener('keydown', event => {
     if (event.key !== 'Escape') return;
     event.preventDefault();
-    const button = rulesTrigger;
+    const button = seriesTrigger;
     rules.hidePopover();
     button?.focus();
   });
-  window.addEventListener('resize', positionWinconRules);
-  document.addEventListener('scroll', positionWinconRules, { capture: true, passive: true });
-  const layoutSwitch = document.getElementById('streak-layout-switch');
-  const results = document.getElementById(layoutSwitch.getAttribute('aria-controls'));
+  window.addEventListener('resize', positionSeriesPanel);
+  document.addEventListener('scroll', positionSeriesPanel, { capture: true, passive: true });
+
+  const results = document.getElementById('streak-grid');
   loadCatalogAddress();
-  window.addEventListener('hashchange', () => {
-    loadCatalogAddress();
-    renderCharacters();
-    revealLinkedResult(!!cachedCharacters || !hasConfiguredSources);
-  });
+
   if (!hasConfiguredSources) {
     document.querySelector('.streak-view-nav').hidden = true;
     revealLinkedResult(true);
-    layoutSwitch.hidden = true;
+
     results.setAttribute('aria-busy', 'false');
     results.innerHTML = `
       <div class="streak-empty-state" role="status">
         <h3>Streak data is not configured yet</h3>
         <p>Results will appear when this profile’s spreadsheet is connected.</p>
+        ${STREAKI_PROFILES.filter(profile => profile.SHEET_ID).map(profile =>
+          `<a class="profile-return" href="${escapeHtml(profile.page)}">View ${escapeHtml(profile.PROFILE_LABEL)} streaks</a>`
+        ).join('')}
       </div>`;
     return;
   }
@@ -1471,16 +1663,6 @@ document.addEventListener('DOMContentLoaded', async () => {
   copyLinks.addEventListener('change', () => {
     results.classList.toggle('show-copy-links', copyLinks.checked);
     writeStreakStorage(copyLinksKey, copyLinks.checked);
-  });
-  const useGrid = readStreakStorage('dbd-streaks:uniform-grid', false) === true;
-  results.classList.toggle('streak-grid-uniform', useGrid);
-  layoutSwitch.setAttribute('aria-checked', String(useGrid));
-  layoutSwitch.addEventListener('click', () => {
-    const uniformGrid = results.classList.toggle('streak-grid-uniform');
-    layoutSwitch.setAttribute('aria-checked', String(uniformGrid));
-    writeStreakStorage('dbd-streaks:uniform-grid', uniformGrid);
-    cardLayout.disconnect();
-    observeCompactCards(results);
   });
   document.querySelectorAll('.tag-filter[data-tag]').forEach(btn => {
     btn.addEventListener('click', () => toggleTag(btn.dataset.tag));
@@ -1493,7 +1675,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     linkedResultId = '';
     selectView(button.dataset.streakView);
     const address = catalogAddress();
-    history.replaceState(null, '', address.search || location.pathname);
+    if (location.protocol !== 'file:') history.replaceState(null, '', address.search || location.pathname);
     document.getElementById('streak-link-notice').hidden = true;
     renderCharacters();
   }));
@@ -1596,7 +1778,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   PORTRAIT_MAP = { ...STREAKI_CONFIG.CUSTOM_PORTRAITS };
   const refreshButton = document.querySelector('header .refresh-btn');
   try {
-    PORTRAIT_MAP = { ...(await SharedCatalog.portraitMap()), ...PORTRAIT_MAP };
+    PORTRAIT_MAP = { ...(location.protocol === 'file:' ? localPortraits : await SharedCatalog.portraitMap()), ...PORTRAIT_MAP };
   } catch (error) {
     const notice = document.createElement('p');
     notice.className = 'source-notice source-notice-warning';
@@ -1611,3 +1793,4 @@ document.addEventListener('DOMContentLoaded', async () => {
   refreshButton.addEventListener('click', refreshData);
   refreshData();
 });
+

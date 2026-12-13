@@ -380,14 +380,6 @@ const STREAK_WINCONS = [
   },
 
   {
-    name: "𝕋𝔼𝔸𝕄 𝔼𝕏𝕀𝕃𝕀𝕌𝕄",
-    shortName: "Team Exilium",
-    icon: "team",
-    preview: "No win condition has been set.",
-    sections: []
-  },
-
-  {
     name: "team escape",
     shortName: "Team Escape",
     icon: "escape",

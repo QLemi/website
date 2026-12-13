@@ -129,8 +129,9 @@ const STREAK_WINCONS = [
   },
 
   {
-    name: "team virtus",
-    shortName: "Team Virtus",
+    name: "group copycat",
+    shortName: "Group Copycat",
+    aliases: ["team virtus"],
     base: "3k+",
     preview: "Copy an opponent’s loadout and take turns playing killer. Win with at least 3 escapes as a survivor team or at least 3 kills as killer.",
     icon: "loadout",
@@ -387,6 +388,7 @@ const STREAK_WINCONS = [
   {
     name: "team escape",
     shortName: "Team Escape",
+    icon: "escape",
     aliases: [
       "team escapes"
     ],

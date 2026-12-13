@@ -139,11 +139,13 @@ const STREAK_WINCONS = [
       {
         icon: "loadout",
         title: "Copied loadout",
+        status: "Conditional",
         description: "Use the loadout of an opponent from the previous match."
       },
       {
         icon: "team",
         title: "Killer rotation",
+        status: "Conditional",
         description: [
           "After each survivor match, one player from the survivor group plays the next match as killer.",
           "No player takes another killer turn until everyone has had one."

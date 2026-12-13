@@ -2436,3 +2436,21 @@ details[open] > .directory-row::after { transform: rotate(225deg); }
   .directory-row strong { font-size: 21px; }
   .directory-body { padding: 12px; }
 }
+body[data-layout="Gallery"] .team-emblem .portrait {
+  inset: 9px 9% 16px auto;
+  width: min(54%, 218px);
+}
+body[data-layout="Gallery"] .team-emblem .portrait img {
+  object-position: center top;
+  mask-image: radial-gradient(ellipse closest-side, #000 72%, transparent 100%);
+}
+body[data-layout="Ranking"] .team-emblem .portrait img {
+  padding: 7px;
+  mask-image: radial-gradient(ellipse closest-side, #000 75%, transparent 100%);
+}
+.detail-hero.team-emblem img {
+  padding: 12px;
+  box-sizing: border-box;
+  object-position: center;
+  mask-image: radial-gradient(ellipse closest-side, #000 75%, transparent 100%);
+}

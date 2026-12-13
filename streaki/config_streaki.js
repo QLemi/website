@@ -32,6 +32,9 @@ const STREAKI_CONFIG = {
     "Copycat": "https://deadbydaylight.wiki.gg/images/S03_ClaudetteMorel_Portrait.png",
     "Solo Escape": "https://deadbydaylight.wiki.gg/images/S02_MegThomas_Portrait.png",
     "Team Escape": "https://deadbydaylight.wiki.gg/images/S01_DwightFairfield_Portrait.png",
-    "Group Copycat": "./assets/virtus.webp?v=2"
+    "Group Copycat": "./assets/virtus.webp?v=2",
+    "Team Virtus": "./assets/virtus.webp?v=2",
+    "𝕋𝔼𝔸𝕄 𝔼𝕏𝕀𝕃𝕀𝕌𝕄": "./assets/exilium.webp",
+    "Team Exilium": "./assets/exilium.webp"
   }
 };

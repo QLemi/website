@@ -220,6 +220,10 @@ function typeClass(type) {
   if (type === 'playthrough') return ' playthrough';
   return '';
 }
+
+function teamEmblemClass(image) {
+  return /(?:^|\/)assets\/(?:virtus|exilium)\.webp(?:\?|$)/i.test(image || '') ? ' team-emblem' : '';
+}
 async function loadSheet(gid, mode, signal, warnings = []) {
   const rows = await fetchSourceCSV(gid, signal);
   if (!rows.some(row => row.some(cell => cell.trim()))) return [];
@@ -1355,7 +1359,7 @@ function revealLinkedResult(announceMissing = false) {
       ${others.length ? '<button type="button" class="view-character">Full character view</button>' : ''}
       <button class="copy-detail" type="button">Copy link</button>
     </div></div>
-    <div class="detail-hero"><img src="${escapeHtml(character.image || PLACEHOLDER_IMG)}" alt="">
+    <div class="detail-hero${teamEmblemClass(character.image)}"><img src="${escapeHtml(character.image || PLACEHOLDER_IMG)}" alt="">
     <div><p class="subtitle">Dead by Daylight</p><h2>${escapeHtml(character.name)}</h2>
     <p>${groups.length} ${groups.length === 1 ? 'win condition' : 'win conditions'} · ${attempts} ${attempts === 1 ? 'attempt' : 'attempts'}</p></div>
     <div class="detail-best">Best<strong>${best}</strong></div></div>
@@ -1436,7 +1440,7 @@ function renderDefault(characters) {
     card.id = 'character-' + characterId;
     card.tabIndex = -1;
     if (linkedResultId === card.id) card.setAttribute('data-highlighted', '');
-    card.className = 'card' + typeClass(type);
+    card.className = 'card' + typeClass(type) + teamEmblemClass(c.image);
     card.classList.toggle('wide', groups.length >= 4);
     card.classList.toggle('full-width', groups.length >= 9);
     const showRoles = c.tags.length > 1;

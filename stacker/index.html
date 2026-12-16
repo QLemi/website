@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Perk Calculator · DBD Tools</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Germania+One&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=effects-3">
+  <link rel="stylesheet" href="../SharedFiles/pages/navigation/sidebar.css">
+  <link rel="stylesheet" href="../SharedFiles/pages/sidebar-groups.css?v=1">
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"13025904a55346ff8201f3e4a9a4eb5e"}'></script>
+  <script defer src="../SharedFiles/pages/navigation/sidebar-links.js"></script>
+  <script defer src="../SharedFiles/pages/navigation/sidebar.js"></script>
+  <script defer src="engine.js?v=effects-3"></script>
+  <script defer src="stack-settings.js?v=effects-3"></script>
+  <script defer src="simulation.js?v=effects-3"></script>
+  <script defer src="comparison.js?v=effects-3"></script>
+  <script defer src="app.js?v=effects-3"></script>
+</head>
+<body class="dbd-layout page-stacker">
+  <div data-site-sidebar data-active-page="stacker/index.html" data-mobile-max="700" data-modal-nav></div>
+  <header class="page-shell site-header">
+    <img src="../SharedFiles/images/branding/dbd-logo.svg" width="48" height="48" alt="">
+    <div><small id="version"></small><h1>Perk Calculator</h1></div>
+    <button id="copy" disabled><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14l4-4M7 12l-2 2a4 4 0 0 0 6 6l3-3M17 12l2-2a4 4 0 0 0-6-6l-3 3"/></svg>Copy link</button>
+  </header>
+  <main class="page-shell">
+    <div id="message" role="status">Loading perks…</div>
+    <div id="builds"></div>
+    <section class="panel" id="actions" hidden>
+      <header id="toolbar"><h2>Build effects</h2>
+        <div class="switches" aria-label="Filter results"><button data-filter="all">All <span></span></button><button data-filter="stacked">Stacked <span></span></button><button data-filter="dr">With DR <span></span></button><button data-filter="opposing">Opposing <span></span></button></div>
+        <div class="switches"><button data-mode="cards">Cards</button><button data-mode="tables">Tables</button></div>
+      </header>
+      <div id="mainParams"><div id="params"></div></div>
+      <div id="tiles" aria-live="polite"></div>
+      <div id="metrics" class="tables" hidden></div>
+      <p id="empty" hidden>No effects match this filter.</p>
+    </section>
+    <dialog id="inspect" aria-labelledby="inspectTitle">
+      <header><h2 id="inspectTitle"></h2><button id="dismiss" aria-label="Close details">×</button></header>
+      <div id="inspectBody"><div id="detailParams"></div><div id="breakdown"></div><div class="tables" id="detailTable"></div></div>
+    </dialog>
+  </main>
+  <dialog id="picker" aria-labelledby="heading">
+    <header><h2 id="heading"></h2><button id="unequip" hidden>Remove perk</button><button id="close" aria-label="Close">×</button></header>
+    <div class="filters">
+      <input id="search" type="search" placeholder="Search perks or effects" aria-label="Search perks or effects" autofocus>
+      <label><input id="ready" type="checkbox" checked> Only show perks with calculations</label>
+    </div>
+    <div id="choices"></div>
+  </dialog>
+</body>
+</html>

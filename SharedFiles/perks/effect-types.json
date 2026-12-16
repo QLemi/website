@@ -1,0 +1,1077 @@
+{
+  "schemaVersion": 1,
+  "gameVersion": "10.3.2",
+  "entries": [
+    {
+      "id": "repair-up",
+      "mechanic": "generator.repair.speed",
+      "label": "Repair Speed Bonus",
+      "group": "Generators",
+      "notes": "Generator repair speed.",
+      "defaultOperation": "increase",
+      "diminishingReturns": {
+        "group": "generator.repair.speed",
+        "roleSplit": "negative-action-speed-by-source-role",
+        "weights": [
+          1,
+          0.5,
+          0.25,
+          0.125,
+          0.05
+        ],
+        "repeatLast": true,
+        "directionBuckets": "separate"
+      }
+    },
+    {
+      "id": "repair-down",
+      "mechanic": "generator.repair.speed",
+      "label": "Repair Speed Penalty",
+      "group": "Generators",
+      "notes": "Killer and Survivor penalties use separate diminishing returns groups.",
+      "defaultOperation": "decrease",
+      "diminishingReturns": {
+        "group": "generator.repair.speed",
+        "roleSplit": "negative-action-speed-by-source-role",
+        "weights": [
+          1,
+          0.5,
+          0.25,
+          0.125,
+          0.05
+        ],
+        "repeatLast": true,
+        "directionBuckets": "separate"
+      }
+    },
+    {
+      "id": "regression-rate-up",
+      "mechanic": "generator.regression.rate",
+      "label": "Gen Regression Speed Bonus",
+      "group": "Generators",
+      "notes": "Continuous generator regression rate.",
+      "defaultOperation": "increase",
+      "diminishingReturns": {
+        "group": "generator.regression.rate",
+        "roleSplit": "shared",
+        "weights": [
+          1,
+          0.5,
+          0.25,
+          0.125,
+          0.05
+        ],
+        "repeatLast": true,
+        "directionBuckets": "separate"
+      }
+    },
+    {
+      "id": "regression-rate-down",
+      "mechanic": "generator.regression.rate",
+      "label": "Gen Regression Speed Penalty",
+      "group": "Generators",
+      "notes": "Reduction in the continuous generator regression rate.",
+      "defaultOperation": "decrease",
+      "diminishingReturns": {
+        "group": "generator.regression.rate",
+        "roleSplit": "shared",
+        "weights": [
+          1,
+          0.5,
+          0.25,
+          0.125,
+          0.05
+        ],
+        "repeatLast": true,
+        "directionBuckets": "separate"
+      }
+    },
+    {
+      "id": "regression-hit",
+      "mechanic": "generator.regression.instant",
+      "label": "Gen Explosion / Instant Regression",
+      "group": "Generators",
+      "notes": "Progress lost in a single event. Stacking depends on whether the effects trigger together.",
+      "defaultOperation": null,
+      "diminishingReturns": {
+        "group": "generator.regression.instant",
+        "roleSplit": "shared",
+        "weights": [
+          1,
+          0.5,
+          0.25,
+          0.125,
+          0.05
+        ],
+        "repeatLast": true,
+        "directionBuckets": "separate"
+      }
+    },
+    {
+      "id": "heal-up",
+      "mechanic": "survivor.heal.speed",
+      "label": "Healing Speed Bonus",
+      "group": "Healing and rescues",
+      "notes": "Check whether the bonus applies to self-healing, healing others or picking up a downed Survivor.",
+      "defaultOperation": "increase",
+      "diminishingReturns": {
+        "group": "survivor.heal.speed",
+        "roleSplit": "negative-action-speed-by-source-role",
+        "weights": [
+          1,
+          0.5,
+          0.25,
+          0.125,
+          0.05
+        ],
+        "repeatLast": true,
+        "directionBuckets": "separate"
+      }
+    },
+    {
+      "id": "heal-down",
+      "mechanic": "survivor.heal.speed",
+      "label": "Healing Speed Penalty",
+      "group": "Healing and rescues",
+      "notes": "Multiple applications of Mangled only apply one healing penalty.",
+      "defaultOperation": "decrease",
+      "diminishingReturns": {
+        "group": "survivor.heal.speed",
+        "roleSplit": "negative-action-speed-by-source-role",
+        "weights": [
+          1,
+          0.5,
+          0.25,
+          0.125,
+          0.05
+        ],
+        "repeatLast": true,
+        "directionBuckets": "separate"
+      }
+    },
+    {
+      "id": "recover",
+      "mechanic": "survivor.dying.recovery.speed",
+      "label": "Recovery Speed",
+      "group": "Healing and rescues",
+      "notes": "Recovery speed in the Dying State.",
+      "defaultOperation": null,
+      "diminishingReturns": {
+        "group": "survivor.dying.recovery.speed",
+        "roleSplit": "negative-action-speed-by-source-role",
+        "weights": [
+          1,
+          0.5,
+          0.25,
+          0.125,
+          0.05
+        ],
+        "repeatLast": true,
+        "directionBuckets": "separate"
+      }
+    },
+    {
+      "id": "unhook",
+      "mechanic": "hook.unhook.speed",
+      "label": "Unhook Speed",
+      "group": "Healing and rescues",
+      "notes": "Speed of unhooking yourself or another Survivor, depending on the perk.",
+      "defaultOperation": null,
+      "diminishingReturns": {
+        "group": "hook.unhook.speed",
+        "roleSplit": "negative-action-speed-by-source-role",
+        "weights": [
+          1,
+          0.5,
+          0.25,
+          0.125,
+          0.05
+        ],
+        "repeatLast": true,
+        "directionBuckets": "separate"
+      }
+    },
+    {
+      "id": "sabotage",
+      "mechanic": "hook.sabotage.speed",
+      "label": "Sabotage Speed",
+      "group": "Healing and rescues",
+      "notes": "Hook sabotage speed.",
+      "defaultOperation": null,
+      "diminishingReturns": {
+        "group": "hook.sabotage.speed",
+        "roleSplit": "negative-action-speed-by-source-role",
+        "weights": [
+          1,
+          0.5,
+          0.25,
+          0.125,
+          0.05
+        ],
+        "repeatLast": true,
+        "directionBuckets": "separate"
+      }
+    },
+    {
+      "id": "vault",
+      "mechanic": "vault.speed",
+      "label": "Vault Speed",
+      "group": "Chase and Killer actions",
+      "notes": "Applies to windows and pallets depending on the role, obstacle and vault type.",
+      "defaultOperation": null,
+      "diminishingReturns": {
+        "group": "vault.speed",
+        "roleSplit": "negative-action-speed-by-source-role",
+        "weights": [
+          1,
+          0.5,
+          0.25,
+          0.125,
+          0.05
+        ],
+        "repeatLast": true,
+        "directionBuckets": "separate"
+      }
+    },
+    {
+      "id": "break",
+      "mechanic": "object.break.speed",
+      "label": "Break / Damage Speed",
+      "group": "Chase and Killer actions",
+      "notes": "Time to break a pallet or wall or damage a generator.",
+      "defaultOperation": null,
+      "diminishingReturns": {
+        "group": "object.break.speed",
+        "roleSplit": "negative-action-speed-by-source-role",
+        "weights": [
+          1,
+          0.5,
+          0.25,
+          0.125,
+          0.05
+        ],
+        "repeatLast": true,
+        "directionBuckets": "separate"
+      }
+    },
+    {
+      "id": "pickup",
+      "mechanic": "killer.pickup.speed",
+      "label": "Pick-up Speed",
+      "group": "Chase and Killer actions",
+      "notes": "Time for the Killer to pick up a Survivor.",
+      "defaultOperation": null,
+      "diminishingReturns": {
+        "group": "killer.pickup.speed",
+        "roleSplit": "negative-action-speed-by-source-role",
+        "weights": [
+          1,
+          0.5,
+          0.25,
+          0.125,
+          0.05
+        ],
+        "repeatLast": true,
+        "directionBuckets": "separate"
+      }
+    },
+    {
+      "id": "drop",
+      "mechanic": "killer.drop.speed",
+      "label": "Drop Speed",
+      "group": "Chase and Killer actions",
+      "notes": "Time to drop a carried Survivor.",
+      "defaultOperation": null,
+      "diminishingReturns": {
+        "group": "killer.drop.speed",
+        "roleSplit": "negative-action-speed-by-source-role",
+        "weights": [
+          1,
+          0.5,
+          0.25,
+          0.125,
+          0.05
+        ],
+        "repeatLast": true,
+        "directionBuckets": "separate"
+      }
+    },
+    {
+      "id": "wiggle",
+      "mechanic": "survivor.wiggle.speed",
+      "label": "Wiggle Speed",
+      "group": "Chase and Killer actions",
+      "notes": "Speed at which the wiggle meter fills.",
+      "defaultOperation": null,
+      "diminishingReturns": {
+        "group": "survivor.wiggle.speed",
+        "roleSplit": "negative-action-speed-by-source-role",
+        "weights": [
+          1,
+          0.5,
+          0.25,
+          0.125,
+          0.05
+        ],
+        "repeatLast": true,
+        "directionBuckets": "separate"
+      }
+    },
+    {
+      "id": "wiggle-strength",
+      "mechanic": "survivor.wiggle.strength",
+      "label": "Wiggle Strength",
+      "group": "Chase and Killer actions",
+      "notes": "Strength of sideways movement caused by wiggling.",
+      "defaultOperation": null,
+      "diminishingReturns": {
+        "group": "survivor.wiggle.strength",
+        "roleSplit": "shared",
+        "weights": [
+          1,
+          0.5,
+          0.25,
+          0.125,
+          0.05
+        ],
+        "repeatLast": true,
+        "directionBuckets": "separate"
+      }
+    },
+    {
+      "id": "hook",
+      "mechanic": "killer.hook.speed",
+      "label": "Hooking Speed",
+      "group": "Chase and Killer actions",
+      "notes": "Time to place a Survivor on a hook.",
+      "defaultOperation": null,
+      "diminishingReturns": {
+        "group": "killer.hook.speed",
+        "roleSplit": "negative-action-speed-by-source-role",
+        "weights": [
+          1,
+          0.5,
+          0.25,
+          0.125,
+          0.05
+        ],
+        "repeatLast": true,
+        "directionBuckets": "separate"
+      }
+    },
+    {
+      "id": "terror",
+      "mechanic": "killer.terror-radius.size",
+      "label": "Terror Radius Size",
+      "group": "Chase and Killer actions",
+      "notes": "Terror Radius size. Transferring the radius and becoming Undetectable are separate mechanics.",
+      "defaultOperation": null,
+      "diminishingReturns": {
+        "group": "killer.terror-radius.size",
+        "roleSplit": "shared",
+        "weights": [
+          1,
+          0.5,
+          0.25,
+          0.125,
+          0.05
+        ],
+        "repeatLast": true,
+        "directionBuckets": "separate"
+      }
+    },
+    {
+      "id": "attack",
+      "mechanic": "killer.basic-attack.cooldown",
+      "label": "Basic Attack Cooldown",
+      "group": "Chase and Killer actions",
+      "notes": "Successful and missed basic attacks can have different modifiers.",
+      "defaultOperation": null,
+      "diminishingReturns": {
+        "group": "killer.basic-attack.cooldown",
+        "roleSplit": "shared",
+        "weights": [
+          1,
+          0.5,
+          0.25,
+          0.125,
+          0.05
+        ],
+        "repeatLast": true,
+        "directionBuckets": "separate"
+      }
+    },
+    {
+      "id": "lunge",
+      "mechanic": "killer.lunge.distance",
+      "label": "Lunge Attack Distance",
+      "group": "Chase and Killer actions",
+      "notes": "Change in lunge distance.",
+      "defaultOperation": null,
+      "diminishingReturns": {
+        "group": "killer.lunge.distance",
+        "roleSplit": "shared",
+        "weights": [
+          1,
+          0.5,
+          0.25,
+          0.125,
+          0.05
+        ],
+        "repeatLast": true,
+        "directionBuckets": "separate"
+      }
+    },
+    {
+      "id": "stun",
+      "mechanic": "killer.stun.recovery",
+      "label": "Stun Recovery",
+      "group": "Chase and Killer actions",
+      "notes": "Stun duration depends on the source of the stun.",
+      "defaultOperation": null,
+      "diminishingReturns": {
+        "group": "killer.stun.recovery",
+        "roleSplit": "shared",
+        "weights": [
+          1,
+          0.5,
+          0.25,
+          0.125,
+          0.05
+        ],
+        "repeatLast": true,
+        "directionBuckets": "separate"
+      }
+    },
+    {
+      "id": "movespeed",
+      "mechanic": "movement.speed",
+      "label": "Movement Speed",
+      "group": "Movement, status effects and tracks",
+      "notes": "Speed changes specific to walking, crouching or crawling.",
+      "defaultOperation": null,
+      "diminishingReturns": {
+        "group": "movement.speed",
+        "roleSplit": "shared",
+        "weights": [
+          1,
+          0.5,
+          0.25,
+          0.125,
+          0.05
+        ],
+        "repeatLast": true,
+        "directionBuckets": "separate"
+      }
+    },
+    {
+      "id": "haste",
+      "mechanic": "status.haste.strength",
+      "label": "Haste Strength",
+      "group": "Movement, status effects and tracks",
+      "notes": "Perks that grant Haste. Haste caps are flagged as exceptions.",
+      "defaultOperation": null,
+      "diminishingReturns": {
+        "group": "status.haste.strength",
+        "roleSplit": "shared",
+        "weights": [
+          1,
+          0.5,
+          0.25,
+          0.125,
+          0.05
+        ],
+        "repeatLast": true,
+        "directionBuckets": "separate"
+      }
+    },
+    {
+      "id": "hindered",
+      "mechanic": "status.hindered.strength",
+      "label": "Hindered Strength",
+      "group": "Movement, status effects and tracks",
+      "notes": "Movement speed reduction from Hindered.",
+      "defaultOperation": null,
+      "diminishingReturns": {
+        "group": "status.hindered.strength",
+        "roleSplit": "shared",
+        "weights": [
+          1,
+          0.5,
+          0.25,
+          0.125,
+          0.05
+        ],
+        "repeatLast": true,
+        "directionBuckets": "separate"
+      }
+    },
+    {
+      "id": "status",
+      "mechanic": "status.recovery.speed",
+      "label": "Status Effect Recovery",
+      "group": "Movement, status effects and tracks",
+      "notes": "Recovery from a negative status effect. Recovery while running requires a separate rule.",
+      "defaultOperation": null,
+      "diminishingReturns": {
+        "group": "status.recovery.speed",
+        "roleSplit": "shared",
+        "weights": [
+          1,
+          0.5,
+          0.25,
+          0.125,
+          0.05
+        ],
+        "repeatLast": true,
+        "directionBuckets": "separate"
+      }
+    },
+    {
+      "id": "footstep",
+      "mechanic": "sound.footsteps.volume",
+      "label": "Footstep Volume",
+      "group": "Movement, status effects and tracks",
+      "notes": "Footstep volume.",
+      "defaultOperation": null,
+      "diminishingReturns": {
+        "group": "sound.footsteps.volume",
+        "roleSplit": "shared",
+        "weights": [
+          1,
+          0.5,
+          0.25,
+          0.125,
+          0.05
+        ],
+        "repeatLast": true,
+        "directionBuckets": "separate"
+      }
+    },
+    {
+      "id": "breathing",
+      "mechanic": "sound.breathing.volume",
+      "label": "Breathing Volume",
+      "group": "Movement, status effects and tracks",
+      "notes": "Normal breathing volume.",
+      "defaultOperation": null,
+      "diminishingReturns": {
+        "group": "sound.breathing.volume",
+        "roleSplit": "shared",
+        "weights": [
+          1,
+          0.5,
+          0.25,
+          0.125,
+          0.05
+        ],
+        "repeatLast": true,
+        "directionBuckets": "separate"
+      }
+    },
+    {
+      "id": "grunts",
+      "mechanic": "sound.grunts.volume",
+      "label": "Grunts of Pain Volume",
+      "group": "Movement, status effects and tracks",
+      "notes": "Volume of an injured Survivor’s grunts of pain.",
+      "defaultOperation": null,
+      "diminishingReturns": {
+        "group": "sound.grunts.volume",
+        "roleSplit": "shared",
+        "weights": [
+          1,
+          0.5,
+          0.25,
+          0.125,
+          0.05
+        ],
+        "repeatLast": true,
+        "directionBuckets": "separate"
+      }
+    },
+    {
+      "id": "blood",
+      "mechanic": "tracks.blood.frequency",
+      "label": "Pools of Blood Frequency",
+      "group": "Movement, status effects and tracks",
+      "notes": "Frequency or suppression of blood pools. Complete suppression requires separate verification.",
+      "defaultOperation": null,
+      "diminishingReturns": {
+        "group": "tracks.blood.frequency",
+        "roleSplit": "shared",
+        "weights": [
+          1,
+          0.5,
+          0.25,
+          0.125,
+          0.05
+        ],
+        "repeatLast": true,
+        "directionBuckets": "separate"
+      }
+    },
+    {
+      "id": "scratch",
+      "mechanic": "tracks.scratch.duration",
+      "label": "Scratch Mark Duration",
+      "group": "Movement, status effects and tracks",
+      "notes": "How quickly Scratch Marks fade. Effects that hide them entirely are flagged.",
+      "defaultOperation": null,
+      "diminishingReturns": {
+        "group": "tracks.scratch.duration",
+        "roleSplit": "shared",
+        "weights": [
+          1,
+          0.5,
+          0.25,
+          0.125,
+          0.05
+        ],
+        "repeatLast": true,
+        "directionBuckets": "separate"
+      }
+    },
+    {
+      "id": "cleanse",
+      "mechanic": "totem.cleanse.speed",
+      "label": "Totem Cleansing Speed",
+      "group": "Objects and interactions",
+      "notes": "Totem cleansing speed.",
+      "defaultOperation": null,
+      "diminishingReturns": {
+        "group": "totem.cleanse.speed",
+        "roleSplit": "negative-action-speed-by-source-role",
+        "weights": [
+          1,
+          0.5,
+          0.25,
+          0.125,
+          0.05
+        ],
+        "repeatLast": true,
+        "directionBuckets": "separate"
+      }
+    },
+    {
+      "id": "bless",
+      "mechanic": "totem.bless.speed",
+      "label": "Totem Blessing Speed",
+      "group": "Objects and interactions",
+      "notes": "Totem blessing speed.",
+      "defaultOperation": null,
+      "diminishingReturns": {
+        "group": "totem.bless.speed",
+        "roleSplit": "negative-action-speed-by-source-role",
+        "weights": [
+          1,
+          0.5,
+          0.25,
+          0.125,
+          0.05
+        ],
+        "repeatLast": true,
+        "directionBuckets": "separate"
+      }
+    },
+    {
+      "id": "invocation",
+      "mechanic": "totem.invocation.speed",
+      "label": "Invocation Speed",
+      "group": "Objects and interactions",
+      "notes": "Basement invocation speed. Participation by other players requires a separate model.",
+      "defaultOperation": null,
+      "diminishingReturns": {
+        "group": "totem.invocation.speed",
+        "roleSplit": "negative-action-speed-by-source-role",
+        "weights": [
+          1,
+          0.5,
+          0.25,
+          0.125,
+          0.05
+        ],
+        "repeatLast": true,
+        "directionBuckets": "separate"
+      }
+    },
+    {
+      "id": "unlock",
+      "mechanic": "chest.unlock.speed",
+      "label": "Chest Unlock Speed",
+      "group": "Objects and interactions",
+      "notes": "Time to open a chest.",
+      "defaultOperation": null,
+      "diminishingReturns": {
+        "group": "chest.unlock.speed",
+        "roleSplit": "negative-action-speed-by-source-role",
+        "weights": [
+          1,
+          0.5,
+          0.25,
+          0.125,
+          0.05
+        ],
+        "repeatLast": true,
+        "directionBuckets": "separate"
+      }
+    },
+    {
+      "id": "rummage",
+      "mechanic": "chest.rummage.speed",
+      "label": "Chest Rummage Speed",
+      "group": "Objects and interactions",
+      "notes": "Speed of rummaging through an open chest.",
+      "defaultOperation": null,
+      "diminishingReturns": {
+        "group": "chest.rummage.speed",
+        "roleSplit": "negative-action-speed-by-source-role",
+        "weights": [
+          1,
+          0.5,
+          0.25,
+          0.125,
+          0.05
+        ],
+        "repeatLast": true,
+        "directionBuckets": "separate"
+      }
+    },
+    {
+      "id": "gate",
+      "mechanic": "exit-gate.open.speed",
+      "label": "Exit Gate Opening Speed",
+      "group": "Objects and interactions",
+      "notes": "Exit gate opening speed and separate changes to the base opening time.",
+      "defaultOperation": null,
+      "diminishingReturns": {
+        "group": "exit-gate.open.speed",
+        "roleSplit": "negative-action-speed-by-source-role",
+        "weights": [
+          1,
+          0.5,
+          0.25,
+          0.125,
+          0.05
+        ],
+        "repeatLast": true,
+        "directionBuckets": "separate"
+      }
+    },
+    {
+      "id": "skillbonus",
+      "mechanic": "skill-check.bonus",
+      "label": "Skill Check Bonus",
+      "group": "Skill Checks and luck",
+      "notes": "Changes the Skill Check bonus. Permanent progress is a separate effect.",
+      "defaultOperation": null,
+      "diminishingReturns": {
+        "group": "skill-check.bonus",
+        "roleSplit": "shared",
+        "weights": [
+          1,
+          0.5,
+          0.25,
+          0.125,
+          0.05
+        ],
+        "repeatLast": true,
+        "directionBuckets": "separate"
+      }
+    },
+    {
+      "id": "skillchance",
+      "mechanic": "skill-check.chance",
+      "label": "Skill Check Chance",
+      "group": "Skill Checks and luck",
+      "notes": "Chance of triggering a Skill Check. Positive modifiers are grouped by source role.",
+      "defaultOperation": null,
+      "diminishingReturns": {
+        "group": "skill-check.chance",
+        "roleSplit": "positive-by-source-role",
+        "weights": [
+          1,
+          0.5,
+          0.25,
+          0.125,
+          0.05
+        ],
+        "repeatLast": true,
+        "directionBuckets": "separate"
+      }
+    },
+    {
+      "id": "skillspeed",
+      "mechanic": "skill-check.rotation.speed",
+      "label": "Skill Check Speed",
+      "group": "Skill Checks and luck",
+      "notes": "Skill Check pointer speed.",
+      "defaultOperation": null,
+      "diminishingReturns": {
+        "group": "skill-check.rotation.speed",
+        "roleSplit": "shared",
+        "weights": [
+          1,
+          0.5,
+          0.25,
+          0.125,
+          0.05
+        ],
+        "repeatLast": true,
+        "directionBuckets": "separate"
+      }
+    },
+    {
+      "id": "skilldifficulty",
+      "mechanic": "skill-check.difficulty",
+      "label": "Skill Check Difficulty",
+      "group": "Skill Checks and luck",
+      "notes": "Skill Check zone size or another direct difficulty change. Replacing a Skill Check requires a separate rule.",
+      "defaultOperation": null,
+      "diminishingReturns": {
+        "group": "skill-check.difficulty",
+        "roleSplit": "shared",
+        "weights": [
+          1,
+          0.5,
+          0.25,
+          0.125,
+          0.05
+        ],
+        "repeatLast": true,
+        "directionBuckets": "separate"
+      }
+    },
+    {
+      "id": "skillpenalty",
+      "mechanic": "skill-check.penalty",
+      "label": "Skill Check Penalty",
+      "group": "Skill Checks and luck",
+      "notes": "Additional progress lost on a failed Skill Check.",
+      "defaultOperation": null,
+      "diminishingReturns": {
+        "group": "skill-check.penalty",
+        "roleSplit": "shared",
+        "weights": [
+          1,
+          0.5,
+          0.25,
+          0.125,
+          0.05
+        ],
+        "repeatLast": true,
+        "directionBuckets": "separate"
+      }
+    },
+    {
+      "id": "luck",
+      "mechanic": "survivor.luck",
+      "label": "Luck",
+      "group": "Skill Checks and luck",
+      "notes": "Luck modifier for self-unhook attempts.",
+      "defaultOperation": null,
+      "diminishingReturns": {
+        "group": "survivor.luck",
+        "roleSplit": "shared",
+        "weights": [
+          1,
+          0.5,
+          0.25,
+          0.125,
+          0.05
+        ],
+        "repeatLast": true,
+        "directionBuckets": "separate"
+      }
+    },
+    {
+      "id": "heal-regression",
+      "mechanic": "heal-regression",
+      "label": "Haemorrhage regression rate",
+      "group": "Healing and rescues",
+      "notes": "Haemorrhage regression rate.",
+      "defaultOperation": null,
+      "diminishingReturns": null
+    },
+    {
+      "id": "blind-duration",
+      "mechanic": "blind-duration",
+      "label": "Killer blindness duration",
+      "group": "Chase and Killer actions",
+      "notes": "Killer blindness duration.",
+      "defaultOperation": null,
+      "diminishingReturns": null
+    },
+    {
+      "id": "wiggle-pause",
+      "mechanic": "wiggle-pause",
+      "label": "Wiggle pause",
+      "group": "Chase and Killer actions",
+      "notes": "Wiggle pause.",
+      "defaultOperation": null,
+      "diminishingReturns": null
+    },
+    {
+      "id": "wiggle-progress",
+      "mechanic": "wiggle-progress",
+      "label": "Wiggle progress on landing",
+      "group": "Chase and Killer actions",
+      "notes": "Wiggle progress on landing.",
+      "defaultOperation": null,
+      "diminishingReturns": null
+    },
+    {
+      "id": "scratch-spawn",
+      "mechanic": "scratch-spawn",
+      "label": "Scratch Mark spawn chance",
+      "group": "Movement, status effects and tracks",
+      "notes": "Scratch Mark spawn chance.",
+      "defaultOperation": null,
+      "diminishingReturns": null
+    },
+    {
+      "id": "landing-stagger",
+      "mechanic": "landing-stagger",
+      "label": "Landing stagger duration",
+      "group": "Chase and Killer actions",
+      "notes": "Landing stagger duration.",
+      "defaultOperation": null,
+      "diminishingReturns": null
+    },
+    {
+      "id": "healing-transfer",
+      "mechanic": "healing-transfer",
+      "label": "Healing transferred to yourself",
+      "group": "Healing and rescues",
+      "notes": "Healing transferred to yourself.",
+      "defaultOperation": null,
+      "diminishingReturns": null
+    },
+    {
+      "id": "heal-progress",
+      "mechanic": "heal-progress",
+      "label": "Instant healing progress",
+      "group": "Healing and rescues",
+      "notes": "Instant healing progress.",
+      "defaultOperation": null,
+      "diminishingReturns": null
+    },
+    {
+      "id": "repair-noise",
+      "mechanic": "repair-noise",
+      "label": "Repair noise range",
+      "group": "Generators",
+      "notes": "Repair noise range.",
+      "defaultOperation": null,
+      "diminishingReturns": null
+    },
+    {
+      "id": "gen-charges",
+      "mechanic": "gen-charges",
+      "label": "Required generator charges",
+      "group": "Generators",
+      "notes": "Required generator charges.",
+      "defaultOperation": null,
+      "diminishingReturns": null
+    },
+    {
+      "id": "run-recovery",
+      "mechanic": "run-recovery",
+      "label": "Exhaustion recovery while running",
+      "group": "Movement, status effects and tracks",
+      "notes": "Exhaustion recovery while running.",
+      "defaultOperation": null,
+      "diminishingReturns": null
+    },
+    {
+      "id": "check-block",
+      "mechanic": "check-block",
+      "label": "Generator block on failure",
+      "group": "Skill Checks and luck",
+      "notes": "Generator block on failure.",
+      "defaultOperation": null,
+      "diminishingReturns": null
+    },
+    {
+      "id": "remote-regress",
+      "mechanic": "remote-regress",
+      "label": "Additional generators affected",
+      "group": "Generators",
+      "notes": "Additional generators affected.",
+      "defaultOperation": null,
+      "diminishingReturns": null
+    },
+    {
+      "id": "special-zone",
+      "mechanic": "special-zone",
+      "label": "Special Repair Skill Check zone",
+      "group": "Skill Checks and luck",
+      "notes": "Special Repair Skill Check zone.",
+      "defaultOperation": null,
+      "diminishingReturns": null
+    },
+    {
+      "id": "pallet-delay",
+      "mechanic": "pallet-delay",
+      "label": "Movement delay after dropping a pallet",
+      "group": "Chase and Killer actions",
+      "notes": "Movement delay after dropping a pallet.",
+      "defaultOperation": null,
+      "diminishingReturns": null
+    },
+    {
+      "id": "invocation-join",
+      "mechanic": "invocation-join",
+      "label": "Joining an Invocation",
+      "group": "Objects and interactions",
+      "notes": "Joining an Invocation.",
+      "defaultOperation": null,
+      "diminishingReturns": null
+    },
+    {
+      "id": "basement-escape",
+      "mechanic": "basement-escape",
+      "label": "Basement self-unhook chance",
+      "group": "Skill Checks and luck",
+      "notes": "Basement self-unhook chance.",
+      "defaultOperation": null,
+      "diminishingReturns": null
+    },
+    {
+      "id": "crawl-recovery",
+      "mechanic": "crawl-recovery",
+      "label": "Recovery while crawling",
+      "group": "Healing and rescues",
+      "notes": "Recovery while crawling.",
+      "defaultOperation": null,
+      "diminishingReturns": null
+    },
+    {
+      "id": "scream-suppression",
+      "mechanic": "scream-suppression",
+      "label": "Scream suppression",
+      "group": "Movement, status effects and tracks",
+      "notes": "Scream suppression.",
+      "defaultOperation": null,
+      "diminishingReturns": null
+    },
+    {
+      "id": "repair-sound-distance",
+      "mechanic": "repair-sound-distance",
+      "label": "Audible repair range",
+      "group": "Generators",
+      "notes": "Audible repair range.",
+      "defaultOperation": null,
+      "diminishingReturns": null
+    },
+    {
+      "id": "item-rarity",
+      "mechanic": "item-rarity",
+      "label": "Chance of finding rarer items",
+      "group": "Objects and interactions",
+      "notes": "Chance of finding rarer items.",
+      "defaultOperation": null,
+      "diminishingReturns": null
+    }
+  ]
+}

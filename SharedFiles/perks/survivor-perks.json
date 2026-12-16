@@ -908,7 +908,9 @@
     {
       "id": "DecisiveStrike",
       "name": "Decisive Strike",
-      "aliases": [],
+      "aliases": [
+        "Will to Live"
+      ],
       "role": "survivor",
       "characterId": "laurie-strode",
       "characterName": "Laurie Strode",
@@ -1815,7 +1817,9 @@
     {
       "id": "ObjectOfObsession",
       "name": "Object of Obsession",
-      "aliases": [],
+      "aliases": [
+        "Bound by Obsession"
+      ],
       "role": "survivor",
       "characterId": "laurie-strode",
       "characterName": "Laurie Strode",
@@ -2442,7 +2446,9 @@
     {
       "id": "SoleSurvivor",
       "name": "Sole Survivor",
-      "aliases": [],
+      "aliases": [
+        "Down to the Last"
+      ],
       "role": "survivor",
       "characterId": "laurie-strode",
       "characterName": "Laurie Strode",
@@ -3044,6 +3050,54 @@
       "origin": "unknown",
       "image": {
         "url": "https://deadbydaylight.wiki.gg/images/T_UI_iconsPerks_SalvationsCry.png",
+        "alternatives": [],
+        "local": null
+      },
+      "categories": [],
+      "description": null
+    },
+    {
+      "id": "S55P01",
+      "name": "Valkyrie's Rage",
+      "aliases": [],
+      "role": "survivor",
+      "characterId": null,
+      "characterName": "Sienna Shaw",
+      "origin": "character",
+      "image": {
+        "url": "https://deadbydaylight.wiki.gg/images/T_UI_iconsPerks_ValkyriesRage.png",
+        "alternatives": [],
+        "local": null
+      },
+      "categories": [],
+      "description": null
+    },
+    {
+      "id": "S55P02",
+      "name": "Shared Trauma",
+      "aliases": [],
+      "role": "survivor",
+      "characterId": null,
+      "characterName": "Sienna Shaw",
+      "origin": "character",
+      "image": {
+        "url": "https://deadbydaylight.wiki.gg/images/T_UI_iconsPerks_SharedTrauma.png",
+        "alternatives": [],
+        "local": null
+      },
+      "categories": [],
+      "description": null
+    },
+    {
+      "id": "S55P03",
+      "name": "Best Gift Ever",
+      "aliases": [],
+      "role": "survivor",
+      "characterId": null,
+      "characterName": "Sienna Shaw",
+      "origin": "character",
+      "image": {
+        "url": "https://deadbydaylight.wiki.gg/images/T_UI_iconsPerks_BestGiftEver.png",
         "alternatives": [],
         "local": null
       },

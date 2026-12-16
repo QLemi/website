@@ -1,0 +1,1952 @@
+{
+  "schemaVersion": 1,
+  "role": "killer",
+  "gameVersion": "10.3.2",
+  "entries": [
+    {
+      "perkId": "Agitation",
+      "effects": [
+        {
+          "id": "terror",
+          "type": "terror",
+          "operation": "increase",
+          "valueMode": "metres",
+          "valuesByTier": [
+            12,
+            12,
+            12
+          ],
+          "trigger": "While carrying a Survivor",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        },
+        {
+          "id": "haste",
+          "type": "haste",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            14,
+            16,
+            18
+          ],
+          "trigger": "While carrying a Survivor",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "K38P01",
+      "effects": [
+        {
+          "id": "lunge",
+          "type": "lunge",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            75,
+            75,
+            75
+          ],
+          "trigger": "After falling at least 1.25 m",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "Bamboozle",
+      "effects": [
+        {
+          "id": "vault",
+          "type": "vault",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            5,
+            10,
+            15
+          ],
+          "trigger": "When the Killer vaults",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "K34P03",
+      "effects": [
+        {
+          "id": "haste",
+          "type": "haste",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            5,
+            5,
+            5
+          ],
+          "trigger": "Within 16 m of a completed generator or while the effect lingers",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "Brutal_Strength",
+      "effects": [
+        {
+          "id": "break",
+          "type": "break",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            10,
+            15,
+            20
+          ],
+          "trigger": "When damaging a generator or breaking a pallet or wall",
+          "conditions": [
+            {
+              "fact": "killerBasicBreakOrDamage",
+              "operator": "eq",
+              "value": true
+            }
+          ],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "K27P02",
+      "effects": [
+        {
+          "id": "regression-rate-up",
+          "type": "regression-rate-up",
+          "operation": "increase",
+          "valueMode": "percentOfBase",
+          "valuesByTier": [
+            130,
+            140,
+            150
+          ],
+          "trigger": "After kicking a generator",
+          "conditions": [
+            {
+              "fact": "callOfBrineActive",
+              "operator": "eq",
+              "value": true
+            },
+            {
+              "fact": "generatorRegressing",
+              "operator": "eq",
+              "value": true
+            }
+          ],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "Coulrophobia",
+      "effects": [
+        {
+          "id": "heal-down",
+          "type": "heal-down",
+          "operation": "decrease",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            20,
+            25,
+            30
+          ],
+          "trigger": "While healing inside the Terror Radius",
+          "conditions": [
+            {
+              "fact": "insideTerrorRadius",
+              "operator": "eq",
+              "value": true
+            }
+          ],
+          "status": "ready",
+          "note": ""
+        },
+        {
+          "id": "skillspeed",
+          "type": "skillspeed",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            50,
+            50,
+            50
+          ],
+          "trigger": "Healing Skill Checks inside the Terror Radius",
+          "conditions": [
+            {
+              "fact": "insideTerrorRadius",
+              "operator": "eq",
+              "value": true
+            },
+            {
+              "fact": "action",
+              "operator": "eq",
+              "value": "heal"
+            }
+          ],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "K22P03",
+      "effects": [
+        {
+          "id": "lunge",
+          "type": "lunge",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            70,
+            75,
+            80
+          ],
+          "trigger": "When spending a token on a lunge",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "K36P03",
+      "effects": [
+        {
+          "id": "vault",
+          "type": "vault",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            15,
+            15,
+            15
+          ],
+          "trigger": "When the Killer vaults",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        },
+        {
+          "id": "attack",
+          "type": "attack",
+          "operation": "decrease",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            13,
+            14,
+            15
+          ],
+          "trigger": "Reduces the cooldown after a successful basic attack",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "drGroup": "attack.hit"
+        },
+        {
+          "id": "stun",
+          "type": "stun",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            15,
+            15,
+            15
+          ],
+          "trigger": "When stunned by a pallet",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        },
+        {
+          "id": "blind-duration",
+          "type": "blind-duration",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            15,
+            15,
+            15
+          ],
+          "trigger": "When blinded",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "Distressing",
+      "effects": [
+        {
+          "id": "repair-down",
+          "type": "repair-down",
+          "operation": "decrease",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            6,
+            7,
+            8
+          ],
+          "trigger": "When repairing inside the Terror Radius",
+          "conditions": [
+            {
+              "fact": "insideTerrorRadius",
+              "operator": "eq",
+              "value": true
+            }
+          ],
+          "status": "ready",
+          "note": ""
+        },
+        {
+          "id": "terror",
+          "type": "terror",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            30,
+            30,
+            30
+          ],
+          "trigger": "The Killer’s Terror Radius",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "Dying_Light",
+      "effects": [
+        {
+          "id": "repair-down",
+          "type": "repair-down",
+          "operation": "decrease",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            2,
+            2.5,
+            3
+          ],
+          "trigger": "Per token for non-Obsession Survivors while the Obsession is alive",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "minStacks": 0,
+          "maxStacks": 11,
+          "stackLabel": "Hook tokens",
+          "stackGroup": "culltheweak"
+        },
+        {
+          "id": "heal-down",
+          "type": "heal-down",
+          "operation": "decrease",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            2,
+            2.5,
+            3
+          ],
+          "trigger": "Per token for non-Obsession Survivors while the Obsession is alive",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "minStacks": 0,
+          "maxStacks": 11,
+          "stackLabel": "Hook tokens",
+          "stackGroup": "culltheweak"
+        },
+        {
+          "id": "unhook",
+          "type": "unhook",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            33,
+            33,
+            33
+          ],
+          "trigger": "Only the Obsession benefits when unhooking another Survivor",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        },
+        {
+          "id": "sabotage",
+          "type": "sabotage",
+          "operation": "decrease",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            2,
+            2.5,
+            3
+          ],
+          "trigger": "Per token for non-Obsession Survivors while the Obsession is alive",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "maxStacks": 11,
+          "minStacks": 0,
+          "stackLabel": "Hook tokens",
+          "stackGroup": "culltheweak"
+        },
+        {
+          "id": "heal-up",
+          "type": "heal-up",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            33,
+            33,
+            33
+          ],
+          "conditions": [],
+          "trigger": "Only the Obsession benefits when rescuing or healing others",
+          "note": "",
+          "status": "ready"
+        }
+      ]
+    },
+    {
+      "perkId": "Enduring",
+      "effects": [
+        {
+          "id": "stun",
+          "type": "stun",
+          "operation": "decrease",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            40,
+            45,
+            50
+          ],
+          "trigger": "When stunned by a pallet while not carrying a Survivor",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "K24P03",
+      "effects": [
+        {
+          "id": "regression-hit",
+          "type": "regression-hit",
+          "operation": "decrease",
+          "valueMode": "percentagePoints",
+          "valuesByTier": [
+            10,
+            10,
+            10
+          ],
+          "trigger": "The marked generator explodes when a Survivor is downed",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "stackingMode": "additive"
+        }
+      ]
+    },
+    {
+      "perkId": "FireUp",
+      "effects": [
+        {
+          "id": "vault",
+          "type": "vault",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            6,
+            7,
+            8
+          ],
+          "trigger": "Per completed generator",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "maxStacks": 5,
+          "minStacks": 0,
+          "stackLabel": "Completed generators",
+          "stackGroup": "fireup"
+        },
+        {
+          "id": "break",
+          "type": "break",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            6,
+            7,
+            8
+          ],
+          "trigger": "Per completed generator",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "maxStacks": 5,
+          "minStacks": 0,
+          "stackLabel": "Completed generators",
+          "stackGroup": "fireup"
+        },
+        {
+          "id": "pickup",
+          "type": "pickup",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            6,
+            7,
+            8
+          ],
+          "trigger": "Per completed generator",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "maxStacks": 5,
+          "minStacks": 0,
+          "stackLabel": "Completed generators",
+          "stackGroup": "fireup"
+        },
+        {
+          "id": "drop",
+          "type": "drop",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            6,
+            7,
+            8
+          ],
+          "trigger": "Per completed generator",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "maxStacks": 5,
+          "minStacks": 0,
+          "stackLabel": "Completed generators",
+          "stackGroup": "fireup"
+        }
+      ]
+    },
+    {
+      "perkId": "K32P02",
+      "effects": [
+        {
+          "id": "hindered",
+          "type": "hindered",
+          "operation": "decrease",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            20,
+            20,
+            20
+          ],
+          "trigger": "Another Survivor within 16 m of a downed Survivor",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "K39P02",
+      "effects": [
+        {
+          "id": "pickup",
+          "type": "pickup",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            4,
+            4,
+            4
+          ],
+          "trigger": "Per token gained when a Survivor takes damage",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "maxStacks": 8,
+          "maxStacksByTier": [
+            6,
+            7,
+            8
+          ],
+          "minStacks": 0,
+          "stackLabel": "Tokens",
+          "stackGroup": "foreverentwined"
+        },
+        {
+          "id": "drop",
+          "type": "drop",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            4,
+            4,
+            4
+          ],
+          "trigger": "Per token gained when a Survivor takes damage",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "maxStacks": 8,
+          "maxStacksByTier": [
+            6,
+            7,
+            8
+          ],
+          "minStacks": 0,
+          "stackLabel": "Tokens",
+          "stackGroup": "foreverentwined"
+        },
+        {
+          "id": "hook",
+          "type": "hook",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            4,
+            4,
+            4
+          ],
+          "trigger": "Per token gained when a Survivor takes damage",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "maxStacks": 8,
+          "maxStacksByTier": [
+            6,
+            7,
+            8
+          ],
+          "minStacks": 0,
+          "stackLabel": "Tokens",
+          "stackGroup": "foreverentwined"
+        }
+      ]
+    },
+    {
+      "perkId": "FurtiveChase",
+      "effects": [
+        {
+          "id": "terror",
+          "type": "terror",
+          "operation": "decrease",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            100,
+            100,
+            100
+          ],
+          "trigger": "Undetectable for 14/16/18 s after hooking the Obsession",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "label": "Terror Radius suppression",
+          "stackingMode": "additive"
+        },
+        {
+          "id": "haste",
+          "type": "haste",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            10,
+            10,
+            10
+          ],
+          "trigger": "After hooking the Obsession",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "K31P01",
+      "effects": [
+        {
+          "id": "haste",
+          "type": "haste",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            10,
+            10,
+            10
+          ],
+          "trigger": "After breaking a pallet or wall or damaging a generator while chasing the Obsession",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "K40P01",
+      "effects": [
+        {
+          "id": "regression-rate-up",
+          "type": "regression-rate-up",
+          "operation": "increase",
+          "valueMode": "percentOfBase",
+          "valuesByTier": [
+            150,
+            150,
+            150
+          ],
+          "trigger": "For 70/80/90 s after the marked generator is completed",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        },
+        {
+          "id": "attack",
+          "type": "attack",
+          "operation": "decrease",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            25,
+            25,
+            25
+          ],
+          "trigger": "Reduces the hit cooldown after the marked generator is completed",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "drGroup": "attack.hit"
+        }
+      ]
+    },
+    {
+      "perkId": "Hex_HuntressLullaby",
+      "effects": [
+        {
+          "id": "skilldifficulty",
+          "type": "skilldifficulty",
+          "operation": "decrease",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            14,
+            14,
+            14
+          ],
+          "trigger": "Per hook while the Hex is active. At five tokens the cue is silent.",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "minStacks": 0,
+          "maxStacks": 5,
+          "stackGroup": "lullaby",
+          "stackLabel": "Hook tokens",
+          "bonusAtMax": 30,
+          "drGroup": "skill-check.warning",
+          "label": "Skill Check audio warning time"
+        },
+        {
+          "id": "skillpenalty",
+          "type": "skillpenalty",
+          "operation": "increase",
+          "valueMode": "percentagePoints",
+          "valuesByTier": [
+            2,
+            4,
+            6
+          ],
+          "trigger": "When a basic Skill Check fails while the Hex is active",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "No_One_Escapes_Death",
+      "effects": [
+        {
+          "id": "haste",
+          "type": "haste",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            2,
+            3,
+            4
+          ],
+          "trigger": "While the Hex is active",
+          "conditions": [
+            {
+              "fact": "hexActive",
+              "operator": "eq",
+              "value": true
+            }
+          ],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "K39P01",
+      "effects": [
+        {
+          "id": "hindered",
+          "type": "hindered",
+          "operation": "decrease",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            5,
+            5,
+            5
+          ],
+          "trigger": "After a basic attack hits while the Hex is active",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        },
+        {
+          "id": "vault",
+          "type": "vault",
+          "operation": "decrease",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            10,
+            10,
+            10
+          ],
+          "trigger": "Survivor vaults for 10/12.5/15 s after a basic hit while the Hex is active",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "target": "survivor"
+        }
+      ]
+    },
+    {
+      "perkId": "K26P03",
+      "effects": [
+        {
+          "id": "repair-down",
+          "type": "repair-down",
+          "operation": "decrease",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            1,
+            2,
+            3
+          ],
+          "trigger": "First rekindled Totem gives a 20% penalty. Each additional Totem increases it.",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "minStacks": 0,
+          "maxStacks": 5,
+          "stackLabel": "Rekindled Totems",
+          "stackGroup": "hexpentimento",
+          "initialValue": 20
+        },
+        {
+          "id": "heal-down",
+          "type": "heal-down",
+          "operation": "decrease",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            1,
+            2,
+            3
+          ],
+          "trigger": "First rekindled Totem gives a 20% penalty. Each additional Totem increases it.",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "minStacks": 0,
+          "maxStacks": 5,
+          "stackLabel": "Rekindled Totems",
+          "stackGroup": "hexpentimento",
+          "initialValue": 20
+        }
+      ]
+    },
+    {
+      "perkId": "Hex_Ruin",
+      "effects": [
+        {
+          "id": "regression-rate-up",
+          "type": "regression-rate-up",
+          "operation": "increase",
+          "valueMode": "percentOfBase",
+          "valuesByTier": [
+            100,
+            125,
+            150
+          ],
+          "trigger": "Automatic regression starts when repairs stop",
+          "conditions": [
+            {
+              "fact": "hexActive",
+              "operator": "eq",
+              "value": true
+            },
+            {
+              "fact": "generatorBeingRepaired",
+              "operator": "eq",
+              "value": false
+            }
+          ],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "K43P01",
+      "effects": [
+        {
+          "id": "hindered",
+          "type": "hindered",
+          "operation": "decrease",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            11,
+            12,
+            13
+          ],
+          "trigger": "Within range after breaking a pallet during a chase while the Hex is active",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "Hex_Thrill_Of_The_Hunt",
+      "effects": [
+        {
+          "id": "cleanse",
+          "type": "cleanse",
+          "operation": "decrease",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            8,
+            9,
+            10
+          ],
+          "trigger": "Per remaining Totem while the Hex is active",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "minStacks": 0,
+          "maxStacks": 5,
+          "stackGroup": "thrill",
+          "stackLabel": "Remaining Totems",
+          "defaultStacks": 5
+        },
+        {
+          "id": "bless",
+          "type": "bless",
+          "operation": "decrease",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            8,
+            9,
+            10
+          ],
+          "trigger": "Per remaining Totem while the Hex is active",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "minStacks": 0,
+          "maxStacks": 5,
+          "stackGroup": "thrill",
+          "stackLabel": "Remaining Totems",
+          "defaultStacks": 5
+        }
+      ]
+    },
+    {
+      "perkId": "K44P02",
+      "effects": [
+        {
+          "id": "haste",
+          "type": "haste",
+          "operation": "cap",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            25,
+            20,
+            15
+          ],
+          "trigger": "Limits Haste for running Survivors while the Hex is active",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "target": "survivor",
+          "label": "Running Haste limit"
+        }
+      ]
+    },
+    {
+      "perkId": "K37P01",
+      "effects": [
+        {
+          "id": "repair-down",
+          "type": "repair-down",
+          "operation": "decrease",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            27,
+            30,
+            33
+          ],
+          "trigger": "While the Hex affects the Obsession",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "Iron_Grasp",
+      "effects": [
+        {
+          "id": "wiggle",
+          "type": "wiggle",
+          "operation": "decrease",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            10,
+            11,
+            12
+          ],
+          "trigger": "While the carried Survivor wiggles",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        },
+        {
+          "id": "wiggle-strength",
+          "type": "wiggle-strength",
+          "operation": "decrease",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            75,
+            75,
+            75
+          ],
+          "trigger": "Wiggle strength of the carried Survivor",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "K44P03",
+      "effects": [
+        {
+          "id": "regression-rate-up",
+          "type": "regression-rate-up",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            2,
+            2,
+            2
+          ],
+          "trigger": "Per charge left after the kick. Set generator progress in the comparison below.",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "minStacks": 0,
+          "maxStacks": 90,
+          "stackLabel": "Generator charges",
+          "stackGroup": "laywaste"
+        }
+      ]
+    },
+    {
+      "perkId": "K31P03",
+      "effects": [
+        {
+          "id": "heal-down",
+          "type": "heal-down",
+          "operation": "decrease",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            20,
+            25,
+            30
+          ],
+          "trigger": "For 60 s after unhooking a Survivor",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "K32P03",
+      "effects": [
+        {
+          "id": "haste",
+          "type": "haste",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            8,
+            8,
+            8
+          ],
+          "trigger": "After the marked generator is completed",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "MadGrit",
+      "effects": [
+        {
+          "id": "attack",
+          "type": "attack",
+          "operation": "decrease",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            100,
+            100,
+            100
+          ],
+          "trigger": "When a basic attack misses while carrying a Survivor",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "drGroup": "attack.miss"
+        },
+        {
+          "id": "wiggle-pause",
+          "type": "wiggle-pause",
+          "operation": "increase",
+          "valueMode": "seconds",
+          "valuesByTier": [
+            2,
+            3,
+            4
+          ],
+          "trigger": "Per successful hit on another Survivor while carrying",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "K27P03",
+      "effects": [
+        {
+          "id": "check-block",
+          "type": "check-block",
+          "operation": "increase",
+          "valueMode": "seconds",
+          "valuesByTier": [
+            16,
+            18,
+            20
+          ],
+          "trigger": "At 90% progress, failing a continuous Skill Check or stopping repairs blocks that generator once",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "MonitorAndAbuse",
+      "effects": [
+        {
+          "id": "terror",
+          "type": "terror",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            5,
+            10,
+            15
+          ],
+          "trigger": "During a chase",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "exclusiveGroup": "monitor"
+        },
+        {
+          "id": "terror-calm",
+          "type": "terror",
+          "operation": "decrease",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            15,
+            20,
+            25
+          ],
+          "conditions": [],
+          "trigger": "Outside a chase",
+          "note": "",
+          "status": "ready",
+          "exclusiveGroup": "monitor"
+        }
+      ]
+    },
+    {
+      "perkId": "K22P02",
+      "effects": [
+        {
+          "id": "remote-regress",
+          "type": "remote-regress",
+          "operation": "increase",
+          "valueMode": "count",
+          "valuesByTier": [
+            4,
+            4,
+            4
+          ],
+          "trigger": "Up to four other generators start regressing or trigger a difficult Skill Check if being repaired",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        },
+        {
+          "id": "special-zone",
+          "type": "special-zone",
+          "operation": "set",
+          "valueMode": "percentagePoints",
+          "valuesByTier": [
+            5,
+            5,
+            5
+          ],
+          "trigger": "Only Survivors repairing the additional generators receive a check",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "GeneratorOvercharge",
+      "effects": [
+        {
+          "id": "regression-rate-up",
+          "type": "regression-rate-up",
+          "operation": "increase",
+          "valueMode": "percentOfBase",
+          "valuesByTier": [
+            130,
+            130,
+            130
+          ],
+          "trigger": "After a kick, regression increases from 85% to 130% of the base rate over 30 s.",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        },
+        {
+          "id": "regression-rate-down",
+          "type": "regression-rate-down",
+          "operation": "decrease",
+          "valueMode": null,
+          "valuesByTier": null,
+          "trigger": "",
+          "conditions": [],
+          "status": "review",
+          "note": ""
+        },
+        {
+          "id": "regression-hit",
+          "type": "regression-hit",
+          "operation": null,
+          "valueMode": null,
+          "valuesByTier": null,
+          "trigger": "",
+          "conditions": [],
+          "status": "review",
+          "note": "Indirect effect or interaction pending review."
+        },
+        {
+          "id": "skillpenalty",
+          "type": "skillpenalty",
+          "operation": "increase",
+          "valueMode": "percentagePoints",
+          "valuesByTier": [
+            2,
+            3,
+            4
+          ],
+          "trigger": "When the Survivor fails the Skill Check on the damaged generator",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        },
+        {
+          "id": "special-zone",
+          "type": "special-zone",
+          "operation": "set",
+          "valueMode": "percentagePoints",
+          "valuesByTier": [
+            7,
+            6,
+            5
+          ],
+          "trigger": "The next Survivor interacting with the damaged generator receives a check",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "Play_With_Your_Food",
+      "effects": [
+        {
+          "id": "haste",
+          "type": "haste",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            3,
+            4,
+            5
+          ],
+          "trigger": "Per token gained after ending a chase with the Obsession",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "maxStacks": 3,
+          "minStacks": 0,
+          "stackLabel": "Tokens",
+          "stackGroup": "seehowtheyrun"
+        }
+      ]
+    },
+    {
+      "perkId": "pop_goes_the_weasel",
+      "effects": [
+        {
+          "id": "regression-hit",
+          "type": "regression-hit",
+          "operation": "decrease",
+          "valueMode": "percentagePoints",
+          "valuesByTier": [
+            15,
+            15,
+            15
+          ],
+          "trigger": "Extra progress lost when kicking a generator after a hook. The comparison adds the base kick loss separately.",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "stackingMode": "additive"
+        }
+      ]
+    },
+    {
+      "perkId": "K43P03",
+      "effects": [
+        {
+          "id": "haste",
+          "type": "haste",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            1,
+            1,
+            1
+          ],
+          "trigger": "Per token after a blind or pallet stun",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "maxStacks": 13,
+          "minStacks": 0,
+          "stackLabel": "Tokens",
+          "stackGroup": "rampage"
+        }
+      ]
+    },
+    {
+      "perkId": "K33P02",
+      "effects": [
+        {
+          "id": "haste",
+          "type": "haste",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            5,
+            5,
+            5
+          ],
+          "trigger": "After injuring a Survivor with a basic attack",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "K41P01",
+      "effects": [
+        {
+          "id": "hook",
+          "type": "hook",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            4,
+            4,
+            4
+          ],
+          "trigger": "For each different Survivor hooked",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "maxStacks": 4,
+          "minStacks": 0,
+          "stackLabel": "Different Survivors hooked",
+          "stackGroup": "ravenous"
+        },
+        {
+          "id": "haste",
+          "type": "haste",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            4,
+            4,
+            4
+          ],
+          "trigger": "While carrying a Survivor, per different Survivor hooked",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "maxStacks": 4,
+          "minStacks": 0,
+          "stackLabel": "Different Survivors hooked",
+          "stackGroup": "ravenous"
+        }
+      ]
+    },
+    {
+      "perkId": "RememberMe",
+      "effects": [
+        {
+          "id": "gate",
+          "type": "gate",
+          "operation": "increase",
+          "valueMode": "seconds",
+          "valuesByTier": [
+            6,
+            6,
+            6
+          ],
+          "trigger": "Per health state lost by the Obsession. Does not affect the Obsession.",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "minStacks": 0,
+          "maxStacks": 5,
+          "stackLabel": "Tokens",
+          "stackGroup": "rememberme",
+          "maxStacksByTier": [
+            3,
+            4,
+            5
+          ],
+          "label": "Extra gate opening time"
+        }
+      ]
+    },
+    {
+      "perkId": "Save_The_Best_For_Last",
+      "effects": [
+        {
+          "id": "attack",
+          "type": "attack",
+          "operation": "decrease",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            5,
+            5,
+            5
+          ],
+          "trigger": "Hit cooldown per token",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "maxStacks": 8,
+          "drGroup": "attack.hit",
+          "maxStacksByTier": [
+            6,
+            7,
+            8
+          ],
+          "minStacks": 0,
+          "stackLabel": "Tokens",
+          "stackGroup": "keepthemwaiting"
+        }
+      ]
+    },
+    {
+      "perkId": "K25P03",
+      "effects": [
+        {
+          "id": "repair-down",
+          "type": "repair-down",
+          "operation": "decrease",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            7,
+            8,
+            9
+          ],
+          "trigger": "After being fully healed following a Scourge Hook rescue, until injured again",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        },
+        {
+          "id": "heal-down",
+          "type": "heal-down",
+          "operation": "decrease",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            7,
+            8,
+            9
+          ],
+          "trigger": "After being fully healed following a Scourge Hook rescue, until injured again",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "K26P02",
+      "effects": [
+        {
+          "id": "regression-hit",
+          "type": "regression-hit",
+          "operation": "decrease",
+          "valueMode": "percentagePoints",
+          "valuesByTier": [
+            10,
+            15,
+            20
+          ],
+          "trigger": "The first time each Survivor is placed on a Scourge Hook",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "stackingMode": "additive"
+        }
+      ]
+    },
+    {
+      "perkId": "Shadowborn",
+      "effects": [
+        {
+          "id": "haste",
+          "type": "haste",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            6,
+            8,
+            10
+          ],
+          "trigger": "For 10 s after being blinded",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "Sloppy_Butcher",
+      "effects": [
+        {
+          "id": "heal-down",
+          "type": "heal-down",
+          "operation": "decrease",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            20,
+            20,
+            20
+          ],
+          "trigger": "Healing a Survivor affected by Mangled after a basic hit for 70/80/90 s",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        },
+        {
+          "id": "blood",
+          "type": "blood",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            50,
+            75,
+            100
+          ],
+          "trigger": "Frequency of blood pools after a basic attack",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "drGroup": "blood.frequency"
+        },
+        {
+          "id": "heal-regression",
+          "type": "heal-regression",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            25,
+            25,
+            25
+          ],
+          "trigger": "While healing is interrupted during Haemorrhage",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "Stridor",
+      "effects": [
+        {
+          "id": "breathing",
+          "type": "breathing",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            15,
+            20,
+            25
+          ],
+          "trigger": "Survivor breathing volume",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        },
+        {
+          "id": "grunts",
+          "type": "grunts",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            30,
+            40,
+            50
+          ],
+          "trigger": "Grunts of pain volume",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "K29P01",
+      "effects": [
+        {
+          "id": "vault",
+          "type": "vault",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            30,
+            35,
+            40
+          ],
+          "trigger": "On the first eligible vault while active",
+          "conditions": [
+            {
+              "fact": "superiorAnatomyActive",
+              "operator": "eq",
+              "value": true
+            }
+          ],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "Surge",
+      "effects": [
+        {
+          "id": "regression-hit",
+          "type": "regression-hit",
+          "operation": "decrease",
+          "valueMode": "percentagePoints",
+          "valuesByTier": [
+            6,
+            7,
+            8
+          ],
+          "trigger": "Generators within 32 m of a Survivor downed by a basic attack",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "stackingMode": "additive"
+        }
+      ]
+    },
+    {
+      "perkId": "Thanatophobia",
+      "effects": [
+        {
+          "id": "repair-down",
+          "type": "repair-down",
+          "operation": "decrease",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            1,
+            1.5,
+            2
+          ],
+          "trigger": "Per injured, downed or hooked Survivor. All four grant an extra 12 percentage points.",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "minStacks": 0,
+          "maxStacks": 4,
+          "stackLabel": "Injured, dying or hooked Survivors",
+          "stackGroup": "thanatophobia",
+          "bonusAtMax": 12
+        },
+        {
+          "id": "sabotage",
+          "type": "sabotage",
+          "operation": "decrease",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            1,
+            1.5,
+            2
+          ],
+          "trigger": "Per injured, downed or hooked Survivor. All four grant an extra 12 percentage points.",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "maxStacks": 4,
+          "bonusAtMax": 12,
+          "minStacks": 0,
+          "stackLabel": "Injured, dying or hooked Survivors",
+          "stackGroup": "thanatophobia"
+        },
+        {
+          "id": "cleanse",
+          "type": "cleanse",
+          "operation": "decrease",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            1,
+            1.5,
+            2
+          ],
+          "trigger": "Per injured, downed or hooked Survivor. All four grant an extra 12 percentage points.",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "maxStacks": 4,
+          "bonusAtMax": 12,
+          "minStacks": 0,
+          "stackLabel": "Injured, dying or hooked Survivors",
+          "stackGroup": "thanatophobia"
+        }
+      ]
+    },
+    {
+      "perkId": "K35P01",
+      "effects": [
+        {
+          "id": "haste",
+          "type": "haste",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            5,
+            5,
+            5
+          ],
+          "trigger": "After vaulting a window while the perk is active",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "Unnerving_Presence",
+      "effects": [
+        {
+          "id": "skillchance",
+          "type": "skillchance",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            10,
+            10,
+            10
+          ],
+          "trigger": "Inside the Terror Radius",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        },
+        {
+          "id": "skilldifficulty",
+          "type": "skilldifficulty",
+          "operation": "decrease",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            40,
+            50,
+            60
+          ],
+          "trigger": "Good Skill Check zone size inside the Terror Radius",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "Unrelenting",
+      "effects": [
+        {
+          "id": "attack",
+          "type": "attack",
+          "operation": "decrease",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            30,
+            35,
+            40
+          ],
+          "trigger": "Cooldown after a missed basic attack",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "drGroup": "attack.miss"
+        },
+        {
+          "id": "attack-hit",
+          "type": "attack",
+          "operation": "decrease",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            10,
+            10,
+            10
+          ],
+          "conditions": [],
+          "trigger": "After a successful basic attack",
+          "note": "",
+          "status": "ready",
+          "drGroup": "attack.hit"
+        }
+      ]
+    },
+    {
+      "perkId": "Whispers",
+      "effects": [
+        {
+          "id": "haste",
+          "type": "haste",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            7,
+            7,
+            7
+          ],
+          "trigger": "When no Survivors are in range",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "K45P03",
+      "effects": [
+        {
+          "id": "haste",
+          "type": "haste",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            10,
+            10,
+            10
+          ],
+          "trigger": "For 10 or 15 s after a kick, depending on the random effect",
+          "conditions": [
+            {
+              "fact": "funnyBusinessHasteActive",
+              "operator": "eq",
+              "value": true
+            }
+          ],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "Monstrous_Shrine",
+      "effects": [
+        {
+          "id": "effect-cb2a3678-d802-4b8e-8440-a9c815814ee5",
+          "type": "regression-rate-up",
+          "operation": "increase",
+          "valueMode": "percentOfBase",
+          "valuesByTier": [
+            200,
+            200,
+            200
+          ],
+          "trigger": "While at least 24 m from a Survivor on a Scourge Hook and for 20/25/30 s after the unhook",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    }
+  ]
+}

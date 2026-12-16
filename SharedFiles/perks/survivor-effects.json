@@ -1,0 +1,2922 @@
+{
+  "schemaVersion": 1,
+  "role": "survivor",
+  "gameVersion": "10.3.2",
+  "entries": [
+    {
+      "perkId": "Adrenaline",
+      "effects": [
+        {
+          "id": "haste",
+          "type": "haste",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            50,
+            50,
+            50
+          ],
+          "trigger": "For 4 s after Adrenaline activates",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "S24P01",
+      "effects": [
+        {
+          "id": "rummage",
+          "type": "rummage",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            40,
+            60,
+            80
+          ],
+          "trigger": "When rummaging through an open chest",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "Babysitter",
+      "effects": [
+        {
+          "id": "haste",
+          "type": "haste",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            10,
+            10,
+            10
+          ],
+          "trigger": "After being unhooked by the perk holder",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        },
+        {
+          "id": "scratch",
+          "type": "scratch",
+          "operation": "decrease",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            100,
+            100,
+            100
+          ],
+          "trigger": "For 20/25/30 s after being unhooked by the perk holder",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "label": "Scratch Mark suppression",
+          "stackingMode": "additive"
+        },
+        {
+          "id": "blood",
+          "type": "blood",
+          "operation": "decrease",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            100,
+            100,
+            100
+          ],
+          "trigger": "For 20/25/30 s after being unhooked by the perk holder",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "label": "Blood pool suppression",
+          "stackingMode": "additive"
+        }
+      ]
+    },
+    {
+      "perkId": "S36P01",
+      "effects": [
+        {
+          "id": "haste",
+          "type": "haste",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            50,
+            50,
+            50
+          ],
+          "trigger": "When starting to run after picking up a teammate",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "S50P01",
+      "effects": [
+        {
+          "id": "hindered",
+          "type": "hindered",
+          "operation": "decrease",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            50,
+            50,
+            50
+          ],
+          "trigger": "After triggering a window trap",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "Balanced_Landing",
+      "effects": [
+        {
+          "id": "haste",
+          "type": "haste",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            50,
+            50,
+            50
+          ],
+          "trigger": "For 3 s after falling at least 1.25 m",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        },
+        {
+          "id": "landing-stagger",
+          "type": "landing-stagger",
+          "operation": "decrease",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            75,
+            75,
+            75
+          ],
+          "trigger": "After a qualifying fall while not Exhausted",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "S42P02",
+      "effects": [
+        {
+          "id": "skillbonus",
+          "type": "skillbonus",
+          "operation": "increase",
+          "valueMode": "percentagePoints",
+          "valuesByTier": [
+            1,
+            1,
+            1
+          ],
+          "trigger": "Adds flat progress to Good and Great basic Skill Checks. Rolling 1 gives no bonus.",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "maxStacks": 3,
+          "minStacks": 0,
+          "stackLabel": "D20 roll",
+          "stackGroup": "bardicinspiration"
+        }
+      ]
+    },
+    {
+      "perkId": "S33P01",
+      "effects": [
+        {
+          "id": "heal-up",
+          "type": "heal-up",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            40,
+            45,
+            50
+          ],
+          "trigger": "After the perk holder heals you",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        },
+        {
+          "id": "cleanse",
+          "type": "cleanse",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            40,
+            45,
+            50
+          ],
+          "conditions": [],
+          "trigger": "After the perk holder heals you",
+          "note": "",
+          "status": "ready"
+        },
+        {
+          "id": "bless",
+          "type": "bless",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            40,
+            45,
+            50
+          ],
+          "conditions": [],
+          "trigger": "After the perk holder heals you",
+          "note": "",
+          "status": "ready"
+        },
+        {
+          "id": "unlock",
+          "type": "unlock",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            40,
+            45,
+            50
+          ],
+          "conditions": [],
+          "trigger": "After the perk holder heals you",
+          "note": "",
+          "status": "ready"
+        }
+      ]
+    },
+    {
+      "perkId": "S27P01",
+      "effects": [
+        {
+          "id": "grunts",
+          "type": "grunts",
+          "operation": "decrease",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            100,
+            100,
+            100
+          ],
+          "trigger": "While healing",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "stackingMode": "additive"
+        },
+        {
+          "id": "skillpenalty",
+          "type": "skillpenalty",
+          "operation": "set",
+          "valueMode": "percentagePoints",
+          "valuesByTier": [
+            3,
+            2,
+            1
+          ],
+          "trigger": "Replaces the base loss on a failed Healing Skill Check",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "label": "Healing Skill Check base loss"
+        }
+      ]
+    },
+    {
+      "perkId": "BoilOver",
+      "effects": [
+        {
+          "id": "wiggle-strength",
+          "type": "wiggle-strength",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            60,
+            70,
+            80
+          ],
+          "trigger": "While wiggling",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        },
+        {
+          "id": "wiggle-progress",
+          "type": "wiggle-progress",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            33,
+            33,
+            33
+          ],
+          "trigger": "When the carrying Killer drops from a height, based on current wiggle progress",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "S28P02",
+      "effects": [
+        {
+          "id": "heal-up",
+          "type": "heal-up",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            50,
+            75,
+            100
+          ],
+          "trigger": "While healing another Survivor without a Med-Kit inside the Boon’s range",
+          "conditions": [
+            {
+              "fact": "healingOtherSurvivor",
+              "operator": "eq",
+              "value": true
+            },
+            {
+              "fact": "usingMedKit",
+              "operator": "eq",
+              "value": false
+            },
+            {
+              "fact": "healerInBoonRange",
+              "operator": "eq",
+              "value": true
+            }
+          ],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "S30P03",
+      "effects": [
+        {
+          "id": "haste",
+          "type": "haste",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            3,
+            3,
+            3
+          ],
+          "trigger": "Within the Totem’s range or while the effect lingers",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "S29P03",
+      "effects": [
+        {
+          "id": "recover",
+          "type": "recover",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            90,
+            95,
+            100
+          ],
+          "trigger": "While recovering from the Dying State inside the Boon’s range",
+          "conditions": [
+            {
+              "fact": "survivorDowned",
+              "operator": "eq",
+              "value": true
+            },
+            {
+              "fact": "survivorInBoonRange",
+              "operator": "eq",
+              "value": true
+            }
+          ],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "S40P02",
+      "effects": [
+        {
+          "id": "bless",
+          "type": "bless",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            150,
+            175,
+            200
+          ],
+          "trigger": "While your Totem is active",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "S28P03",
+      "effects": [
+        {
+          "id": "scratch",
+          "type": "scratch",
+          "operation": "decrease",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            100,
+            100,
+            100
+          ],
+          "trigger": "Within the Boon area or while its effect lingers",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "label": "Scratch Mark suppression",
+          "stackingMode": "additive"
+        }
+      ]
+    },
+    {
+      "perkId": "S54P03",
+      "effects": [
+        {
+          "id": "repair-up",
+          "type": "repair-up",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            8,
+            9,
+            10
+          ],
+          "trigger": "When repairing a generator inside the Boon’s range",
+          "conditions": [
+            {
+              "fact": "generatorInBoonRange",
+              "operator": "eq",
+              "value": true
+            }
+          ],
+          "status": "ready",
+          "note": ""
+        },
+        {
+          "id": "regression-rate-down",
+          "type": "regression-rate-down",
+          "operation": "decrease",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            50,
+            50,
+            50
+          ],
+          "trigger": "Within the active Boon’s range",
+          "conditions": [
+            {
+              "fact": "generatorInBoonRange",
+              "operator": "eq",
+              "value": true
+            },
+            {
+              "fact": "generatorRegressing",
+              "operator": "eq",
+              "value": true
+            }
+          ],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "Botany_Knowledge",
+      "effects": [
+        {
+          "id": "heal-up",
+          "type": "heal-up",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            30,
+            40,
+            50
+          ],
+          "trigger": "While healing",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "Breakout",
+      "effects": [
+        {
+          "id": "wiggle",
+          "type": "wiggle",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            25,
+            25,
+            25
+          ],
+          "trigger": "Within range of a Survivor with Breakout active",
+          "conditions": [
+            {
+              "fact": "breakoutWiggleActive",
+              "operator": "eq",
+              "value": true
+            }
+          ],
+          "status": "ready",
+          "note": ""
+        },
+        {
+          "id": "haste",
+          "type": "haste",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            6,
+            8,
+            10
+          ],
+          "trigger": "Near the Killer while they carry another Survivor",
+          "conditions": [
+            {
+              "fact": "breakoutHasteActive",
+              "operator": "eq",
+              "value": true
+            }
+          ],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "BuckleUp",
+      "effects": [
+        {
+          "id": "haste",
+          "type": "haste",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            50,
+            50,
+            50
+          ],
+          "trigger": "After recovering from the Dying State",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        },
+        {
+          "id": "scratch",
+          "type": "scratch",
+          "operation": "decrease",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            100,
+            100,
+            100
+          ],
+          "trigger": "For 3/4/5 s after recovering from the Dying State",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "label": "Scratch Mark suppression",
+          "stackingMode": "additive"
+        }
+      ]
+    },
+    {
+      "perkId": "Calm_Spirit",
+      "effects": [
+        {
+          "id": "breathing",
+          "type": "breathing",
+          "operation": null,
+          "valueMode": null,
+          "valuesByTier": null,
+          "trigger": "",
+          "conditions": [],
+          "status": "review",
+          "note": "Indirect effect or interaction pending review."
+        },
+        {
+          "id": "cleanse",
+          "type": "cleanse",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            23,
+            24,
+            25
+          ],
+          "trigger": "During the selected action",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        },
+        {
+          "id": "bless",
+          "type": "bless",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            23,
+            24,
+            25
+          ],
+          "trigger": "During the selected action",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        },
+        {
+          "id": "unlock",
+          "type": "unlock",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            23,
+            24,
+            25
+          ],
+          "trigger": "During the selected action",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        },
+        {
+          "id": "scream-suppression",
+          "type": "scream-suppression",
+          "operation": "decrease",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            100,
+            100,
+            100
+          ],
+          "trigger": "Suppresses screams from any cause",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "S40P01",
+      "effects": [
+        {
+          "id": "haste",
+          "type": "haste",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            50,
+            50,
+            50
+          ],
+          "trigger": "While using a flashlight",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        },
+        {
+          "id": "hindered",
+          "type": "hindered",
+          "operation": "decrease",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            20,
+            20,
+            20
+          ],
+          "trigger": "After blinding the Killer",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "S39P02",
+      "effects": [
+        {
+          "id": "hindered",
+          "type": "hindered",
+          "operation": "decrease",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            50,
+            50,
+            50
+          ],
+          "trigger": "After a trapped pallet is broken",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "S47P02",
+      "effects": [
+        {
+          "id": "grunts",
+          "type": "grunts",
+          "operation": "decrease",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            100,
+            100,
+            100
+          ],
+          "trigger": "For injured or dying Survivors in range after activation",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "stackingMode": "additive"
+        },
+        {
+          "id": "blood",
+          "type": "blood",
+          "operation": "decrease",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            100,
+            100,
+            100
+          ],
+          "trigger": "After activation, for injured or dying Survivors within 24 m for 10/12.5/15 s",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "label": "Blood pool suppression",
+          "stackingMode": "additive"
+        },
+        {
+          "id": "scratch",
+          "type": "scratch",
+          "operation": "decrease",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            100,
+            100,
+            100
+          ],
+          "trigger": "After activation, for injured or dying Survivors within 24 m for 10/12.5/15 s",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "label": "Scratch Mark suppression",
+          "stackingMode": "additive"
+        }
+      ]
+    },
+    {
+      "perkId": "S26P01",
+      "effects": [
+        {
+          "id": "cleanse",
+          "type": "cleanse",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            25,
+            25,
+            25
+          ],
+          "trigger": "For the starting token and each Totem cleansed",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "maxStacks": 5,
+          "minStacks": 1,
+          "stackLabel": "Tokens including the starting token",
+          "stackGroup": "counterforce"
+        }
+      ]
+    },
+    {
+      "perkId": "Dance_with_me",
+      "effects": [
+        {
+          "id": "scratch",
+          "type": "scratch",
+          "operation": "decrease",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            100,
+            100,
+            100
+          ],
+          "trigger": "For 5 s after a rushed vault or locker exit",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "label": "Scratch Mark suppression",
+          "stackingMode": "additive"
+        }
+      ]
+    },
+    {
+      "perkId": "S40P03",
+      "effects": [
+        {
+          "id": "skillchance",
+          "type": "skillchance",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            6,
+            8,
+            10
+          ],
+          "trigger": "While injured",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        },
+        {
+          "id": "skillpenalty",
+          "type": "skillpenalty",
+          "operation": "decrease",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            50,
+            50,
+            50
+          ],
+          "trigger": "Failed repair or healing Skill Checks while injured",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "label": "Failed Skill Check loss reduction",
+          "stackingMode": "additive"
+        }
+      ]
+    },
+    {
+      "perkId": "S24P02",
+      "effects": [
+        {
+          "id": "scratch",
+          "type": "scratch",
+          "operation": "decrease",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            100,
+            100,
+            100
+          ],
+          "trigger": "For 5 s after faking a locker entry",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "label": "Scratch Mark suppression",
+          "stackingMode": "additive"
+        },
+        {
+          "id": "blood",
+          "type": "blood",
+          "operation": "decrease",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            100,
+            100,
+            100
+          ],
+          "trigger": "For 5 s after faking a locker entry",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "label": "Blood pool suppression",
+          "stackingMode": "additive"
+        }
+      ]
+    },
+    {
+      "perkId": "Deja_Vu",
+      "effects": [
+        {
+          "id": "repair-up",
+          "type": "repair-up",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            4,
+            5,
+            6
+          ],
+          "trigger": "While repairing a highlighted generator",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "DesperateMeasures",
+      "effects": [
+        {
+          "id": "heal-up",
+          "type": "heal-up",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            16,
+            18,
+            20
+          ],
+          "trigger": "Per injured, downed or hooked Survivor",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "minStacks": 0,
+          "maxStacks": 4,
+          "stackLabel": "Injured, dying or hooked Survivors",
+          "stackGroup": "desperatemeasures"
+        },
+        {
+          "id": "unhook",
+          "type": "unhook",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            16,
+            18,
+            20
+          ],
+          "trigger": "Per injured, downed or hooked Survivor",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "maxStacks": 4,
+          "minStacks": 0,
+          "stackLabel": "Injured, dying or hooked Survivors",
+          "stackGroup": "desperatemeasures"
+        }
+      ]
+    },
+    {
+      "perkId": "S46P01",
+      "effects": [
+        {
+          "id": "heal-up",
+          "type": "heal-up",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            30,
+            35,
+            40
+          ],
+          "trigger": "Per hook stage of the Survivor being healed",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "minStacks": 0,
+          "maxStacks": 2,
+          "stackLabel": "Hook stages of the Survivor being healed",
+          "stackGroup": "donoharm"
+        },
+        {
+          "id": "skillbonus",
+          "type": "skillbonus",
+          "operation": "increase",
+          "valueMode": "percentagePoints",
+          "valuesByTier": [
+            3,
+            3,
+            3
+          ],
+          "trigger": "Great basic Skill Checks while healing another Survivor, per hook stage of that Survivor.",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "minStacks": 0,
+          "maxStacks": 2,
+          "stackLabel": "Hook stages of the Survivor being healed",
+          "stackGroup": "donoharm"
+        },
+        {
+          "id": "skillchance",
+          "type": "skillchance",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            5,
+            5,
+            5
+          ],
+          "trigger": "While healing, per hook stage of the Survivor being healed",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "maxStacks": 2,
+          "minStacks": 0,
+          "stackLabel": "Hook stages of the Survivor being healed",
+          "stackGroup": "donoharm"
+        }
+      ]
+    },
+    {
+      "perkId": "S38P01",
+      "effects": [
+        {
+          "id": "haste",
+          "type": "haste",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            25,
+            25,
+            25
+          ],
+          "trigger": "During the speed boost from Dramaturgy",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "S46P02",
+      "effects": [
+        {
+          "id": "haste",
+          "type": "haste",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            25,
+            25,
+            25
+          ],
+          "trigger": "A teammate in range after a Protection Hit",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "S30P02",
+      "effects": [
+        {
+          "id": "heal-up",
+          "type": "heal-up",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            30,
+            35,
+            40
+          ],
+          "trigger": "When healing others",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "S25P01",
+      "effects": [
+        {
+          "id": "skillbonus",
+          "type": "gen-charges",
+          "operation": "decrease",
+          "valueMode": "charges",
+          "valuesByTier": [
+            5,
+            5,
+            5
+          ],
+          "trigger": "On a Great Repair Skill Check, consume all unhook tokens",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "minStacks": 0,
+          "maxStacks": 3,
+          "stackLabel": "Tokens",
+          "stackGroup": "fasttrack",
+          "maxStacksByTier": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "perkId": "S43P01",
+      "effects": [
+        {
+          "id": "vault",
+          "type": "vault",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            20,
+            20,
+            20
+          ],
+          "trigger": "When fast vaulting while healthy",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "S52P03",
+      "effects": [
+        {
+          "id": "pallet-delay",
+          "type": "pallet-delay",
+          "operation": "decrease",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            50,
+            50,
+            50
+          ],
+          "trigger": "While in chase or inside the Terror Radius",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "Fixated",
+      "effects": [
+        {
+          "id": "movespeed",
+          "type": "movespeed",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            10,
+            15,
+            20
+          ],
+          "trigger": "While walking",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "drGroup": "movement.walk"
+        }
+      ]
+    },
+    {
+      "perkId": "S35P02",
+      "effects": [
+        {
+          "id": "repair-up",
+          "type": "repair-up",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            10,
+            10,
+            10
+          ],
+          "trigger": "After completing a generator with another Survivor",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "S54P01",
+      "effects": [
+        {
+          "id": "haste",
+          "type": "haste",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            5,
+            5,
+            5
+          ],
+          "trigger": "For 2 s per completed generator after finishing repairs",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "maxStacks": 5,
+          "minStacks": 1,
+          "stackLabel": "Completed generators",
+          "stackGroup": "fruitsofyourlabor",
+          "extraPerStack": 0
+        },
+        {
+          "id": "heal-progress",
+          "type": "heal-progress",
+          "operation": "increase",
+          "valueMode": "percentagePoints",
+          "valuesByTier": [
+            10,
+            15,
+            20
+          ],
+          "trigger": "Per completed generator when you finish repairing one",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "minStacks": 1,
+          "maxStacks": 5,
+          "stackGroup": "fruitsofyourlabor",
+          "stackLabel": "Completed generators"
+        }
+      ]
+    },
+    {
+      "perkId": "S49P03",
+      "effects": [
+        {
+          "id": "status",
+          "type": "status",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            5,
+            7.5,
+            10
+          ],
+          "trigger": "While recovering from Exhaustion",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        },
+        {
+          "id": "scratch",
+          "type": "scratch",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            50,
+            50,
+            50
+          ],
+          "trigger": "Scratch Marks fade faster while Exhausted",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "Hope",
+      "effects": [
+        {
+          "id": "haste",
+          "type": "haste",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            3,
+            4,
+            5
+          ],
+          "trigger": "After completing generators",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "S33P03",
+      "effects": [
+        {
+          "id": "skillbonus",
+          "type": "skillbonus",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            10,
+            20,
+            30
+          ],
+          "trigger": "Increases the base Great Skill Check reward per token. The first Great starts at zero tokens.",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "minStacks": 0,
+          "maxStacks": 6,
+          "stackLabel": "Tokens before the check",
+          "stackGroup": "hyperfocus",
+          "defaultStacks": 0
+        },
+        {
+          "id": "skillchance",
+          "type": "skillchance",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            4,
+            4,
+            4
+          ],
+          "trigger": "Per token earned from Great Skill Checks",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "maxStacks": 6,
+          "minStacks": 0,
+          "stackLabel": "Tokens before the check",
+          "stackGroup": "hyperfocus",
+          "defaultStacks": 0
+        },
+        {
+          "id": "skillspeed",
+          "type": "skillspeed",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            4,
+            4,
+            4
+          ],
+          "trigger": "Per token earned from Great Skill Checks",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "maxStacks": 6,
+          "minStacks": 0,
+          "stackLabel": "Tokens before the check",
+          "stackGroup": "hyperfocus",
+          "defaultStacks": 0
+        }
+      ]
+    },
+    {
+      "perkId": "S45P01",
+      "effects": [
+        {
+          "id": "invocation-join",
+          "type": "invocation-join",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            100,
+            100,
+            100
+          ],
+          "trigger": "While joining another Survivor with this Invocation equipped",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "stackingMode": "additive"
+        }
+      ]
+    },
+    {
+      "perkId": "S41P01",
+      "effects": [
+        {
+          "id": "invocation",
+          "type": "gen-charges",
+          "operation": "decrease",
+          "valueMode": "charges",
+          "valuesByTier": [
+            8,
+            9,
+            10
+          ],
+          "trigger": "On all generators after completing the Invocation",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        },
+        {
+          "id": "invocation-join",
+          "type": "invocation-join",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            100,
+            100,
+            100
+          ],
+          "trigger": "While joining another Survivor with this Invocation equipped",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "stackingMode": "additive"
+        }
+      ]
+    },
+    {
+      "perkId": "Iron_Will",
+      "effects": [
+        {
+          "id": "grunts",
+          "type": "grunts",
+          "operation": "decrease",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            80,
+            90,
+            100
+          ],
+          "trigger": "While injured and not Exhausted",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "Leader",
+      "effects": [
+        {
+          "id": "heal-up",
+          "type": "heal-up",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            20,
+            25,
+            30
+          ],
+          "trigger": "Another Survivor within Leader’s range or while its bonus lingers",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        },
+        {
+          "id": "unhook",
+          "type": "unhook",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            20,
+            25,
+            30
+          ],
+          "trigger": "Another Survivor within Leader’s range or while its bonus lingers",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        },
+        {
+          "id": "sabotage",
+          "type": "sabotage",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            20,
+            25,
+            30
+          ],
+          "trigger": "Another Survivor within Leader’s range or while its bonus lingers",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        },
+        {
+          "id": "cleanse",
+          "type": "cleanse",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            20,
+            25,
+            30
+          ],
+          "trigger": "Another Survivor within Leader’s range or while its bonus lingers",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        },
+        {
+          "id": "bless",
+          "type": "bless",
+          "operation": null,
+          "valueMode": null,
+          "valuesByTier": null,
+          "trigger": "",
+          "conditions": [],
+          "status": "review",
+          "note": "Indirect effect or interaction pending review."
+        },
+        {
+          "id": "unlock",
+          "type": "unlock",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            20,
+            25,
+            30
+          ],
+          "trigger": "Another Survivor within Leader’s range or while its bonus lingers",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        },
+        {
+          "id": "gate",
+          "type": "gate",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            20,
+            25,
+            30
+          ],
+          "trigger": "Another Survivor within Leader’s range or while its bonus lingers",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "S39P03",
+      "effects": [
+        {
+          "id": "footstep",
+          "type": "footstep",
+          "operation": "decrease",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            100,
+            100,
+            100
+          ],
+          "trigger": "While healthy and running with the perk available",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "Lightweight",
+      "effects": [
+        {
+          "id": "scratch",
+          "type": "scratch",
+          "operation": "decrease",
+          "valueMode": "seconds",
+          "valuesByTier": [
+            3,
+            4,
+            5
+          ],
+          "trigger": "Reduces how long Scratch Marks remain visible",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "drGroup": "scratch.time"
+        },
+        {
+          "id": "scratch-spawn",
+          "type": "scratch-spawn",
+          "operation": "decrease",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            60,
+            60,
+            60
+          ],
+          "trigger": "While running",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "Lithe",
+      "effects": [
+        {
+          "id": "haste",
+          "type": "haste",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            50,
+            50,
+            50
+          ],
+          "trigger": "For 3 s after a medium or fast vault",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "LuckyBreak",
+      "effects": [
+        {
+          "id": "footstep",
+          "type": "footstep",
+          "operation": null,
+          "valueMode": null,
+          "valuesByTier": null,
+          "trigger": "",
+          "conditions": [],
+          "status": "review",
+          "note": "Indirect effect or interaction pending review."
+        },
+        {
+          "id": "blood",
+          "type": "blood",
+          "operation": "decrease",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            100,
+            100,
+            100
+          ],
+          "trigger": "While injured with time remaining",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "label": "Blood pool suppression",
+          "stackingMode": "additive"
+        },
+        {
+          "id": "scratch",
+          "type": "scratch",
+          "operation": "decrease",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            100,
+            100,
+            100
+          ],
+          "trigger": "While injured with time remaining",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "label": "Scratch Mark suppression",
+          "stackingMode": "additive"
+        }
+      ]
+    },
+    {
+      "perkId": "S37P02",
+      "effects": [
+        {
+          "id": "haste",
+          "type": "haste",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            3,
+            3,
+            3
+          ],
+          "trigger": "While running with Deep Wound",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "NoMither",
+      "effects": [
+        {
+          "id": "recover",
+          "type": "recover",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            15,
+            20,
+            25
+          ],
+          "trigger": "While in the Dying State",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        },
+        {
+          "id": "grunts",
+          "type": "grunts",
+          "operation": "decrease",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            100,
+            100,
+            100
+          ],
+          "trigger": "While injured",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        },
+        {
+          "id": "blood",
+          "type": "blood",
+          "operation": "decrease",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            100,
+            100,
+            100
+          ],
+          "trigger": "While injured",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "label": "Blood pool suppression",
+          "stackingMode": "additive"
+        }
+      ]
+    },
+    {
+      "perkId": "No_One_Left_Behind",
+      "effects": [
+        {
+          "id": "heal-up",
+          "type": "heal-up",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            80,
+            90,
+            100
+          ],
+          "trigger": "When helping another Survivor after all generators are completed",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        },
+        {
+          "id": "unhook",
+          "type": "unhook",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            80,
+            90,
+            100
+          ],
+          "trigger": "When helping another Survivor after all generators are completed",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        },
+        {
+          "id": "haste",
+          "type": "haste",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            10,
+            10,
+            10
+          ],
+          "trigger": "After being unhooked during the endgame",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "ObjectOfObsession",
+      "effects": [
+        {
+          "id": "repair-up",
+          "type": "repair-up",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            8,
+            9,
+            10
+          ],
+          "trigger": "While the Killer reads your aura",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        },
+        {
+          "id": "heal-up",
+          "type": "heal-up",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            8,
+            9,
+            10
+          ],
+          "trigger": "While the Killer reads your aura",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        },
+        {
+          "id": "cleanse",
+          "type": "cleanse",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            8,
+            9,
+            10
+          ],
+          "conditions": [],
+          "trigger": "While the Killer reads your aura",
+          "note": "",
+          "status": "ready"
+        }
+      ]
+    },
+    {
+      "perkId": "S29P01",
+      "effects": [
+        {
+          "id": "haste",
+          "type": "haste",
+          "operation": "increase",
+          "valueMode": "seconds",
+          "valuesByTier": [
+            2,
+            2,
+            2
+          ],
+          "trigger": "Extends the sprint after taking damage without changing its speed",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "drGroup": "sprint.duration",
+          "stackingMode": "additive",
+          "label": "Post-hit sprint duration"
+        }
+      ]
+    },
+    {
+      "perkId": "S31P03",
+      "effects": [
+        {
+          "id": "repair-up",
+          "type": "repair-up",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            8,
+            9,
+            10
+          ],
+          "trigger": "After cleansing or blessing a Totem until you lose a health state. Select 2 for a Hex Totem.",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "minStacks": 1,
+          "maxStacks": 2,
+          "stackLabel": "Totem multiplier",
+          "stackGroup": "overzealous"
+        }
+      ]
+    },
+    {
+      "perkId": "Pharmacy",
+      "effects": [
+        {
+          "id": "unlock",
+          "type": "unlock",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            75,
+            100,
+            125
+          ],
+          "trigger": "When searching a chest",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        },
+        {
+          "id": "rummage",
+          "type": "rummage",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            75,
+            100,
+            125
+          ],
+          "trigger": "When searching a chest",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "Plunderers_Instinct",
+      "effects": [
+        {
+          "id": "unlock",
+          "type": "unlock",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            150,
+            175,
+            200
+          ],
+          "trigger": "While unlocking a chest",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        },
+        {
+          "id": "item-rarity",
+          "type": "item-rarity",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            50,
+            50,
+            50
+          ],
+          "trigger": "When searching chests",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "Poised",
+      "effects": [
+        {
+          "id": "scratch",
+          "type": "scratch",
+          "operation": "decrease",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            100,
+            100,
+            100
+          ],
+          "trigger": "For 20/25/30 s after a generator is completed",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "label": "Scratch Mark suppression",
+          "stackingMode": "additive"
+        }
+      ]
+    },
+    {
+      "perkId": "Prove_Thyself",
+      "effects": [
+        {
+          "id": "repair-up",
+          "type": "repair-up",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            6,
+            8,
+            10
+          ],
+          "trigger": "For each other Survivor within 4 m",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "minStacks": 0,
+          "maxStacks": 3,
+          "stackLabel": "Other Survivors in range",
+          "stackGroup": "provethyself"
+        }
+      ]
+    },
+    {
+      "perkId": "S34P03",
+      "effects": [
+        {
+          "id": "repair-up",
+          "type": "repair-up",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            3,
+            4,
+            5
+          ],
+          "trigger": "Other Survivors while the perk holder is in chase",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "Resilience",
+      "effects": [
+        {
+          "id": "repair-up",
+          "type": "repair-up",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            7,
+            8,
+            9
+          ],
+          "trigger": "While injured",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        },
+        {
+          "id": "heal-up",
+          "type": "heal-up",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            7,
+            8,
+            9
+          ],
+          "trigger": "While injured",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        },
+        {
+          "id": "unhook",
+          "type": "unhook",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            7,
+            8,
+            9
+          ],
+          "trigger": "While injured",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        },
+        {
+          "id": "sabotage",
+          "type": "sabotage",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            7,
+            8,
+            9
+          ],
+          "trigger": "While injured",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        },
+        {
+          "id": "vault",
+          "type": "vault",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            7,
+            8,
+            9
+          ],
+          "trigger": "While injured",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        },
+        {
+          "id": "cleanse",
+          "type": "cleanse",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            7,
+            8,
+            9
+          ],
+          "trigger": "While injured",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        },
+        {
+          "id": "bless",
+          "type": "bless",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            7,
+            8,
+            9
+          ],
+          "trigger": "While injured",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        },
+        {
+          "id": "unlock",
+          "type": "unlock",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            7,
+            8,
+            9
+          ],
+          "trigger": "While injured",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        },
+        {
+          "id": "gate",
+          "type": "gate",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            7,
+            8,
+            9
+          ],
+          "trigger": "While injured",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "S26P02",
+      "effects": [
+        {
+          "id": "heal-up",
+          "type": "heal-progress",
+          "operation": "increase",
+          "valueMode": "percentagePoints",
+          "valuesByTier": [
+            50,
+            60,
+            70
+          ],
+          "trigger": "After being unhooked",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "S37P03",
+      "effects": [
+        {
+          "id": "repair-down",
+          "type": "repair-down",
+          "operation": "decrease",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            50,
+            50,
+            50
+          ],
+          "trigger": "For 40/35/30 s after recharging a Toolbox",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "Self_Care",
+      "effects": [
+        {
+          "id": "heal-down",
+          "type": "heal-down",
+          "operation": "decrease",
+          "valueMode": "percentOfBase",
+          "valuesByTier": [
+            25,
+            30,
+            35
+          ],
+          "trigger": "Self-healing without a Med-Kit. Sets the base speed for Self-Care only.",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "Slippery_Meat",
+      "effects": [
+        {
+          "id": "unhook",
+          "type": "unhook",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            65,
+            70,
+            75
+          ],
+          "trigger": "When another Survivor unhooks you",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        },
+        {
+          "id": "haste",
+          "type": "haste",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            7,
+            7,
+            7
+          ],
+          "trigger": "After being unhooked",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        },
+        {
+          "id": "luck",
+          "type": "luck",
+          "operation": null,
+          "valueMode": null,
+          "valuesByTier": null,
+          "trigger": "",
+          "conditions": [],
+          "status": "review",
+          "note": "Indirect effect or interaction pending review."
+        }
+      ]
+    },
+    {
+      "perkId": "S25P02",
+      "effects": [
+        {
+          "id": "haste",
+          "type": "haste",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            50,
+            50,
+            50
+          ],
+          "trigger": "For 4 s after stunning the Killer with a pallet",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "SoleSurvivor",
+      "effects": [
+        {
+          "id": "gate",
+          "type": "gate",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            10,
+            10,
+            10
+          ],
+          "trigger": "Other Survivors open gates faster per hook or generator token",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "minStacks": 0,
+          "maxStacks": 6,
+          "stackGroup": "solesurvivor",
+          "stackLabel": "Hook and repair tokens"
+        }
+      ]
+    },
+    {
+      "perkId": "Solidarity",
+      "effects": [
+        {
+          "id": "heal-up",
+          "type": "healing-transfer",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            65,
+            70,
+            75
+          ],
+          "trigger": "While injured and healing another Survivor",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "Sprint_Burst",
+      "effects": [
+        {
+          "id": "haste",
+          "type": "haste",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            50,
+            50,
+            50
+          ],
+          "trigger": "When you start running",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "StakeOut",
+      "effects": [
+        {
+          "id": "skillbonus",
+          "type": "skillbonus",
+          "operation": "increase",
+          "valueMode": "percentagePoints",
+          "valuesByTier": [
+            4,
+            4,
+            4
+          ],
+          "trigger": "On a special Skill Check that consumes a token",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "S36P03",
+      "effects": [
+        {
+          "id": "scratch",
+          "type": "scratch",
+          "operation": "decrease",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            100,
+            100,
+            100
+          ],
+          "trigger": "While both teammates remain in range after healing",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "label": "Scratch Mark suppression",
+          "stackingMode": "additive"
+        }
+      ]
+    },
+    {
+      "perkId": "S50P03",
+      "effects": [
+        {
+          "id": "skilldifficulty",
+          "type": "skilldifficulty",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            15,
+            20,
+            25
+          ],
+          "trigger": "Good Skill Check zone size per teammate working with you",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "maxStacks": 3,
+          "minStacks": 0,
+          "stackLabel": "Other Survivors on the generator",
+          "stackGroup": "teamworkfullcircuit"
+        },
+        {
+          "id": "repair-up",
+          "type": "repair-up",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            5,
+            5,
+            5
+          ],
+          "trigger": "While repairing with at least one teammate",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "minStacks": 0,
+          "maxStacks": 3,
+          "stackGroup": "teamworkfullcircuit",
+          "stackLabel": "Other Survivors on the generator",
+          "extraPerStack": 0
+        }
+      ]
+    },
+    {
+      "perkId": "S35P03",
+      "effects": [
+        {
+          "id": "haste",
+          "type": "haste",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            5,
+            5,
+            5
+          ],
+          "trigger": "After healing while your teammate stays in range",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "S51P03",
+      "effects": [
+        {
+          "id": "repair-up",
+          "type": "repair-up",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            5,
+            5,
+            5
+          ],
+          "trigger": "While repairing with at least one teammate",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "minStacks": 0,
+          "maxStacks": 3,
+          "stackGroup": "softspoken",
+          "stackLabel": "Other Survivors on the generator",
+          "extraPerStack": 0
+        },
+        {
+          "id": "repair-noise",
+          "type": "repair-noise",
+          "operation": "decrease",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            15,
+            20,
+            25
+          ],
+          "trigger": "Per teammate repairing with you",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "minStacks": 0,
+          "maxStacks": 3,
+          "stackGroup": "softspoken",
+          "stackLabel": "Other Survivors on the generator"
+        }
+      ]
+    },
+    {
+      "perkId": "Technician",
+      "effects": [
+        {
+          "id": "skillpenalty",
+          "type": "skillpenalty",
+          "operation": "increase",
+          "valueMode": "percentagePoints",
+          "valuesByTier": [
+            4,
+            3,
+            2
+          ],
+          "trigger": "On a failed repair Skill Check",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        },
+        {
+          "id": "repair-sound-distance",
+          "type": "repair-sound-distance",
+          "operation": "decrease",
+          "valueMode": "metres",
+          "valuesByTier": [
+            16,
+            16,
+            16
+          ],
+          "trigger": "While repairing a generator",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "Tenacity",
+      "effects": [
+        {
+          "id": "movespeed",
+          "type": "movespeed",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            30,
+            40,
+            50
+          ],
+          "trigger": "While crawling",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "drGroup": "movement.crawl"
+        },
+        {
+          "id": "grunts",
+          "type": "grunts",
+          "operation": "decrease",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            75,
+            75,
+            75
+          ],
+          "trigger": "While in the Dying State",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        },
+        {
+          "id": "crawl-recovery",
+          "type": "crawl-recovery",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            100,
+            100,
+            100
+          ],
+          "trigger": "While crawling, recover at your normal recovery rate",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "This_Is_Not_Happening",
+      "effects": [
+        {
+          "id": "skilldifficulty",
+          "type": "skilldifficulty",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            150,
+            175,
+            200
+          ],
+          "trigger": "Good Skill Check zone size",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "SelfSufficient",
+      "effects": [
+        {
+          "id": "recover",
+          "type": "recover",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            25,
+            30,
+            35
+          ],
+          "trigger": "While recovering from the Dying State",
+          "conditions": [
+            {
+              "fact": "survivorDowned",
+              "operator": "eq",
+              "value": true
+            }
+          ],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "Up_The_Ante",
+      "effects": [
+        {
+          "id": "luck",
+          "type": "luck",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            1,
+            2,
+            3
+          ],
+          "trigger": "Per other living Survivor",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "maxStacks": 3,
+          "minStacks": 0,
+          "stackLabel": "Other living Survivors",
+          "stackGroup": "uptheante"
+        }
+      ]
+    },
+    {
+      "perkId": "Urban_Evasion",
+      "effects": [
+        {
+          "id": "movespeed",
+          "type": "movespeed",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            90,
+            95,
+            100
+          ],
+          "trigger": "While crouching",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "drGroup": "movement.crouch"
+        }
+      ]
+    },
+    {
+      "perkId": "Vigil",
+      "effects": [
+        {
+          "id": "status",
+          "type": "status",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            20,
+            25,
+            30
+          ],
+          "trigger": "While recovering from Exhaustion within range",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "WakeUp",
+      "effects": [
+        {
+          "id": "gate",
+          "type": "gate",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            8,
+            9,
+            10
+          ],
+          "trigger": "Once the gates are powered, select the number of living Survivors including yourself.",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "maxStacks": 4,
+          "extraPerStack": 20,
+          "minStacks": 1,
+          "stackLabel": "Living Survivors including you",
+          "stackGroup": "wakeup"
+        }
+      ]
+    },
+    {
+      "perkId": "WellMakeIt",
+      "effects": [
+        {
+          "id": "heal-up",
+          "type": "heal-up",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            100,
+            100,
+            100
+          ],
+          "trigger": "While healing another Survivor after rescuing a teammate from a hook",
+          "conditions": [
+            {
+              "fact": "wellMakeItActive",
+              "operator": "eq",
+              "value": true
+            },
+            {
+              "fact": "healingOtherSurvivor",
+              "operator": "eq",
+              "value": true
+            }
+          ],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "WereGonnaLiveForever",
+      "effects": [
+        {
+          "id": "heal-up",
+          "type": "heal-up",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            100,
+            100,
+            100
+          ],
+          "trigger": "While healing a dying Survivor",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "S41P03",
+      "effects": [
+        {
+          "id": "basement-escape",
+          "type": "basement-escape",
+          "operation": "set",
+          "valueMode": "percentagePoints",
+          "valuesByTier": [
+            100,
+            100,
+            100
+          ],
+          "trigger": "On first hook in the basement, unless you are the last Survivor standing",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "S53P01",
+      "effects": [
+        {
+          "id": "haste",
+          "type": "haste",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            10,
+            12.5,
+            15
+          ],
+          "trigger": "For 3 s after fast-vaulting a pallet",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "S55P01",
+      "effects": [
+        {
+          "id": "stun",
+          "type": "stun",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            75,
+            75,
+            75
+          ],
+          "trigger": "The next pallet stun after a qualifying chase",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "S55P02",
+      "effects": [
+        {
+          "id": "status",
+          "type": "run-recovery",
+          "operation": "increase",
+          "valueMode": "seconds",
+          "valuesByTier": [
+            30,
+            35,
+            40
+          ],
+          "trigger": "After a Protection Hit, for Survivors within 12 m",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "perkId": "S55P03",
+      "effects": [
+        {
+          "id": "heal-up",
+          "type": "healing-transfer",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            25,
+            25,
+            25
+          ],
+          "trigger": "While holding a Med-Kit and healing another Survivor",
+          "conditions": [],
+          "status": "ready",
+          "note": ""
+        },
+        {
+          "id": "scratch",
+          "type": "scratch",
+          "operation": "increase",
+          "valueMode": "percentDelta",
+          "valuesByTier": [
+            50,
+            50,
+            50
+          ],
+          "trigger": "Scratch Marks fade faster for 5 s after a fast vault once you give away a Fog Vial.",
+          "conditions": [],
+          "status": "ready",
+          "note": "",
+          "drGroup": "scratch.fade"
+        }
+      ]
+    }
+  ]
+}

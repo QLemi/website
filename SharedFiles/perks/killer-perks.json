@@ -107,7 +107,9 @@
     {
       "id": "K34P03",
       "name": "Batteries Included",
-      "aliases": [],
+      "aliases": [
+        "Gaining Steam"
+      ],
       "role": "killer",
       "characterId": null,
       "characterName": null,
@@ -388,7 +390,9 @@
     {
       "id": "K25P01",
       "name": "Deadlock",
-      "aliases": [],
+      "aliases": [
+        "No Holds Barred"
+      ],
       "role": "killer",
       "characterId": null,
       "characterName": null,
@@ -509,7 +513,9 @@
     {
       "id": "Dying_Light",
       "name": "Dying Light",
-      "aliases": [],
+      "aliases": [
+        "Cull the Weak"
+      ],
       "role": "killer",
       "characterId": null,
       "characterName": null,
@@ -945,7 +951,9 @@
     {
       "id": "K25P02",
       "name": "Hex: Plaything",
-      "aliases": [],
+      "aliases": [
+        "Hex: Fortune's Fool"
+      ],
       "role": "killer",
       "characterId": null,
       "characterName": null,
@@ -1050,7 +1058,9 @@
     {
       "id": "K34P01",
       "name": "Hex: Two Can Play",
-      "aliases": [],
+      "aliases": [
+        "Hex: Eye for an Eye"
+      ],
       "role": "killer",
       "characterId": null,
       "characterName": null,
@@ -1645,7 +1655,9 @@
     {
       "id": "Play_With_Your_Food",
       "name": "Play With Your Food",
-      "aliases": [],
+      "aliases": [
+        "See How They Run"
+      ],
       "role": "killer",
       "characterId": null,
       "characterName": null,
@@ -1783,7 +1795,9 @@
     {
       "id": "Save_The_Best_For_Last",
       "name": "Save the best for last",
-      "aliases": [],
+      "aliases": [
+        "Keep Them Waiting"
+      ],
       "role": "killer",
       "characterId": null,
       "characterName": null,
@@ -1817,7 +1831,9 @@
     {
       "id": "K25P03",
       "name": "Scourge Hook: Gift of Pain",
-      "aliases": [],
+      "aliases": [
+        "Scourge Hook: Weeping Wounds"
+      ],
       "role": "killer",
       "characterId": null,
       "characterName": null,
@@ -2482,7 +2498,9 @@
     {
       "id": "killer:friends-til-the-end",
       "name": "Friends 'Til The End",
-      "aliases": [],
+      "aliases": [
+        "One-Track Mind"
+      ],
       "role": "killer",
       "characterId": null,
       "characterName": null,
@@ -2505,6 +2523,54 @@
       "origin": "unknown",
       "image": {
         "url": "https://deadbydaylight.wiki.gg/images/IconPerks_dragonsGrip.png",
+        "alternatives": [],
+        "local": null
+      },
+      "categories": [],
+      "description": null
+    },
+    {
+      "id": "K45P01",
+      "name": "Laughingstock",
+      "aliases": [],
+      "role": "killer",
+      "characterId": "terrifier",
+      "characterName": "The Terrifier",
+      "origin": "character",
+      "image": {
+        "url": "https://deadbydaylight.wiki.gg/images/T_UI_iconsPerks_Laughingstock.png",
+        "alternatives": [],
+        "local": null
+      },
+      "categories": [],
+      "description": null
+    },
+    {
+      "id": "K45P02",
+      "name": "Kill Spree",
+      "aliases": [],
+      "role": "killer",
+      "characterId": "terrifier",
+      "characterName": "The Terrifier",
+      "origin": "character",
+      "image": {
+        "url": "https://deadbydaylight.wiki.gg/images/T_UI_iconsPerks_KillSpree.png",
+        "alternatives": [],
+        "local": null
+      },
+      "categories": [],
+      "description": null
+    },
+    {
+      "id": "K45P03",
+      "name": "Funny Business",
+      "aliases": [],
+      "role": "killer",
+      "characterId": "terrifier",
+      "characterName": "The Terrifier",
+      "origin": "character",
+      "image": {
+        "url": "https://deadbydaylight.wiki.gg/images/T_UI_iconsPerks_FunnyBusiness.png",
         "alternatives": [],
         "local": null
       },
